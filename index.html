@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Table Tennis Kam Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#111111; --navy2:#262626; --red:#d7191f; --red2:#b0141a; --ink:#141824; --muted:#667085;
+  --line:#e6e8ef; --bg:#f5f6fa; --card:#fff; --gold:#f5b70a; --radius:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+[dir=rtl] body, [dir=rtl] button, [dir=rtl] input, [dir=rtl] select, [dir=rtl] textarea{font-family:Cairo,Inter,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+img{max-width:100%;display:block}
+a{color:inherit}
+
+/* demo strip */
+.strip{background:var(--gold);color:#3b2a00;font-size:12.5px;text-align:center;padding:7px 14px;font-weight:600}
+
+/* header */
+header.top{position:sticky;top:0;z-index:40;background:var(--navy);color:#fff;box-shadow:0 2px 14px rgba(0,0,0,.18)}
+.bar{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:18px;padding:12px 20px}
+.logo{display:flex;flex-direction:column;line-height:1;text-decoration:none}
+.logo b{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:28px;letter-spacing:.06em}
+.logo b span{color:var(--red)}
+.logo small{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;opacity:.7;margin-top:3px}
+nav.links{display:flex;gap:4px;margin-inline-start:auto}
+nav.links a{text-decoration:none;font-size:14px;padding:8px 12px;border-radius:8px;opacity:.85}
+nav.links a:hover{background:rgba(255,255,255,.08);opacity:1}
+.iconbtn{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#fff;border-radius:10px;padding:8px 12px;cursor:pointer;font-size:14px;display:flex;align-items:center;gap:8px}
+.iconbtn:hover{background:rgba(255,255,255,.16)}
+.badge{background:var(--red);color:#fff;border-radius:999px;font-size:11px;min-width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;padding:0 6px;font-weight:700}
+@media (max-width:820px){nav.links{display:none}.bar{gap:10px}.logo b{font-size:23px}}
+
+/* hero */
+.hero{background:radial-gradient(1200px 500px at 80% -10%,#3a0d10 0%,transparent 60%),linear-gradient(135deg,#0d0d0d 0%,#1a1a1a 100%);color:#fff;overflow:hidden}
+.hero .hin{max-width:1240px;margin:0 auto;padding:56px 20px 64px;display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
+.eyebrow{display:inline-block;background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.28);font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:6px 12px;border-radius:999px;font-weight:600}
+[dir=rtl] .eyebrow{letter-spacing:0}
+.hero h1{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:clamp(40px,6vw,72px);line-height:.95;margin:18px 0 16px;text-transform:uppercase}
+[dir=rtl] .hero h1{font-family:Cairo,sans-serif;text-transform:none;line-height:1.2;font-size:clamp(32px,5vw,56px)}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero p{font-size:17px;opacity:.82;max-width:520px;line-height:1.55;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{border:0;border-radius:10px;padding:13px 22px;font-weight:700;cursor:pointer;font-size:15px;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn.red{background:var(--red);color:#fff}.btn.red:hover{background:var(--red2)}
+.btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35)}.btn.ghost:hover{background:rgba(255,255,255,.08)}
+.btn.dark{background:var(--navy);color:#fff}.btn.dark:hover{background:var(--navy2)}
+.btn.block{width:100%;justify-content:center}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.collage{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.collage div{background:#fff;border-radius:16px;aspect-ratio:1;display:flex;align-items:center;justify-content:center;padding:10px;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.collage div:nth-child(2){transform:translateY(-18px)}.collage div:nth-child(5){transform:translateY(-18px)}
+.stats{display:flex;gap:28px;margin-top:30px;flex-wrap:wrap}
+.stats b{font-family:"Barlow Condensed",sans-serif;font-size:32px;display:block;line-height:1}
+.stats span{font-size:12.5px;opacity:.7}
+@media (max-width:900px){.hero .hin{grid-template-columns:1fr;padding:40px 20px 48px}.collage{max-width:440px}}
+
+/* sections */
+section.wrap{max-width:1240px;margin:0 auto;padding:56px 20px}
+.sh{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+.sh h2{font-family:"Barlow Condensed",sans-serif;font-size:38px;margin:0;text-transform:uppercase;letter-spacing:.02em}
+[dir=rtl] .sh h2{font-family:Cairo,sans-serif;text-transform:none;font-size:32px}
+.sh p{margin:6px 0 0;color:var(--muted)}
+
+/* series tiles */
+.tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;cursor:pointer;text-align:start;transition:.15s;display:flex;flex-direction:column;gap:10px}
+.tile:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.1);border-color:#cfd3e3}
+.tile .ti{aspect-ratio:1;background:#f7f8fb;border-radius:10px;display:flex;align-items:center;justify-content:center;padding:8px}
+.tile b{font-size:14.5px}.tile small{color:var(--muted);font-size:12.5px}
+@media (max-width:1000px){.tiles{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:560px){.tiles{grid-template-columns:repeat(2,1fr)}}
+
+/* shop */
+.filters{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.filters input[type=search]{flex:1 1 220px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fafbfd}
+.filters select{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fafbfd}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-size:13.5px;cursor:pointer}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.count{color:var(--muted);font-size:13px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:.15s}
+.card:hover{box-shadow:0 12px 28px rgba(0,0,0,.1);transform:translateY(-2px)}
+.card .im{background:#fff;aspect-ratio:1;display:flex;align-items:center;justify-content:center;padding:14px;position:relative;border-bottom:1px solid var(--line)}
+.tag{position:absolute;top:10px;inset-inline-start:10px;background:var(--navy);color:#fff;font-size:10.5px;padding:4px 8px;border-radius:6px;font-weight:600;letter-spacing:.03em}
+.tag.r{background:var(--red)}
+.card .bd{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.card .nm{font-weight:600;font-size:14.5px;line-height:1.3}
+.card .mt{color:var(--muted);font-size:12.5px}
+.card .pr{margin-top:auto;padding-top:8px;display:flex;justify-content:space-between;align-items:center}
+.price{font-weight:800;font-size:17px}
+.price small{font-weight:600;font-size:11px;color:var(--muted);margin-inline-start:4px}
+.add{border:0;background:var(--red);color:#fff;border-radius:9px;width:34px;height:34px;font-size:20px;cursor:pointer;line-height:1}
+.empty{text-align:center;padding:40px;color:var(--muted)}
+
+/* about / tournaments */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.panel h3{margin:0 0 10px;font-size:20px}
+.panel p{color:#3a4256;line-height:1.65;margin:0 0 12px}
+.list{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.list li{display:flex;gap:10px;align-items:flex-start;line-height:1.5}
+.list li:before{content:"";flex:0 0 8px;height:8px;border-radius:50%;background:var(--red);margin-top:8px}
+.mk{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:6px}
+.mk div{background:#f6f7fb;border-radius:12px;padding:14px;text-align:center}
+.mk b{display:block;font-size:15px}.mk small{color:var(--muted);font-size:12px}
+.dark{background:var(--navy);color:#fff}
+.dark .panel{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12)}
+.dark .panel p{color:rgba(255,255,255,.78)}
+.dark .sh p{color:rgba(255,255,255,.65)}
+.dark .mk div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}
+.dark .mk b{color:#fff;font-family:"Barlow Condensed",sans-serif;font-size:20px;letter-spacing:.05em;text-transform:uppercase}
+[dir=rtl] .dark .mk b{font-family:Cairo,sans-serif;text-transform:none;letter-spacing:0;font-size:16px}
+.dark .mk small{color:rgba(255,255,255,.7)}
+.dark .mk div:first-child{border-color:var(--red);background:rgba(224,38,47,.14)}
+.tcard{display:flex;gap:16px;align-items:flex-start}
+.tnum{font-family:"Barlow Condensed",sans-serif;font-size:44px;font-weight:800;color:var(--red);line-height:.9}
+@media (max-width:860px){.split{grid-template-columns:1fr}.mk{grid-template-columns:repeat(2,1fr)}}
+
+/* forms */
+label.f{display:block;font-size:13px;color:var(--muted);margin:12px 0 5px;font-weight:500}
+.in{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;background:#fafbfd}
+textarea.in{min-height:84px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ok{background:#ecfdf3;border:1px solid #abefc6;color:#05603a;border-radius:10px;padding:12px;margin-top:12px;font-size:14px;display:none}
+
+/* drawer & modal */
+.scrim{position:fixed;inset:0;background:rgba(10,14,30,.5);z-index:60;display:none}
+.scrim.on{display:block}
+.drawer{position:fixed;top:0;bottom:0;inset-inline-end:0;width:min(420px,100%);background:#fff;z-index:70;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column}
+[dir=rtl] .drawer{transform:translateX(-100%)}
+.drawer.on{transform:none!important}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}
+.dh h3{margin:0;font-size:18px}
+.x{border:0;background:#f1f2f6;border-radius:9px;width:34px;height:34px;cursor:pointer;font-size:18px}
+.db{flex:1;overflow:auto;padding:12px 20px}
+.df{border-top:1px solid var(--line);padding:16px 20px}
+.ci{display:grid;grid-template-columns:64px 1fr auto;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
+.ci .th{width:64px;height:64px;background:#f7f8fb;border-radius:10px;padding:4px}
+.ci .th img{width:100%;height:100%;object-fit:contain}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-top:6px}
+.qty button{border:0;background:#f6f7fb;width:28px;height:28px;cursor:pointer}
+.qty span{min-width:30px;text-align:center;font-size:13px}
+.tot{display:flex;justify-content:space-between;margin:6px 0;font-size:14px}
+.tot.big{font-size:18px;font-weight:800;margin-top:10px}
+.modal{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:16px}
+.modal.on{display:flex}
+.mbox{background:#fff;border-radius:18px;width:min(860px,100%);max-height:92vh;overflow:auto;position:relative}
+.mbox.sm{width:min(560px,100%)}
+.mbox .x{position:absolute;top:14px;inset-inline-end:14px;z-index:2}
+.pd{display:grid;grid-template-columns:1fr 1fr}
+.pd .pi{background:#f7f8fb;display:flex;align-items:center;justify-content:center;padding:30px;min-height:320px}
+.pd .pt{padding:30px 28px}
+.pd h3{font-size:24px;margin:8px 0 6px}
+.sizes{display:flex;flex-wrap:wrap;gap:8px}
+.sz{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 12px;cursor:pointer;font-size:13.5px;min-width:46px}
+.sz.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.note{font-size:12.5px;color:var(--muted);line-height:1.5}
+@media (max-width:720px){.pd{grid-template-columns:1fr}.pd .pi{min-height:220px}}
+.pay{display:grid;gap:10px;margin-top:6px}
+.po{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer}
+.po.on{border-color:var(--navy);box-shadow:0 0 0 2px rgba(0,0,0,.12)}
+.po b{display:block;font-size:14.5px}.po small{color:var(--muted);font-size:12.5px}
+.steps{display:flex;gap:8px;margin-bottom:14px}
+.steps span{flex:1;height:4px;border-radius:4px;background:var(--line)}
+.steps span.on{background:var(--red)}
+.gw{border:1px dashed #c9cede;border-radius:12px;padding:18px;text-align:center;background:#fafbfd}
+.gw .lock{font-size:28px}
+.done{text-align:center;padding:10px 0}
+.done .ck{width:64px;height:64px;border-radius:50%;background:#ecfdf3;color:#12b76a;display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto 12px}
+
+footer{background:#0a0f22;color:rgba(255,255,255,.7);font-size:13px}
+footer .fin{max-width:1240px;margin:0 auto;padding:34px 20px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer b{color:#fff}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(30px);background:var(--navy);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;opacity:0;transition:.25s;z-index:90;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%)}
+
+/* image zoom — hover lens in product view + full-screen viewer */
+.zw{position:relative;width:100%;max-width:420px;aspect-ratio:1;cursor:zoom-in;display:flex;align-items:center;justify-content:center}
+.zw img{max-height:100%;object-fit:contain}
+.lens{position:absolute;width:170px;height:170px;border-radius:50%;border:3px solid #fff;box-shadow:0 8px 24px rgba(0,0,0,.3);pointer-events:none;background-repeat:no-repeat;background-color:#fff;display:none;z-index:3}
+.zhint{position:absolute;bottom:10px;inset-inline-end:10px;background:rgba(0,0,0,.82);color:#fff;font-size:12px;padding:6px 10px;border-radius:999px;display:flex;gap:6px;align-items:center;z-index:2}
+.zbtn{position:absolute;top:10px;inset-inline-start:10px;border:0;background:#fff;border-radius:10px;width:38px;height:38px;cursor:pointer;font-size:17px;box-shadow:0 3px 10px rgba(0,0,0,.15);z-index:2}
+@media (hover:none){.lens{display:none!important}}
+.lb{position:fixed;inset:0;z-index:95;background:rgba(8,11,24,.94);display:none;flex-direction:column}
+.lb.on{display:flex}
+.lbbar{display:flex;align-items:center;gap:8px;padding:12px 16px;color:#fff}
+.lbbar b{font-size:14px;margin-inline-end:auto;opacity:.85}
+.lbbar button{border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;border-radius:10px;min-width:40px;height:40px;font-size:18px;cursor:pointer;padding:0 10px}
+.lbbar button:hover{background:rgba(255,255,255,.18)}
+.lbbar span{color:#fff;font-size:13px;min-width:48px;text-align:center}
+.lbstage{flex:1;overflow:hidden;position:relative;touch-action:none;cursor:grab;display:flex;align-items:center;justify-content:center}
+.lbstage.drag{cursor:grabbing}
+.lbstage img{max-width:min(90vw,900px);max-height:80vh;background:#fff;border-radius:12px;padding:12px;transform-origin:center center;user-select:none;-webkit-user-drag:none;will-change:transform}
+.lbtip{color:rgba(255,255,255,.55);font-size:12px;text-align:center;padding:10px}
+
+/* track order */
+.track{display:grid;grid-template-columns:1fr 1.4fr;gap:28px}
+.tform{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.tform .in{flex:1 1 200px}
+.tl{list-style:none;margin:18px 0 0;padding:0;position:relative}
+.tl li{display:grid;grid-template-columns:34px 1fr;gap:12px;padding-bottom:18px;position:relative}
+.tl li:not(:last-child):after{content:"";position:absolute;top:30px;bottom:0;inset-inline-start:15px;width:3px;background:var(--line)}
+.tl li.tlok:not(:last-child):after{background:#12b76a}
+.tl .dot{width:32px;height:32px;border-radius:50%;background:#f1f2f6;color:var(--muted);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;border:2px solid var(--line)}
+.tl li.tlok .dot{background:#12b76a;color:#fff;border-color:#12b76a}
+.tl li.now .dot{background:var(--red);color:#fff;border-color:var(--red);box-shadow:0 0 0 5px rgba(224,38,47,.15)}
+.tl b{display:block;font-size:14.5px}.tl small{color:var(--muted);font-size:12.5px}
+.osum{display:flex;flex-wrap:wrap;gap:8px 18px;background:#f6f7fb;border-radius:12px;padding:12px 14px;font-size:13.5px;margin-top:12px}
+.osum span{color:var(--muted)}
+.terr{color:var(--red);font-size:13.5px;margin-top:10px}
+@media (max-width:860px){.track{grid-template-columns:1fr}}
+
+/* admin */
+.adm{position:fixed;inset:0;z-index:85;background:var(--bg);display:none;flex-direction:column;overflow:hidden}
+.adm.on{display:flex}
+.admtop{background:var(--navy);color:#fff;display:flex;align-items:center;gap:12px;padding:12px 20px}
+.admtop b{font-family:"Barlow Condensed",sans-serif;font-size:22px;letter-spacing:.05em}
+.admtop b span{color:var(--red)}
+.admtop .sp{margin-inline-start:auto}
+.admbody{flex:1;overflow:auto}
+.admin-in{max-width:1240px;margin:0 auto;padding:22px 20px 40px}
+.login{max-width:380px;margin:60px auto;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+.login h3{margin:0 0 4px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.kpi small{color:var(--muted);font-size:12.5px}.kpi b{display:block;font-size:26px;margin-top:4px;font-family:"Barlow Condensed",sans-serif}
+.tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.tabs button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 14px;cursor:pointer;font-size:14px;font-weight:600}
+.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tbl{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;font-size:13.5px}
+.tbl th{text-align:start;background:#f6f7fb;color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em;padding:10px 12px;border-bottom:1px solid var(--line)}
+[dir=rtl] .tbl th{letter-spacing:0}
+.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:0}
+.tbl select,.tbl input{border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:#fafbfd}
+.tbl input[type=number]{width:90px}
+.tblw{overflow:auto;border-radius:var(--radius)}
+.pill{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600;background:#eef0f6;color:#344054}
+.pill.s0{background:#eef4ff;color:#3538cd}.pill.s1{background:#fff6e0;color:#93530d}.pill.s2{background:#f4ebff;color:#6941c6}.pill.s3{background:#fff1e6;color:#b93815}.pill.s4{background:#ecfdf3;color:#067647}.pill.s5{background:#fef3f2;color:#b42318}
+.mini{width:40px;height:40px;object-fit:contain;background:#f7f8fb;border-radius:8px;padding:2px;display:inline-block;vertical-align:middle}
+.tbl td:first-child,.tbl td:nth-child(2){white-space:nowrap}
+.admnote{font-size:12.5px;color:var(--muted);margin:14px 0 0;line-height:1.5}
+.lnk{border:0;background:none;color:var(--navy);text-decoration:underline;cursor:pointer;font-size:13px;padding:0}
+@media (max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}.admtop{padding:10px 12px;gap:6px}.admtop b{font-size:17px;white-space:nowrap}.admtop .iconbtn{padding:6px 9px;font-size:12.5px;white-space:nowrap}}
+/* catalogue rows */
+.crow{margin-bottom:26px}
+.crow .rh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.crow .rh b{font-size:18px}.crow .rh small{color:var(--muted);margin-inline-start:6px}
+.seeall{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-size:13px;cursor:pointer;font-weight:600;white-space:nowrap}
+.scroller{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+.scroller .card{flex:0 0 190px;min-width:0;scroll-snap-align:start}
+.scroller .card .nm{font-size:13.5px}
+.backbar{display:none;margin-bottom:12px}.backbar.on{display:block}
+/* added-to-cart sheet */
+.added{position:fixed;left:50%;bottom:0;transform:translate(-50%,110%);width:min(520px,100%);background:#fff;z-index:75;border-radius:18px 18px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.25);padding:18px 18px calc(18px + env(safe-area-inset-bottom));transition:transform .25s}
+.added.on{transform:translate(-50%,0)}
+.added .ah{display:flex;align-items:center;gap:10px;color:#05603a;font-weight:700;margin-bottom:12px}
+.added .ah span{width:28px;height:28px;border-radius:50%;background:#ecfdf3;display:inline-flex;align-items:center;justify-content:center}
+.added .ai{display:grid;grid-template-columns:72px 1fr;gap:12px;align-items:center;margin-bottom:14px}
+.added .ai .th{width:72px;height:72px;background:#f7f8fb;border-radius:10px;padding:4px}
+.added .ai img{width:100%;height:100%;object-fit:contain}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+.badge.bump{animation:bump .45s}
+/* product sheet: sticky add bar, compact on phones */
+.pbar{position:sticky;bottom:0;background:#fff;padding:12px 0 14px;margin-top:10px;z-index:4;border-top:1px solid var(--line)}
+.pbrow{display:flex;gap:10px;align-items:center}
+.pbar .qty button{width:36px;height:42px}.pbar .qty span{min-width:34px}
+.perr{color:var(--red);font-size:13px;min-height:0}
+.perr:not(:empty){margin-bottom:8px}
+@media (max-width:720px){
+ #pModal{padding:0;align-items:flex-end}
+ #pModal .mbox{border-radius:18px 18px 0 0;max-height:94vh}
+ .pd .pi{min-height:0;padding:14px 14px 6px}
+ .zw{max-width:170px;aspect-ratio:1}
+ .zhint{display:none}
+ .pd .pt{padding:8px 18px 0}
+ .pd h3{font-size:19px;margin:6px 0 2px}
+ .pd .price{font-size:20px!important;margin:8px 0 0!important}
+ .pbar{padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+}
+/* product details */
+.specs{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:13.5px;margin:14px 0 4px}
+.specs dt{color:var(--muted)}.specs dd{margin:0}
+.feats{margin:10px 0 0;padding-inline-start:18px;font-size:13.5px;line-height:1.55;color:#3a4256}
+@media (max-width:600px){.filters{padding:10px;gap:8px}.filters input[type=search]{flex:1 1 100%}.filters select{flex:1 1 0;min-width:0;padding:9px 6px;font-size:13px}.chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.chip{white-space:nowrap}.crow .rh small{display:none}.collage{max-width:300px;gap:8px}.collage div{border-radius:12px;padding:6px}.hero .hin{gap:24px}}
+/* stylish type */
+body{font-family:Barlow,Inter,system-ui,sans-serif}
+nav.links a{font-family:"Barlow Condensed",sans-serif;font-weight:600;font-size:17px;letter-spacing:.07em;text-transform:uppercase;opacity:.9;position:relative;padding:8px 10px;white-space:nowrap}
+@media (max-width:1360px){nav.links{display:none}#trackBtn{margin-inline-start:auto}}
+@media (min-width:600px){.logo b{white-space:nowrap}}
+nav.links a:after{content:"";position:absolute;left:12px;right:12px;bottom:3px;height:2px;background:var(--red);transform:scaleX(0);transition:transform .2s;transform-origin:center}
+nav.links a:hover{background:none}nav.links a:hover:after{transform:scaleX(1)}
+.hero h1{margin-top:0}
+.hero p{font-size:19px;font-weight:400;letter-spacing:.01em;opacity:.85}
+.btn{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:18px;letter-spacing:.06em;text-transform:uppercase}
+.stats span{font-family:"Barlow Condensed",sans-serif;font-size:15px;letter-spacing:.08em;text-transform:uppercase}
+.sh h2{letter-spacing:.04em}
+.crow .rh b{font-family:"Barlow Condensed",sans-serif;font-size:22px;letter-spacing:.04em;text-transform:uppercase}
+.chip,.seeall{font-family:"Barlow Condensed",sans-serif;font-weight:600;font-size:15px;letter-spacing:.05em;text-transform:uppercase}
+[dir=rtl] nav.links a,[dir=rtl] .btn,[dir=rtl] .stats span,[dir=rtl] .crow .rh b,[dir=rtl] .chip,[dir=rtl] .seeall{font-family:Cairo,sans-serif;letter-spacing:0;text-transform:none}
+[dir=rtl] .btn{font-size:16px}
+/* rich dark page background */
+body{background:radial-gradient(900px 600px at 88% 6%,rgba(215,25,31,.20),transparent 60%),radial-gradient(900px 700px at 0% 60%,rgba(215,25,31,.08),transparent 60%),linear-gradient(180deg,#0b0b0b 0%,#151515 50%,#0b0b0b 100%);background-attachment:fixed;background-color:#0b0b0b}
+section.wrap .sh h2{color:#fff}
+section.wrap .sh p{color:rgba(255,255,255,.68)}
+.crow .rh b{color:#fff}.crow .rh small{color:rgba(255,255,255,.6)}
+#shop .count,#shop .empty{color:rgba(255,255,255,.7)}
+.card{border-color:rgba(255,255,255,.08);box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.card:hover{box-shadow:0 14px 34px rgba(0,0,0,.4)}
+.filters{border-color:rgba(255,255,255,.08)}
+.chip{border-color:rgba(255,255,255,.18)}
+.chip.on{background:var(--red);border-color:var(--red)}
+.panel{border-color:rgba(255,255,255,.08)}
+.hero{background:transparent}
+.dark{background:rgba(0,0,0,.45)}
+header.top{background:#0b0b0b;border-bottom:3px solid var(--red)}
+footer{background:#000}
+footer .alink{background:none;border:0;color:rgba(255,255,255,.55);cursor:pointer;font-size:12.5px;text-decoration:underline;padding:0;margin-top:8px}
+</style>
+</head>
+<body>
+
+
+<header class="top">
+  <div class="bar">
+    <a class="logo" href="#top"><b id="logoName">TABLE TENNIS <span>KAM</span></b><small data-t="logoSub"></small></a>
+    <nav class="links">
+      <a href="#shop" data-t="navShop"></a>
+      <a href="#clubs" data-t="navClubs"></a>
+      <a href="#about" data-t="navAbout"></a>
+      <a href="#events" data-t="navEvents"></a>
+      <a href="#track" data-t="navTrack"></a>
+      <a href="#contact" data-t="navContact"></a>
+    </nav>
+    <a class="iconbtn" href="#track" id="trackBtn" style="text-decoration:none" data-tt="navTrack">📦</a>
+    <button class="iconbtn" id="langBtn" type="button" aria-label="Language">EN / عربي</button>
+    <button class="iconbtn" id="cartBtn" type="button"><span>🛒</span><span class="badge" id="cartCount">0</span></button>
+  </div>
+</header>
+
+<div id="top"></div>
+<section class="hero">
+  <div class="hin">
+    <div>
+            <h1 data-t="heroTitle"></h1>
+      <p data-t="heroText"></p>
+      <div class="cta">
+        <a class="btn red" href="#shop" data-t="heroShop"></a>
+        <a class="btn ghost" href="#clubs" data-t="heroClubs"></a>
+      </div>
+      <div class="stats">
+        <div><b id="statProducts">0</b><span data-t="statProducts"></span></div>
+        <div><b>6</b><span data-t="statSeries"></span></div>
+        <div><b>30+</b><span data-t="statYears"></span></div>
+      </div>
+    </div>
+    <div class="collage" id="collage"></div>
+  </div>
+</section>
+
+<section class="wrap" id="shop">
+  <div class="sh"><div><h2 data-t="shopTitle"></h2><p data-t="shopSub"></p></div></div>
+  <div class="filters">
+    <input type="search" id="q" data-tp="searchPh">
+    <select id="fType"></select>
+    <select id="fGender"></select>
+    <select id="fSort"></select>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="backbar" id="backbar"><button class="seeall" type="button" id="backBtn"></button></div>
+  <div id="rows"></div>
+  <div class="count" id="count"></div>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" data-t="empty" style="display:none"></div>
+</section>
+
+<section class="wrap" id="track" style="padding-top:10px">
+  <div class="sh"><div><h2 data-t="trackTitle"></h2><p data-t="trackSub"></p></div></div>
+  <div class="track">
+    <form class="panel" id="trackForm">
+      <h3 data-t="trackFormTitle"></h3>
+      <label class="f" data-t="trackNo"></label>
+      <input class="in" id="tNo" required data-tp="trackPh" autocomplete="off" style="text-transform:uppercase">
+      <label class="f" data-t="trackPhone"></label>
+      <input class="in" id="tPh" inputmode="tel" data-tp="trackPhonePh">
+      <button class="btn dark block" style="margin-top:14px" data-t="trackBtn"></button>
+      <div class="terr" id="tErr"></div>
+      <p class="note" style="margin-top:14px" data-t="trackHint"></p>
+    </form>
+    <div class="panel" id="tOut"></div>
+  </div>
+</section>
+
+<section class="wrap" id="clubs">
+  <div class="split">
+    <div class="panel">
+      <h3 data-t="clubsTitle"></h3>
+      <p data-t="clubsText"></p>
+      <ul class="list">
+        <li data-t="clubs1"></li><li data-t="clubs2"></li><li data-t="clubs3"></li><li data-t="clubs4"></li>
+      </ul>
+    </div>
+    <form class="panel" id="clubForm">
+      <h3 data-t="quoteTitle"></h3>
+      <div class="row2">
+        <div><label class="f" data-t="fName"></label><input class="in" required id="cqName"></div>
+        <div><label class="f" data-t="fPhone"></label><input class="in" required id="cqPhone" inputmode="tel"></div>
+      </div>
+      <label class="f" data-t="fClub"></label><input class="in" required id="cqClub">
+      <div class="row2">
+        <div><label class="f" data-t="fPlayers"></label><input class="in" type="number" min="1" id="cqPlayers"></div>
+        <div><label class="f" data-t="fNeed"></label>
+          <select class="in" id="cqNeed"></select></div>
+      </div>
+      <label class="f" data-t="fNotes"></label><textarea class="in" id="cqNotes"></textarea>
+      <button class="btn dark block" style="margin-top:14px" data-t="send"></button>
+      <div class="ok" id="clubOk" data-t="quoteOk"></div>
+    </form>
+  </div>
+</section>
+
+<div class="dark">
+<section class="wrap" id="about">
+  <div class="sh"><div><h2 data-t="aboutTitle"></h2><p data-t="aboutSub"></p></div></div>
+  <div class="split">
+    <div class="panel">
+      <h3 data-t="whoTitle"></h3>
+      <p data-t="whoText"></p>
+      <p data-t="whoText2"></p>
+    </div>
+    <div class="panel">
+      <h3 data-t="marketsTitle"></h3>
+      <p data-t="marketsText"></p>
+      <div class="mk">
+        <div><b data-t="mQatar"></b><small data-t="mQatarR"></small></div>
+        <div><b data-t="mOman"></b><small data-t="mOmanR"></small></div>
+        <div><b data-t="mKsa"></b><small data-t="mKsaR"></small></div>
+        <div><b data-t="mEgypt"></b><small data-t="mEgyptR"></small></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="wrap" id="events" style="padding-top:0">
+  <div class="sh"><div><h2 data-t="eventsTitle"></h2><p data-t="eventsSub"></p></div></div>
+  <div class="split">
+    <div class="panel tcard"><div class="tnum">01</div><div><h3 data-t="ev1"></h3><p data-t="ev1t"></p></div></div>
+    <div class="panel tcard"><div class="tnum">02</div><div><h3 data-t="ev2"></h3><p data-t="ev2t"></p></div></div>
+  </div>
+</section>
+</div>
+
+<section class="wrap" id="contact">
+  <div class="split">
+    <div class="panel">
+      <h3 data-t="contactTitle"></h3>
+      <p data-t="contactText"></p>
+      <ul class="list">
+        <li data-t="cLoc"></li>
+        <li data-t="cPhone"></li>
+        <li data-t="cMail"></li>
+        <li data-t="cHours"></li>
+      </ul>
+    </div>
+    <form class="panel" id="contactForm">
+      <h3 data-t="msgTitle"></h3>
+      <label class="f" data-t="fName"></label><input class="in" required>
+      <label class="f" data-t="fPhone"></label><input class="in" required inputmode="tel">
+      <label class="f" data-t="fMsg"></label><textarea class="in" required></textarea>
+      <button class="btn dark block" style="margin-top:14px" data-t="send"></button>
+      <div class="ok" id="contactOk" data-t="msgOk"></div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="fin">
+    <div><b id="footName">Table Tennis Kam Demo</b> · <span data-t="footCo"></span></div>
+    <div style="max-width:640px"><div data-t="footNote"></div><button class="alink" type="button" id="adminLink" data-t="adminLink"></button></div>
+  </div>
+</footer>
+
+<!-- cart drawer -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Cart">
+  <div class="dh"><h3 data-t="cartTitle"></h3><button class="x" type="button" data-close>✕</button></div>
+  <div class="db" id="cartBody"></div>
+  <div class="df">
+    <div class="tot"><span data-t="subtotal"></span><span id="cSub"></span></div>
+    <div class="tot"><span data-t="delivery"></span><span id="cDel"></span></div>
+    <div class="tot big"><span data-t="total"></span><span id="cTot"></span></div>
+    <button class="btn red block" id="checkoutBtn" style="margin-top:12px" type="button" data-t="checkout"></button>
+    <button class="btn block" id="keepBtn" style="margin-top:8px;background:#fff;border:1px solid var(--line)" type="button" data-t="keepShopping"></button>
+  </div>
+</aside>
+
+<!-- product modal -->
+<div class="modal" id="pModal"><div class="mbox"><button class="x" type="button" data-close>✕</button><div id="pBody"></div></div></div>
+
+<!-- checkout modal -->
+<div class="modal" id="coModal"><div class="mbox sm" style="padding:26px"><button class="x" type="button" data-close>✕</button><div id="coBody"></div></div></div>
+
+<!-- full-screen image viewer -->
+<div class="lb" id="lb" role="dialog" aria-modal="true">
+  <div class="lbbar">
+    <b id="lbTitle"></b>
+    <button type="button" id="lbOut" aria-label="Zoom out">−</button>
+    <span id="lbPct">100%</span>
+    <button type="button" id="lbIn" aria-label="Zoom in">+</button>
+    <button type="button" id="lbReset" aria-label="Reset">⟲</button>
+    <button type="button" id="lbClose" aria-label="Close">✕</button>
+  </div>
+  <div class="lbstage" id="lbStage"><img id="lbImg" alt="" draggable="false"></div>
+  <div class="lbtip" data-t="zoomTip"></div>
+</div>
+
+<!-- admin -->
+<div class="adm" id="adm">
+  <div class="admtop"><b>TT <span>KAM</span> · ADMIN</b><span class="sp"></span>
+    <button class="iconbtn" type="button" id="admLang">EN / عربي</button>
+    <button class="iconbtn" type="button" id="admOut" style="display:none" data-t="logout"></button>
+    <button class="iconbtn" type="button" id="admClose" data-t="admClose"></button>
+  </div>
+  <div class="admbody"><div class="admin-in" id="admBody"></div></div>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="added" id="added" role="dialog" aria-live="polite"></div>
+
+<script>
+const PRODUCTS = [{"code": "AAYW005-1", "full": "AAYW005-1", "s": "champion", "t": "jersey", "g": "unisex", "img": "img/AAYW005-1.jpg", "qar": 275, "colors": 1, "d": {"en": "Competition shirt — national team edition", "ar": "قميص مباريات — إصدار المنتخب الوطني", "feat": [["Stretch knit front with gradient line pattern; textured jacquard back that is light and breathable", "واجهة محبوكة مرنة بنقشة خطوط متدرجة، وظهر جاكار خفيف ومسامي"], ["Cleancool yarn: quick-dry, antibacterial and odour-resistant", "خيوط Cleancool: سريعة الجفاف ومضادة للبكتيريا والروائح"], ["Colour-blocked flat-knit collar", "ياقة مسطحة بألوان متباينة"]], "col": ["Black", "أسود"], "mat": ["90% polyester, 10% spandex", "90% بوليستر، 10% سباندكس"], "sz": ["XS-4XL", "XS-4XL"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "AAYW005-2", "full": "AAYW005-2", "s": "champion", "t": "jersey", "g": "unisex", "img": "img/AAYW005-2.jpg", "qar": 275, "colors": 1, "d": {"en": "Competition shirt — national team edition", "ar": "قميص مباريات — إصدار المنتخب الوطني", "feat": [["Stretch knit front with gradient line pattern; textured jacquard back that is light and breathable", "واجهة محبوكة مرنة بنقشة خطوط متدرجة، وظهر جاكار خفيف ومسامي"], ["Cleancool yarn: quick-dry, antibacterial and odour-resistant", "خيوط Cleancool: سريعة الجفاف ومضادة للبكتيريا والروائح"], ["Colour-blocked flat-knit collar", "ياقة مسطحة بألوان متباينة"]], "col": ["Shimmer blue", "أزرق لامع"], "mat": ["90% polyester, 10% spandex", "90% بوليستر، 10% سباندكس"], "sz": ["XS-4XL", "XS-4XL"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "AAYW005-3", "full": "AAYW005-3", "s": "champion", "t": "jersey", "g": "unisex", "img": "img/AAYW005-3.jpg", "qar": 275, "colors": 1, "d": {"en": "Competition shirt — national team edition", "ar": "قميص مباريات — إصدار المنتخب الوطني", "feat": [["Stretch knit front with gradient line pattern; textured jacquard back that is light and breathable", "واجهة محبوكة مرنة بنقشة خطوط متدرجة، وظهر جاكار خفيف ومسامي"], ["Cleancool yarn: quick-dry, antibacterial and odour-resistant", "خيوط Cleancool: سريعة الجفاف ومضادة للبكتيريا والروائح"], ["Colour-blocked flat-knit collar", "ياقة مسطحة بألوان متباينة"]], "col": ["Snow violet", "بنفسجي فاتح"], "mat": ["90% polyester, 10% spandex", "90% بوليستر، 10% سباندكس"], "sz": ["XS-4XL", "XS-4XL"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "AAYW019-1", "full": "AAYW019-1", "s": "champion", "t": "jersey", "g": "unisex", "img": "img/AAYW019-1.jpg", "qar": 275, "colors": 1, "d": {"en": "Competition shirt — 2026 World Championships edition", "ar": "قميص مباريات — إصدار بطولة العالم 2026", "feat": [["Special shirt for the 2026 World Championships in London, with a rose motif and classic argyle pattern", "قميص خاص ببطولة العالم 2026 في لندن، بزخرفة الوردة ونقشة الأرجيل الكلاسيكية"], ["Soft, breathable jacquard back with Cleancool antibacterial yarn", "ظهر جاكار ناعم ومسامي بخيوط Cleancool المضادة للبكتيريا"], ["Gold print details on the shoulders", "تفاصيل مطبوعة بالذهبي على الكتفين"]], "col": ["Black", "أسود"], "mat": ["90% polyester, 10% spandex", "90% بوليستر، 10% سباندكس"], "sz": ["XS-4XL", "XS-4XL"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "AAYW019-2", "full": "AAYW019-2", "s": "champion", "t": "jersey", "g": "unisex", "img": "img/AAYW019-2.jpg", "qar": 275, "colors": 1, "d": {"en": "Competition shirt — 2026 World Championships edition", "ar": "قميص مباريات — إصدار بطولة العالم 2026", "feat": [["Special shirt for the 2026 World Championships in London, with a rose motif and classic argyle pattern", "قميص خاص ببطولة العالم 2026 في لندن، بزخرفة الوردة ونقشة الأرجيل الكلاسيكية"], ["Soft, breathable jacquard back with Cleancool antibacterial yarn", "ظهر جاكار ناعم ومسامي بخيوط Cleancool المضادة للبكتيريا"], ["Gold print details on the shoulders", "تفاصيل مطبوعة بالذهبي على الكتفين"]], "col": ["Cherry red", "أحمر كرزي"], "mat": ["90% polyester, 10% spandex", "90% بوليستر، 10% سباندكس"], "sz": ["XS-4XL", "XS-4XL"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "AAPW017-1", "full": "AAPW017-1", "s": "elite", "t": "shorts", "g": "unisex", "img": "img/AAPW017-1.jpg", "qar": 110, "colors": 1, "d": {"en": "Competition shorts", "ar": "شورت مباريات", "feat": [["Recycled polyester-spandex with high stretch, quick-dry", "بوليستر وسباندكس معاد تدويره، مرن وسريع الجفاف"], ["Flocked panel for wiping sweat; split side hem", "لوحة مخملية لمسح العرق؛ فتحة جانبية عند الطرف"]], "col": ["Black", "أسود"], "mat": ["86% polyester, 14% spandex", "86% بوليستر، 14% سباندكس"], "sz": ["XS-4XL", "XS-4XL"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "APLW065-1", "full": "APLW065-1", "s": "elite", "t": "polo", "g": "unisex", "img": "img/APLW065-1.jpg", "qar": 135, "colors": 1, "d": {"en": "Polo shirt", "ar": "قميص بولو", "feat": [["Nylon-spandex with cooling tech and UPF 50+", "نايلون وسباندكس بتقنية التبريد وحماية UPF 50+"], ["Clean, simple design for club and coach wear", "تصميم بسيط وأنيق للأندية والمدربين"]], "col": ["Black", "أسود"], "mat": ["88% nylon, 12% spandex", "88% نايلون، 12% سباندكس"], "sz": ["XS-4XL", "XS-4XL"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "APLW065-2", "full": "APLW065-2", "s": "elite", "t": "polo", "g": "unisex", "img": "img/APLW065-2.jpg", "qar": 135, "colors": 1, "d": {"en": "Polo shirt", "ar": "قميص بولو", "feat": [["Nylon-spandex with cooling tech and UPF 50+", "نايلون وسباندكس بتقنية التبريد وحماية UPF 50+"], ["Clean, simple design for club and coach wear", "تصميم بسيط وأنيق للأندية والمدربين"]], "col": ["Reef green", "أخضر داكن"], "mat": ["88% nylon, 12% spandex", "88% نايلون، 12% سباندكس"], "sz": ["XS-4XL", "XS-4XL"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "APLW065-4", "full": "APLW065-4", "s": "elite", "t": "polo", "g": "unisex", "img": "img/APLW065-4.jpg", "qar": 135, "colors": 1, "d": {"en": "Polo shirt", "ar": "قميص بولو", "feat": [["Nylon-spandex with cooling tech and UPF 50+", "نايلون وسباندكس بتقنية التبريد وحماية UPF 50+"], ["Clean, simple design for club and coach wear", "تصميم بسيط وأنيق للأندية والمدربين"]], "col": ["White", "أبيض"], "mat": ["88% nylon, 12% spandex", "88% نايلون، 12% سباندكس"], "sz": ["XS-4XL", "XS-4XL"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "AYYW005-1", "full": "AYYW005-1", "s": "elite", "t": "jacket", "g": "unisex", "img": "img/AYYW005-1.jpg", "qar": 245, "colors": 1, "d": {"en": "Water-repellent track jacket", "ar": "جاكيت رياضي مقاوم للماء", "feat": [["Nylon-spandex stretch woven with water-repellent finish", "نايلون وسباندكس منسوج مرن مع طبقة مقاومة للماء"], ["Retro contrast tape on the sleeves", "شريط متباين بطابع كلاسيكي على الأكمام"]], "col": ["Black", "أسود"], "mat": ["88% nylon, 12% spandex", "88% نايلون، 12% سباندكس"], "sz": ["XS-4XL", "XS-4XL"], "fit": ["Relaxed fit", "مقاس واسع"]}}, {"code": "AYKW251-1", "full": "AYKW251-1", "s": "elite", "t": "pants", "g": "unisex", "img": "img/AYKW251-1.jpg", "qar": 165, "colors": 1, "d": {"en": "Water-repellent track pants", "ar": "بنطال رياضي مقاوم للماء", "feat": [["Nylon-spandex stretch woven with water-repellent finish", "نايلون وسباندكس منسوج مرن مع طبقة مقاومة للماء"], ["Contrast side tape", "شريط جانبي متباين"]], "col": ["Black", "أسود"], "mat": ["88% nylon, 12% spandex", "88% نايلون، 12% سباندكس"], "sz": ["XS-4XL", "XS-4XL"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "AAYW017-1", "full": "AAYW017-1", "s": "newstar", "t": "jersey", "g": "unisex", "img": "img/AAYW017-1.jpg", "qar": 110, "colors": 1, "d": {"en": "Competition shirt", "ar": "قميص مباريات", "feat": [["Mesh knit with 11% spandex for full stretch", "قماش شبكي بنسبة 11% سباندكس لمرونة كاملة"], ["Double-layer contrast collar", "ياقة متباينة بطبقتين"]], "col": ["Deep sea blue / Neon lime", "أزرق بحري داكن / أخضر ليموني نيون"], "mat": ["89% polyester, 11% spandex", "89% بوليستر، 11% سباندكس"], "sz": ["XS-4XL", "XS-4XL"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "AAYW017-2", "full": "AAYW017-2", "s": "newstar", "t": "jersey", "g": "unisex", "img": "img/AAYW017-2.jpg", "qar": 110, "colors": 1, "d": {"en": "Competition shirt", "ar": "قميص مباريات", "feat": [["Mesh knit with 11% spandex for full stretch", "قماش شبكي بنسبة 11% سباندكس لمرونة كاملة"], ["Double-layer contrast collar", "ياقة متباينة بطبقتين"]], "col": ["Neon sky blue / Bright blue", "أزرق سماوي نيون / أزرق ساطع"], "mat": ["89% polyester, 11% spandex", "89% بوليستر، 11% سباندكس"], "sz": ["XS-4XL", "XS-4XL"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "AAYW017-4", "full": "AAYW017-4", "s": "newstar", "t": "jersey", "g": "unisex", "img": "img/AAYW017-4.jpg", "qar": 110, "colors": 1, "d": {"en": "Competition shirt", "ar": "قميص مباريات", "feat": [["Mesh knit with 11% spandex for full stretch", "قماش شبكي بنسبة 11% سباندكس لمرونة كاملة"], ["Double-layer contrast collar", "ياقة متباينة بطبقتين"]], "mat": ["89% polyester, 11% spandex", "89% بوليستر، 11% سباندكس"], "sz": ["XS-4XL", "XS-4XL"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "AAYW013-1", "full": "AAYW013-1", "s": "newstar", "t": "jersey", "g": "unisex", "img": "img/AAYW013-1.jpg", "qar": 110, "colors": 1, "d": {"en": "Competition shirt", "ar": "قميص مباريات", "feat": [["Light, breathable quick-dry fabric", "قماش خفيف ومسامي وسريع الجفاف"], ["Bold graphic front", "واجهة بتصميم جريء"]], "col": ["Black", "أسود"], "mat": ["100% polyester", "100% بوليستر"], "sz": ["XS-4XL", "XS-4XL"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "AAYW013-2", "full": "AAYW013-2", "s": "newstar", "t": "jersey", "g": "unisex", "img": "img/AAYW013-2.jpg", "qar": 110, "colors": 1, "d": {"en": "Competition shirt", "ar": "قميص مباريات", "feat": [["Light, breathable quick-dry fabric", "قماش خفيف ومسامي وسريع الجفاف"], ["Bold graphic front", "واجهة بتصميم جريء"]], "col": ["Porcelain green", "أخضر خزفي"], "mat": ["100% polyester", "100% بوليستر"], "sz": ["XS-4XL", "XS-4XL"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "AAYW013-3", "full": "AAYW013-3", "s": "newstar", "t": "jersey", "g": "unisex", "img": "img/AAYW013-3.jpg", "qar": 110, "colors": 1, "d": {"en": "Competition shirt", "ar": "قميص مباريات", "feat": [["Light, breathable quick-dry fabric", "قماش خفيف ومسامي وسريع الجفاف"], ["Bold graphic front", "واجهة بتصميم جريء"]], "col": ["Orange", "برتقالي"], "mat": ["100% polyester", "100% بوليستر"], "sz": ["XS-4XL", "XS-4XL"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "AAPW019-1", "full": "AAPW019-1", "s": "newstar", "t": "shorts", "g": "unisex", "img": "img/AAPW019-1.jpg", "qar": 80, "colors": 1, "d": {"en": "Competition shorts with zip pockets", "ar": "شورت مباريات بجيوب بسحّاب", "feat": [["Stretch woven with 14% spandex; moisture-wicking and quick-dry", "قماش منسوج مرن بنسبة 14% سباندكس؛ يمتص الرطوبة ويجف بسرعة"], ["Zipped pockets for training and everyday use", "جيوب بسحّاب للتدريب والاستخدام اليومي"]], "col": ["Black", "أسود"], "mat": ["86% polyester, 14% spandex", "86% بوليستر، 14% سباندكس"], "sz": ["XS-4XL", "XS-4XL"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "AAPW019-2", "full": "AAPW019-2", "s": "newstar", "t": "shorts", "g": "unisex", "img": "img/AAPW019-2.jpg", "qar": 80, "colors": 1, "d": {"en": "Competition shorts with zip pockets", "ar": "شورت مباريات بجيوب بسحّاب", "feat": [["Stretch woven with 14% spandex; moisture-wicking and quick-dry", "قماش منسوج مرن بنسبة 14% سباندكس؛ يمتص الرطوبة ويجف بسرعة"], ["Zipped pockets for training and everyday use", "جيوب بسحّاب للتدريب والاستخدام اليومي"]], "col": ["Deep sea blue", "أزرق بحري داكن"], "mat": ["86% polyester, 14% spandex", "86% بوليستر، 14% سباندكس"], "sz": ["XS-4XL", "XS-4XL"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "AAYW015-1", "full": "AAYW015-1", "s": "newstar", "t": "jersey", "g": "unisex", "img": "img/AAYW015-1.jpg", "qar": 165, "colors": 1, "d": {"en": "Competition shirt", "ar": "قميص مباريات", "feat": [["Light, breathable mesh knit, quick-dry", "قماش شبكي خفيف ومسامي وسريع الجفاف"], ["V-neck with colour blocks and speed lines that trace the ball's path", "ياقة V مع كتل لونية وخطوط سرعة تحاكي مسار الكرة"]], "col": ["Bright neon", "نيون لامع"], "mat": ["89% polyester, 11% spandex", "89% بوليستر، 11% سباندكس"], "sz": ["XS-4XL", "XS-4XL"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "AAYW015-2", "full": "AAYW015-2", "s": "newstar", "t": "jersey", "g": "unisex", "img": "img/AAYW015-2.jpg", "qar": 165, "colors": 1, "d": {"en": "Competition shirt", "ar": "قميص مباريات", "feat": [["Light, breathable mesh knit, quick-dry", "قماش شبكي خفيف ومسامي وسريع الجفاف"], ["V-neck with colour blocks and speed lines that trace the ball's path", "ياقة V مع كتل لونية وخطوط سرعة تحاكي مسار الكرة"]], "col": ["Navy", "كحلي"], "mat": ["89% polyester, 11% spandex", "89% بوليستر، 11% سباندكس"], "sz": ["XS-4XL", "XS-4XL"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "AAYW015-3", "full": "AAYW015-3", "s": "newstar", "t": "jersey", "g": "unisex", "img": "img/AAYW015-3.jpg", "qar": 165, "colors": 1, "d": {"en": "Competition shirt", "ar": "قميص مباريات", "feat": [["Light, breathable mesh knit, quick-dry", "قماش شبكي خفيف ومسامي وسريع الجفاف"], ["V-neck with colour blocks and speed lines that trace the ball's path", "ياقة V مع كتل لونية وخطوط سرعة تحاكي مسار الكرة"]], "col": ["Dolphin blue", "أزرق دولفيني"], "mat": ["89% polyester, 11% spandex", "89% بوليستر، 11% سباندكس"], "sz": ["XS-4XL", "XS-4XL"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "AAYW015-4", "full": "AAYW015-4", "s": "newstar", "t": "jersey", "g": "unisex", "img": "img/AAYW015-4.jpg", "qar": 165, "colors": 1, "d": {"en": "Competition shirt", "ar": "قميص مباريات", "feat": [["Light, breathable mesh knit, quick-dry", "قماش شبكي خفيف ومسامي وسريع الجفاف"], ["V-neck with colour blocks and speed lines that trace the ball's path", "ياقة V مع كتل لونية وخطوط سرعة تحاكي مسار الكرة"]], "col": ["Pine grey", "رمادي داكن"], "mat": ["89% polyester, 11% spandex", "89% بوليستر، 11% سباندكس"], "sz": ["XS-4XL", "XS-4XL"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "AHSW069-1", "full": "AHSW069-1", "s": "newstar", "t": "tee", "g": "unisex", "img": "img/AHSW069-1.jpg", "qar": 55, "colors": 1, "d": {"en": "Training T-shirt", "ar": "تيشيرت تدريب", "feat": [["Soft quick-dry fabric that pulls sweat away from the skin", "قماش ناعم سريع الجفاف يسحب العرق بعيدًا عن الجلد"], ["Fun table tennis graphic on the chest", "رسمة مرحة لتنس الطاولة على الصدر"]], "col": ["Black", "أسود"], "mat": ["100% polyester", "100% بوليستر"], "sz": ["5XS-5XL (one size range)", "5XS-5XL (نطاق موحد)"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "AHSW069-2", "full": "AHSW069-2", "s": "newstar", "t": "tee", "g": "unisex", "img": "img/AHSW069-2.jpg", "qar": 55, "colors": 1, "d": {"en": "Training T-shirt", "ar": "تيشيرت تدريب", "feat": [["Soft quick-dry fabric that pulls sweat away from the skin", "قماش ناعم سريع الجفاف يسحب العرق بعيدًا عن الجلد"], ["Fun table tennis graphic on the chest", "رسمة مرحة لتنس الطاولة على الصدر"]], "col": ["Island blue", "أزرق"], "mat": ["100% polyester", "100% بوليستر"], "sz": ["5XS-5XL (one size range)", "5XS-5XL (نطاق موحد)"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "AHSW069-3", "full": "AHSW069-3", "s": "newstar", "t": "tee", "g": "unisex", "img": "img/AHSW069-3.jpg", "qar": 55, "colors": 1, "d": {"en": "Training T-shirt", "ar": "تيشيرت تدريب", "feat": [["Soft quick-dry fabric that pulls sweat away from the skin", "قماش ناعم سريع الجفاف يسحب العرق بعيدًا عن الجلد"], ["Fun table tennis graphic on the chest", "رسمة مرحة لتنس الطاولة على الصدر"]], "col": ["Neon purple", "بنفسجي نيون"], "mat": ["100% polyester", "100% بوليستر"], "sz": ["5XS-5XL (one size range)", "5XS-5XL (نطاق موحد)"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "AHSW069-4", "full": "AHSW069-4", "s": "newstar", "t": "tee", "g": "unisex", "img": "img/AHSW069-4.jpg", "qar": 55, "colors": 1, "d": {"en": "Training T-shirt", "ar": "تيشيرت تدريب", "feat": [["Soft quick-dry fabric that pulls sweat away from the skin", "قماش ناعم سريع الجفاف يسحب العرق بعيدًا عن الجلد"], ["Fun table tennis graphic on the chest", "رسمة مرحة لتنس الطاولة على الصدر"]], "col": ["Bright blue", "أزرق ساطع"], "mat": ["100% polyester", "100% بوليستر"], "sz": ["5XS-5XL (one size range)", "5XS-5XL (نطاق موحد)"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "AKSW035-1", "full": "AKSW035-1", "s": "newstar", "t": "shorts", "g": "unisex", "img": "img/AKSW035-1.jpg", "qar": 80, "colors": 1, "d": {"en": "Knit match shorts", "ar": "شورت مباريات محبوك", "feat": [["Quick-dry polyester, cool and comfortable", "بوليستر سريع الجفاف، منعش ومريح"], ["Contrast print on the side panel", "طباعة متباينة على اللوحة الجانبية"]], "col": ["Black", "أسود"], "mat": ["100% polyester", "100% بوليستر"], "sz": ["XS-4XL", "XS-4XL"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "AKSW035-2", "full": "AKSW035-2", "s": "newstar", "t": "shorts", "g": "unisex", "img": "img/AKSW035-2.jpg", "qar": 80, "colors": 1, "d": {"en": "Knit match shorts", "ar": "شورت مباريات محبوك", "feat": [["Quick-dry polyester, cool and comfortable", "بوليستر سريع الجفاف، منعش ومريح"], ["Contrast print on the side panel", "طباعة متباينة على اللوحة الجانبية"]], "col": ["Deep sea blue", "أزرق بحري داكن"], "mat": ["100% polyester", "100% بوليستر"], "sz": ["XS-4XL", "XS-4XL"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "AAPW011-1", "full": "AAPW011-1", "s": "champion", "t": "shorts", "g": "men", "img": "img/AAPW011-1.jpg", "qar": 165, "colors": 1, "d": {"en": "Competition shorts — national team edition", "ar": "شورت مباريات — إصدار المنتخب الوطني", "feat": [["Soft, light nylon-spandex blend with high stretch", "مزيج نايلون وسباندكس ناعم وخفيف وعالي المرونة"], ["Flocked side panel for wiping sweat during play", "لوحة جانبية مخملية لمسح العرق أثناء اللعب"], ["Split hem with gold print", "أطراف مشقوقة مع طباعة ذهبية"]], "col": ["Black", "أسود"], "mat": ["90% nylon, 10% spandex", "90% نايلون، 10% سباندكس"], "sz": ["XS-4XL", "XS-4XL"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "AAPW014-1", "full": "AAPW014-1", "s": "champion", "t": "shorts", "g": "women", "img": "img/AAPW011-1.jpg", "qar": 165, "colors": 1, "d": {"en": "Women's competition shorts — national team edition", "ar": "شورت مباريات نسائي — إصدار المنتخب الوطني", "feat": [["Soft, light nylon-spandex blend with high stretch", "مزيج نايلون وسباندكس ناعم وخفيف وعالي المرونة"], ["Split hem with gold print", "أطراف مشقوقة مع طباعة ذهبية"]], "col": ["Black", "أسود"], "mat": ["90% nylon, 10% spandex", "90% نايلون، 10% سباندكس"], "sz": ["XS-4XL", "XS-4XL"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "AAPW011-2", "full": "AAPW011-2", "s": "champion", "t": "shorts", "g": "men", "img": "img/AAPW011-2.jpg", "qar": 165, "colors": 1, "d": {"en": "Competition shorts — national team edition", "ar": "شورت مباريات — إصدار المنتخب الوطني", "feat": [["Soft, light nylon-spandex blend with high stretch", "مزيج نايلون وسباندكس ناعم وخفيف وعالي المرونة"], ["Flocked side panel for wiping sweat during play", "لوحة جانبية مخملية لمسح العرق أثناء اللعب"], ["Split hem with gold print", "أطراف مشقوقة مع طباعة ذهبية"]], "col": ["Deep sea blue", "أزرق بحري داكن"], "mat": ["90% nylon, 10% spandex", "90% نايلون، 10% سباندكس"], "sz": ["XS-4XL", "XS-4XL"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "AAPW013-1", "full": "AAPW013-1", "s": "champion", "t": "shorts", "g": "unisex", "img": "img/AAPW013-1.jpg", "qar": 165, "colors": 1, "d": {"en": "Training shorts with inner liner — national team edition", "ar": "شورت تدريب ببطانة داخلية — إصدار المنتخب الوطني", "feat": [["Four-way stretch outer shell that dries fast and stays cool", "طبقة خارجية مرنة في أربعة اتجاهات، سريعة الجفاف ومنعشة"], ["Stretchy inner liner with a cooling feel", "بطانة داخلية مرنة بإحساس بارد"]], "col": ["Black", "أسود"], "mat": ["86% polyester, 14% spandex", "86% بوليستر، 14% سباندكس"], "sz": ["XS-4XL", "XS-4XL"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "AAPW013-2", "full": "AAPW013-2", "s": "champion", "t": "shorts", "g": "unisex", "img": "img/AAPW013-2.jpg", "qar": 165, "colors": 1, "d": {"en": "Training shorts with inner liner — national team edition", "ar": "شورت تدريب ببطانة داخلية — إصدار المنتخب الوطني", "feat": [["Four-way stretch outer shell that dries fast and stays cool", "طبقة خارجية مرنة في أربعة اتجاهات، سريعة الجفاف ومنعشة"], ["Stretchy inner liner with a cooling feel", "بطانة داخلية مرنة بإحساس بارد"]], "col": ["Deep sea blue", "أزرق بحري داكن"], "mat": ["86% polyester, 14% spandex", "86% بوليستر، 14% سباندكس"], "sz": ["XS-4XL", "XS-4XL"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "ASKW048-1", "full": "ASKW048-1", "s": "champion", "t": "skort", "g": "women", "img": "img/ASKW048-1.jpg", "qar": 165, "colors": 1, "d": {"en": "Skort — national team edition", "ar": "تنورة رياضية بشورت — إصدار المنتخب الوطني", "feat": [["Lycra stretch skirt with a cool built-in short underneath", "تنورة ليكرا مرنة مع شورت داخلي منعش"], ["Side pleats for freedom of movement", "طيات جانبية لحرية الحركة"]], "col": ["Black", "أسود"], "mat": ["86% polyester, 14% spandex", "86% بوليستر، 14% سباندكس"], "sz": ["XS-4XL", "XS-4XL"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "ASKW052-1", "full": "ASKW052-1", "s": "champion", "t": "dress", "g": "women", "img": "img/ASKW052-1.jpg", "qar": 275, "colors": 1, "d": {"en": "Match dress", "ar": "فستان مباريات", "feat": [["Soft knit dress with built-in stretch shorts", "فستان محبوك ناعم مع شورت داخلي مرن"], ["Rose print panel on the left side", "لوحة مطبوعة بالورود على الجانب الأيسر"]], "col": ["Black", "أسود"], "mat": ["100% polyester", "100% بوليستر"], "sz": ["XS-4XL", "XS-4XL"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "AHSW059-1", "full": "AHSW059-1", "s": "champion", "t": "tee", "g": "unisex", "img": "img/AHSW059-1.jpg", "qar": 110, "colors": 1, "d": {"en": "Team T-shirt — CHINA London print", "ar": "تيشيرت الفريق — طباعة CHINA لندن", "feat": [["Quick-dry polyester, soft and comfortable", "بوليستر سريع الجفاف، ناعم ومريح"], ["CHINA lettering filled with London landmark graphics", "حروف CHINA مملوءة برسومات معالم لندن"]], "col": ["Black", "أسود"], "mat": ["100% polyester", "100% بوليستر"], "sz": ["XS-4XL", "XS-4XL"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "AHSW059-2", "full": "AHSW059-2", "s": "champion", "t": "tee", "g": "unisex", "img": "img/AHSW059-2.jpg", "qar": 110, "colors": 1, "d": {"en": "Team T-shirt — CHINA London print", "ar": "تيشيرت الفريق — طباعة CHINA لندن", "feat": [["Quick-dry polyester, soft and comfortable", "بوليستر سريع الجفاف، ناعم ومريح"], ["CHINA lettering filled with London landmark graphics", "حروف CHINA مملوءة برسومات معالم لندن"]], "col": ["Lucky red", "أحمر"], "mat": ["100% polyester", "100% بوليستر"], "sz": ["XS-4XL", "XS-4XL"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "AHSW059-3", "full": "AHSW059-3", "s": "champion", "t": "tee", "g": "unisex", "img": "img/AHSW059-3.jpg", "qar": 110, "colors": 1, "d": {"en": "Team T-shirt — CHINA London print", "ar": "تيشيرت الفريق — طباعة CHINA لندن", "feat": [["Quick-dry polyester, soft and comfortable", "بوليستر سريع الجفاف، ناعم ومريح"], ["CHINA lettering filled with London landmark graphics", "حروف CHINA مملوءة برسومات معالم لندن"]], "col": ["Bright blue", "أزرق ساطع"], "mat": ["100% polyester", "100% بوليستر"], "sz": ["XS-4XL", "XS-4XL"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "AHSW057-1", "full": "AHSW057-1", "s": "champion", "t": "tee", "g": "unisex", "img": "img/AHSW057-1.jpg", "qar": 110, "colors": 1, "d": {"en": "Team T-shirt", "ar": "تيشيرت الفريق", "feat": [], "col": ["Black", "أسود"], "mat": ["100% polyester", "100% بوليستر"], "sz": ["XS-4XL", "XS-4XL"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "AHSW057-2", "full": "AHSW057-2", "s": "champion", "t": "tee", "g": "unisex", "img": "img/AHSW057-2.jpg", "qar": 110, "colors": 1, "d": {"en": "Team T-shirt", "ar": "تيشيرت الفريق", "feat": [], "col": ["Cream", "كريمي"], "mat": ["100% polyester", "100% بوليستر"], "sz": ["XS-4XL", "XS-4XL"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "AHSW057-3", "full": "AHSW057-3", "s": "champion", "t": "tee", "g": "unisex", "img": "img/AHSW057-3.jpg", "qar": 110, "colors": 1, "d": {"en": "Team T-shirt", "ar": "تيشيرت الفريق", "feat": [], "col": ["Amaranth purple", "أرجواني"], "mat": ["100% polyester", "100% بوليستر"], "sz": ["XS-4XL", "XS-4XL"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "AHSW933-1", "full": "AHSW933-1", "s": "champion", "t": "tee", "g": "unisex", "img": "img/AHSW933-1.jpg", "qar": 110, "colors": 1, "d": {"en": "Team T-shirt — ink-art print", "ar": "تيشيرت الفريق — طباعة بأسلوب الحبر", "feat": [["Ink-brush line art meets modern sport graphics", "رسومات بخط الحبر تلتقي بتصميم رياضي حديث"], ["Breathable mesh jacquard fabric", "قماش جاكار شبكي مسامي"]], "col": ["White", "أبيض"], "mat": ["100% polyester", "100% بوليستر"], "sz": ["XS-4XL", "XS-4XL"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "AHSW933-2", "full": "AHSW933-2", "s": "champion", "t": "tee", "g": "unisex", "img": "img/AHSW933-2.jpg", "qar": 110, "colors": 1, "d": {"en": "Team T-shirt — ink-art print", "ar": "تيشيرت الفريق — طباعة بأسلوب الحبر", "feat": [["Ink-brush line art meets modern sport graphics", "رسومات بخط الحبر تلتقي بتصميم رياضي حديث"], ["Breathable mesh jacquard fabric", "قماش جاكار شبكي مسامي"]], "col": ["Windmill blue", "أزرق فاتح"], "mat": ["100% polyester", "100% بوليستر"], "sz": ["XS-4XL", "XS-4XL"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "AHSW061-2", "full": "AHSW061-2", "s": "champion", "t": "tee", "g": "unisex", "img": "img/AHSW061-2.jpg", "qar": 110, "colors": 1, "d": {"en": "Cotton T-shirt — London centenary edition", "ar": "تيشيرت قطني — إصدار مئوية لندن", "feat": [["Racket and argyle graphic with a retro sport look", "رسمة مضرب ونقشة أرجيل بطابع رياضي كلاسيكي"], ["Soft cotton-spandex blend for everyday wear", "مزيج قطن وسباندكس ناعم للاستخدام اليومي"]], "col": ["Gold-sand green", "أخضر ذهبي"], "mat": ["95% cotton, 5% spandex", "95% قطن، 5% سباندكس"], "sz": ["XS-4XL", "XS-4XL"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "AHSW061-3", "full": "AHSW061-3", "s": "champion", "t": "tee", "g": "unisex", "img": "img/AHSW061-3.jpg", "qar": 110, "colors": 1, "d": {"en": "Cotton T-shirt — London centenary edition", "ar": "تيشيرت قطني — إصدار مئوية لندن", "feat": [["Racket and argyle graphic with a retro sport look", "رسمة مضرب ونقشة أرجيل بطابع رياضي كلاسيكي"], ["Soft cotton-spandex blend for everyday wear", "مزيج قطن وسباندكس ناعم للاستخدام اليومي"]], "col": ["Cream", "كريمي"], "mat": ["95% cotton, 5% spandex", "95% قطن، 5% سباندكس"], "sz": ["XS-4XL", "XS-4XL"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "AHSW065-1", "full": "AHSW065-1", "s": "champion", "t": "tee", "g": "unisex", "img": "img/AHSW065-1.jpg", "qar": 80, "colors": 1, "d": {"en": "Team T-shirt — horse and flag print", "ar": "تيشيرت الفريق — طباعة الحصان والعلم", "feat": [["Galloping horse and flag graphic, a good-luck symbol", "رسمة حصان وعلم ترمز إلى الفوز"], ["Breathable textured mesh fabric", "قماش شبكي مسامي"]], "col": ["Black", "أسود"], "mat": ["100% polyester", "100% بوليستر"], "sz": ["XS-4XL", "XS-4XL"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "AHSW065-2", "full": "AHSW065-2", "s": "champion", "t": "tee", "g": "unisex", "img": "img/AHSW065-2.jpg", "qar": 80, "colors": 1, "d": {"en": "Team T-shirt — horse and flag print", "ar": "تيشيرت الفريق — طباعة الحصان والعلم", "feat": [["Galloping horse and flag graphic, a good-luck symbol", "رسمة حصان وعلم ترمز إلى الفوز"], ["Breathable textured mesh fabric", "قماش شبكي مسامي"]], "col": ["Heron blue", "أزرق رمادي"], "mat": ["100% polyester", "100% بوليستر"], "sz": ["XS-4XL", "XS-4XL"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "AWDWC03-1", "full": "AWDWC03-1", "s": "champion", "t": "hoodie", "g": "unisex", "img": "img/AWDWC03-1.jpg", "qar": 275, "colors": 1, "d": {"en": "Pullover hoodie — national team edition", "ar": "هودي بدون سحّاب — إصدار المنتخب الوطني", "feat": [["Heavy terry cotton with a vintage washed look", "قطن تيري ثقيل بمظهر مغسول كلاسيكي"], ["Relaxed fit with kangaroo pocket", "مقاس واسع مع جيب أمامي"]], "col": ["Aubergine", "باذنجاني"], "mat": ["91% cotton, 9% polyester", "91% قطن، 9% بوليستر"], "sz": ["XS-4XL", "XS-4XL"], "fit": ["Oversized fit", "مقاس واسع جدًا"]}}, {"code": "AWDW971-1", "full": "AWDW971-1", "s": "champion", "t": "hoodie", "g": "unisex", "img": "img/AWDW971-1.jpg", "qar": 275, "colors": 1, "d": {"en": "Zip hoodie — national team edition", "ar": "هودي بسحّاب — إصدار المنتخب الوطني", "feat": [["Heavy terry cotton with a vintage washed look", "قطن تيري ثقيل بمظهر مغسول كلاسيكي"], ["Leather zip pull and textured logo badge", "سحّاب بمقبض جلدي وشعار بملمس بارز"]], "col": ["Black", "أسود"], "mat": ["91% cotton, 9% polyester", "91% قطن، 9% بوليستر"], "sz": ["XS-4XL", "XS-4XL"], "fit": ["Oversized fit", "مقاس واسع جدًا"]}}, {"code": "AWDW213-1", "full": "AWDW213-1", "s": "champion", "t": "jacket", "g": "men", "img": "img/AWDW213-1.jpg", "qar": 330, "colors": 1, "d": {"en": "Podium jacket — national team edition", "ar": "جاكيت منصة التتويج — إصدار المنتخب الوطني", "feat": [["Soft air-layer fabric with recycled fibre; anti-static", "قماش هوائي ناعم بألياف معاد تدويرها، مضاد للكهرباء الساكنة"], ["Taped sleeves and CHINA lettering on the back", "شريط على الأكمام وحروف CHINA على الظهر"]], "col": ["Black", "أسود"], "mat": ["90% polyester, 10% spandex", "90% بوليستر، 10% سباندكس"], "sz": ["XS-4XL", "XS-4XL"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "AWDW213-2", "full": "AWDW213-2", "s": "champion", "t": "jacket", "g": "men", "img": "img/AWDW213-2.jpg", "qar": 330, "colors": 1, "d": {"en": "Podium jacket — national team edition", "ar": "جاكيت منصة التتويج — إصدار المنتخب الوطني", "feat": [["Soft air-layer fabric with recycled fibre; anti-static", "قماش هوائي ناعم بألياف معاد تدويرها، مضاد للكهرباء الساكنة"], ["Taped sleeves and CHINA lettering on the back", "شريط على الأكمام وحروف CHINA على الظهر"]], "col": ["Cinnabar red", "أحمر قرمزي"], "mat": ["90% polyester, 10% spandex", "90% بوليستر، 10% سباندكس"], "sz": ["XS-4XL", "XS-4XL"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "AWDW221-1", "full": "AWDW221-1", "s": "champion", "t": "jacket", "g": "unisex", "img": "img/AWDW221-1.jpg", "qar": 275, "colors": 1, "d": {"en": "Zip jacket — London centenary edition", "ar": "جاكيت بسحّاب — إصدار مئوية لندن", "feat": [["300 g cotton-feel air-layer fabric with 6% spandex", "قماش هوائي 300 غرام بملمس القطن مع 6% سباندكس"], ["Badge combining a racket and a rose; retro taped sleeves", "شارة تجمع المضرب والوردة؛ أكمام بشريط بطابع كلاسيكي"]], "col": ["Deep sea blue", "أزرق بحري داكن"], "mat": ["47% cotton, 47% polyester, 6% spandex", "47% قطن، 47% بوليستر، 6% سباندكس"], "sz": ["XS-4XL", "XS-4XL"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "AWDW221-3", "full": "AWDW221-3", "s": "champion", "t": "jacket", "g": "unisex", "img": "img/AWDW221-3.jpg", "qar": 275, "colors": 1, "d": {"en": "Zip jacket — London centenary edition", "ar": "جاكيت بسحّاب — إصدار مئوية لندن", "feat": [["300 g cotton-feel air-layer fabric with 6% spandex", "قماش هوائي 300 غرام بملمس القطن مع 6% سباندكس"], ["Badge combining a racket and a rose; retro taped sleeves", "شارة تجمع المضرب والوردة؛ أكمام بشريط بطابع كلاسيكي"]], "col": ["Gold-sand green", "أخضر ذهبي"], "mat": ["47% cotton, 47% polyester, 6% spandex", "47% قطن، 47% بوليستر، 6% سباندكس"], "sz": ["XS-4XL", "XS-4XL"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "AYYW001-1", "full": "AYYW001-1", "s": "champion", "t": "jacket", "g": "men", "img": "img/AYYW001-1.jpg", "qar": 330, "colors": 1, "d": {"en": "Podium track jacket — national team edition", "ar": "جاكيت رياضي لمنصة التتويج — إصدار المنتخب الوطني", "feat": [["Smooth woven fabric with stand-up collar", "قماش منسوج ناعم بياقة مرفوعة"], ["Zipped storage pockets", "جيوب بسحّاب للتخزين"]], "col": ["Deep sea blue", "أزرق بحري داكن"], "mat": ["100% polyester", "100% بوليستر"], "sz": ["XS-4XL", "XS-4XL"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "AYYW001-2", "full": "AYYW001-2", "s": "champion", "t": "jacket", "g": "men", "img": "img/AYYW001-2.jpg", "qar": 330, "colors": 1, "d": {"en": "Podium track jacket — national team edition", "ar": "جاكيت رياضي لمنصة التتويج — إصدار المنتخب الوطني", "feat": [["Smooth woven fabric with stand-up collar", "قماش منسوج ناعم بياقة مرفوعة"], ["Zipped storage pockets", "جيوب بسحّاب للتخزين"]], "col": ["Cinnabar red", "أحمر قرمزي"], "mat": ["100% polyester", "100% بوليستر"], "sz": ["XS-4XL", "XS-4XL"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "AYYW001-3", "full": "AYYW001-3", "s": "champion", "t": "jacket", "g": "men", "img": "img/AYYW001-3.jpg", "qar": 330, "colors": 1, "d": {"en": "Podium track jacket — national team edition", "ar": "جاكيت رياضي لمنصة التتويج — إصدار المنتخب الوطني", "feat": [["Smooth woven fabric with stand-up collar", "قماش منسوج ناعم بياقة مرفوعة"], ["Zipped storage pockets", "جيوب بسحّاب للتخزين"]], "col": ["Cloud blue", "أزرق سماوي"], "mat": ["100% polyester", "100% بوليستر"], "sz": ["XS-4XL", "XS-4XL"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "AYYW003-1", "full": "AYYW003-1", "s": "champion", "t": "jacket", "g": "unisex", "img": "img/AYYW003-1.jpg", "qar": 275, "colors": 1, "d": {"en": "Track jacket — national team edition", "ar": "جاكيت رياضي — إصدار المنتخب الوطني", "feat": [], "col": ["White", "أبيض"], "mat": ["90% polyester, 10% spandex", "90% بوليستر، 10% سباندكس"], "sz": ["XS-4XL", "XS-4XL"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "AYYW003-2", "full": "AYYW003-2", "s": "champion", "t": "jacket", "g": "unisex", "img": "img/AYYW003-2.jpg", "qar": 275, "colors": 1, "d": {"en": "Track jacket — national team edition", "ar": "جاكيت رياضي — إصدار المنتخب الوطني", "feat": [], "col": ["Deep sea blue", "أزرق بحري داكن"], "mat": ["90% polyester, 10% spandex", "90% بوليستر، 10% سباندكس"], "sz": ["XS-4XL", "XS-4XL"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "AFDW277-1", "full": "AFDW277-1", "s": "champion", "t": "windbreaker", "g": "unisex", "img": "img/AFDW277-1.jpg", "qar": 220, "colors": 1, "d": {"en": "Sun-protection windbreaker", "ar": "جاكيت واقٍ من الشمس والرياح", "feat": [["Light polyester with UPF 50+ sun protection", "بوليستر خفيف بحماية من الشمس UPF 50+"], ["Vented back for airflow in hot weather", "ظهر مهوّى لتدفق الهواء في الطقس الحار"]], "col": ["Cloud blue", "أزرق سماوي"], "mat": ["100% polyester", "100% بوليستر"], "sz": ["XS-4XL", "XS-4XL"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "AATW013-1", "full": "AATW013-1", "s": "newstar", "t": "set", "g": "unisex", "img": "img/AATW013-1.jpg", "qar": 110, "colors": 1, "d": {"en": "Match set (shirt + shorts)", "ar": "طقم مباريات (قميص + شورت)", "feat": [["Soft seamless-knit mesh shirt with quick-dry woven shorts", "قميص شبكي ناعم محبوك بدون درزات مع شورت منسوج سريع الجفاف"], ["Ink-print logo on sleeve and shorts", "شعار مطبوع على الكم والشورت"]], "col": ["Black / Black", "أسود / أسود"], "mat": ["71.8% polyester, 28.2% nylon", "71.8% بوليستر، 28.2% نايلون"], "sz": ["XS-4XL", "XS-4XL"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "AATW013-2", "full": "AATW013-2", "s": "newstar", "t": "set", "g": "unisex", "img": "img/AATW013-2.jpg", "qar": 110, "colors": 1, "d": {"en": "Match set (shirt + shorts)", "ar": "طقم مباريات (قميص + شورت)", "feat": [["Soft seamless-knit mesh shirt with quick-dry woven shorts", "قميص شبكي ناعم محبوك بدون درزات مع شورت منسوج سريع الجفاف"], ["Ink-print logo on sleeve and shorts", "شعار مطبوع على الكم والشورت"]], "mat": ["71.8% polyester, 28.2% nylon", "71.8% بوليستر، 28.2% نايلون"], "sz": ["XS-4XL", "XS-4XL"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "AATW013-3", "full": "AATW013-3", "s": "newstar", "t": "set", "g": "unisex", "img": "img/AATW013-3.jpg", "qar": 110, "colors": 1, "d": {"en": "Match set (shirt + shorts)", "ar": "طقم مباريات (قميص + شورت)", "feat": [["Soft seamless-knit mesh shirt with quick-dry woven shorts", "قميص شبكي ناعم محبوك بدون درزات مع شورت منسوج سريع الجفاف"], ["Ink-print logo on sleeve and shorts", "شعار مطبوع على الكم والشورت"]], "mat": ["71.8% polyester, 28.2% nylon", "71.8% بوليستر، 28.2% نايلون"], "sz": ["XS-4XL", "XS-4XL"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "AATW013-4", "full": "AATW013-4", "s": "newstar", "t": "set", "g": "unisex", "img": "img/AATW013-4.jpg", "qar": 110, "colors": 1, "d": {"en": "Match set (shirt + shorts)", "ar": "طقم مباريات (قميص + شورت)", "feat": [["Soft seamless-knit mesh shirt with quick-dry woven shorts", "قميص شبكي ناعم محبوك بدون درزات مع شورت منسوج سريع الجفاف"], ["Ink-print logo on sleeve and shorts", "شعار مطبوع على الكم والشورت"]], "mat": ["71.8% polyester, 28.2% nylon", "71.8% بوليستر، 28.2% نايلون"], "sz": ["XS-4XL", "XS-4XL"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "AATW009-1", "full": "AATW009-1", "s": "newstar", "t": "set", "g": "unisex", "img": "img/AATW009-1.jpg", "qar": 110, "colors": 1, "d": {"en": "Match set (shirt + shorts)", "ar": "طقم مباريات (قميص + شورت)", "feat": [["Fine mesh shirt and shorts, breathable and quick-dry", "قميص وشورت من قماش شبكي ناعم، مسامي وسريع الجفاف"], ["Great-value starter kit", "طقم مثالي للمبتدئين بسعر مناسب"]], "col": ["Black", "أسود"], "mat": ["100% polyester", "100% بوليستر"], "sz": ["5XS-5XL (one size range)", "5XS-5XL (نطاق موحد)"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "AATW009-2", "full": "AATW009-2", "s": "newstar", "t": "set", "g": "unisex", "img": "img/AATW009-2.jpg", "qar": 110, "colors": 1, "d": {"en": "Match set (shirt + shorts)", "ar": "طقم مباريات (قميص + شورت)", "feat": [["Fine mesh shirt and shorts, breathable and quick-dry", "قميص وشورت من قماش شبكي ناعم، مسامي وسريع الجفاف"], ["Great-value starter kit", "طقم مثالي للمبتدئين بسعر مناسب"]], "mat": ["100% polyester", "100% بوليستر"], "sz": ["5XS-5XL (one size range)", "5XS-5XL (نطاق موحد)"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "AATW009-3", "full": "AATW009-3", "s": "newstar", "t": "set", "g": "unisex", "img": "img/AATW009-3.jpg", "qar": 110, "colors": 1, "d": {"en": "Match set (shirt + shorts)", "ar": "طقم مباريات (قميص + شورت)", "feat": [["Fine mesh shirt and shorts, breathable and quick-dry", "قميص وشورت من قماش شبكي ناعم، مسامي وسريع الجفاف"], ["Great-value starter kit", "طقم مثالي للمبتدئين بسعر مناسب"]], "mat": ["100% polyester", "100% بوليستر"], "sz": ["5XS-5XL (one size range)", "5XS-5XL (نطاق موحد)"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "AATU048-1", "full": "AATU048-1", "s": "newstar", "t": "set", "g": "unisex", "img": "img/AATU048-1.jpg", "qar": 110, "colors": 1, "d": {"en": "Match set (shirt + shorts)", "ar": "طقم مباريات (قميص + شورت)", "feat": [["Wide size range from 5XS to 5XL, for every beginner", "مقاسات واسعة من 5XS إلى 5XL تناسب جميع المبتدئين"], ["LN DRY fabric: soft, moisture-wicking and quick-dry", "قماش LN DRY: ناعم ويمتص الرطوبة ويجف بسرعة"]], "col": ["Bright blue", "أزرق ساطع"], "mat": ["100% polyester", "100% بوليستر"], "sz": ["5XS-5XL (one size range)", "5XS-5XL (نطاق موحد)"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "AATU048-2", "full": "AATU048-2", "s": "newstar", "t": "set", "g": "unisex", "img": "img/AATU048-2.jpg", "qar": 110, "colors": 1, "d": {"en": "Match set (shirt + shorts)", "ar": "طقم مباريات (قميص + شورت)", "feat": [["Wide size range from 5XS to 5XL, for every beginner", "مقاسات واسعة من 5XS إلى 5XL تناسب جميع المبتدئين"], ["LN DRY fabric: soft, moisture-wicking and quick-dry", "قماش LN DRY: ناعم ويمتص الرطوبة ويجف بسرعة"]], "col": ["Cherry red", "أحمر كرزي"], "mat": ["100% polyester", "100% بوليستر"], "sz": ["5XS-5XL (one size range)", "5XS-5XL (نطاق موحد)"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "AATU048-3", "full": "AATU048-3", "s": "newstar", "t": "set", "g": "unisex", "img": "img/AATU048-3.jpg", "qar": 110, "colors": 1, "d": {"en": "Match set (shirt + shorts)", "ar": "طقم مباريات (قميص + شورت)", "feat": [["Wide size range from 5XS to 5XL, for every beginner", "مقاسات واسعة من 5XS إلى 5XL تناسب جميع المبتدئين"], ["LN DRY fabric: soft, moisture-wicking and quick-dry", "قماش LN DRY: ناعم ويمتص الرطوبة ويجف بسرعة"]], "mat": ["100% polyester", "100% بوليستر"], "sz": ["5XS-5XL (one size range)", "5XS-5XL (نطاق موحد)"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "AATU048-4", "full": "AATU048-4", "s": "newstar", "t": "set", "g": "unisex", "img": "img/AATU048-4.jpg", "qar": 110, "colors": 1, "d": {"en": "Match set (shirt + shorts)", "ar": "طقم مباريات (قميص + شورت)", "feat": [["Wide size range from 5XS to 5XL, for every beginner", "مقاسات واسعة من 5XS إلى 5XL تناسب جميع المبتدئين"], ["LN DRY fabric: soft, moisture-wicking and quick-dry", "قماش LN DRY: ناعم ويمتص الرطوبة ويجف بسرعة"]], "mat": ["100% polyester", "100% بوليستر"], "sz": ["5XS-5XL (one size range)", "5XS-5XL (نطاق موحد)"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "AYKW145-1", "full": "AYKW145-1", "s": "newstar", "t": "pants", "g": "unisex", "img": "img/AYKW145-1.jpg", "qar": 110, "colors": 1, "d": {"en": "Track pants", "ar": "بنطال رياضي", "feat": [["Recycled stretch woven fabric with quick-dry tech", "قماش منسوج مرن معاد تدويره بتقنية الجفاف السريع"], ["Straight leg with zipped pockets", "قصة مستقيمة مع جيوب بسحّاب"]], "col": ["Black", "أسود"], "mat": ["86% polyester, 14% spandex", "86% بوليستر، 14% سباندكس"], "sz": ["XS-4XL", "XS-4XL"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "AAYW092-1", "full": "AAYW092-1", "s": "kids", "t": "jersey", "g": "youth", "img": "img/AAYW092-1.jpg", "qar": 135, "colors": 1, "d": {"en": "Kids' competition shirt — national team design", "ar": "قميص مباريات للأطفال — تصميم المنتخب الوطني", "feat": [["Junior version of the national team shirt", "نسخة الناشئين من قميص المنتخب الوطني"], ["Stretch knit with gradient line pattern", "قماش محبوك مرن بنقشة خطوط متدرجة"]], "col": ["Black", "أسود"], "mat": ["93% polyester, 7% spandex", "93% بوليستر، 7% سباندكس"], "sz": ["120–160 cm (kids)", "120–160 سم (أطفال)"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "AAYW092-2", "full": "AAYW092-2", "s": "kids", "t": "jersey", "g": "youth", "img": "img/AAYW092-2.jpg", "qar": 135, "colors": 1, "d": {"en": "Kids' competition shirt — national team design", "ar": "قميص مباريات للأطفال — تصميم المنتخب الوطني", "feat": [["Junior version of the national team shirt", "نسخة الناشئين من قميص المنتخب الوطني"], ["Stretch knit with gradient line pattern", "قماش محبوك مرن بنقشة خطوط متدرجة"]], "col": ["Shimmer blue", "أزرق لامع"], "mat": ["93% polyester, 7% spandex", "93% بوليستر، 7% سباندكس"], "sz": ["120–160 cm (kids)", "120–160 سم (أطفال)"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "AAYW092-3", "full": "AAYW092-3", "s": "kids", "t": "jersey", "g": "youth", "img": "img/AAYW092-3.jpg", "qar": 135, "colors": 1, "d": {"en": "Kids' competition shirt — national team design", "ar": "قميص مباريات للأطفال — تصميم المنتخب الوطني", "feat": [["Junior version of the national team shirt", "نسخة الناشئين من قميص المنتخب الوطني"], ["Stretch knit with gradient line pattern", "قماش محبوك مرن بنقشة خطوط متدرجة"]], "col": ["Snow violet", "بنفسجي فاتح"], "mat": ["93% polyester, 7% spandex", "93% بوليستر، 7% سباندكس"], "sz": ["120–160 cm (kids)", "120–160 سم (أطفال)"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "AAYW094-1", "full": "AAYW094-1", "s": "kids", "t": "jersey", "g": "youth", "img": "img/AAYW094-1.jpg", "qar": 135, "colors": 1, "d": {"en": "Kids' competition shirt — World Championships design", "ar": "قميص مباريات للأطفال — تصميم بطولة العالم", "feat": [["Junior version of the 2026 World Championships shirt", "نسخة الناشئين من قميص بطولة العالم 2026"], ["Diamond gradient pattern with rose detail", "نقشة معينات متدرجة مع تفاصيل الوردة"]], "col": ["Black", "أسود"], "mat": ["93% polyester, 7% spandex", "93% بوليستر، 7% سباندكس"], "sz": ["120–160 cm (kids)", "120–160 سم (أطفال)"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "AAYW094-2", "full": "AAYW094-2", "s": "kids", "t": "jersey", "g": "youth", "img": "img/AAYW094-2.jpg", "qar": 135, "colors": 1, "d": {"en": "Kids' competition shirt — World Championships design", "ar": "قميص مباريات للأطفال — تصميم بطولة العالم", "feat": [["Junior version of the 2026 World Championships shirt", "نسخة الناشئين من قميص بطولة العالم 2026"], ["Diamond gradient pattern with rose detail", "نقشة معينات متدرجة مع تفاصيل الوردة"]], "col": ["Cherry red", "أحمر كرزي"], "mat": ["93% polyester, 7% spandex", "93% بوليستر، 7% سباندكس"], "sz": ["120–160 cm (kids)", "120–160 سم (أطفال)"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "AAYW096-1", "full": "AAYW096-1", "s": "kids", "t": "jersey", "g": "youth", "img": "img/AAYW096-1.jpg", "qar": 110, "colors": 1, "d": {"en": "Kids' competition shirt", "ar": "قميص مباريات للأطفال", "feat": [["Mesh knit with 11% spandex for easy movement", "قماش شبكي بنسبة 11% سباندكس لسهولة الحركة"], ["Bright gradient design", "تصميم بألوان متدرجة زاهية"]], "col": ["Bright neon", "نيون لامع"], "mat": ["89% polyester, 11% spandex", "89% بوليستر، 11% سباندكس"], "sz": ["120–160 cm (kids)", "120–160 سم (أطفال)"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "AAYW096-2", "full": "AAYW096-2", "s": "kids", "t": "jersey", "g": "youth", "img": "img/AAYW096-2.jpg", "qar": 110, "colors": 1, "d": {"en": "Kids' competition shirt", "ar": "قميص مباريات للأطفال", "feat": [["Mesh knit with 11% spandex for easy movement", "قماش شبكي بنسبة 11% سباندكس لسهولة الحركة"], ["Bright gradient design", "تصميم بألوان متدرجة زاهية"]], "col": ["Dolphin blue", "أزرق دولفيني"], "mat": ["89% polyester, 11% spandex", "89% بوليستر، 11% سباندكس"], "sz": ["120–160 cm (kids)", "120–160 سم (أطفال)"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "AAPW072-1", "full": "AAPW072-1", "s": "kids", "t": "shorts", "g": "youth", "img": "img/AAPW072-1.jpg", "qar": 80, "colors": 1, "d": {"en": "Kids' competition shorts", "ar": "شورت مباريات للأطفال", "feat": [["Soft, light and stretchy", "ناعم وخفيف ومرن"]], "col": ["Black", "أسود"], "mat": ["90% polyester, 10% spandex", "90% بوليستر، 10% سباندكس"], "sz": ["120–160 cm (kids)", "120–160 سم (أطفال)"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "AAPW074-1", "full": "AAPW074-1", "s": "kids", "t": "shorts", "g": "youth", "img": "img/AAPW074-1.jpg", "qar": 55, "colors": 1, "d": {"en": "Kids' match shorts", "ar": "شورت مباريات للأطفال", "feat": [["Breathable mesh, quick-dry and great value", "قماش شبكي مسامي وسريع الجفاف بسعر مناسب"]], "col": ["Black", "أسود"], "mat": ["100% polyester", "100% بوليستر"], "sz": ["120–160 cm (kids)", "120–160 سم (أطفال)"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "AYKW143-1", "full": "AYKW143-1", "s": "champion", "t": "pants", "g": "men", "img": "img/AYKW143-1.jpg", "qar": 190, "colors": 1, "d": {"en": "Track pants — national team edition", "ar": "بنطال رياضي — إصدار المنتخب الوطني", "feat": [["Smooth stretch woven fabric", "قماش منسوج مرن وناعم"], ["3M reflective print and zipped hems", "طباعة عاكسة 3M وأطراف بسحّاب"]], "col": ["Deep sea blue", "أزرق بحري داكن"], "mat": ["90% polyester, 10% spandex", "90% بوليستر، 10% سباندكس"], "sz": ["XS-4XL", "XS-4XL"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "AYKW143-3", "full": "AYKW143-3", "s": "champion", "t": "pants", "g": "men", "img": "img/AYKW143-3.jpg", "qar": 190, "colors": 1, "d": {"en": "Track pants — national team edition", "ar": "بنطال رياضي — إصدار المنتخب الوطني", "feat": [["Smooth stretch woven fabric", "قماش منسوج مرن وناعم"], ["3M reflective print and zipped hems", "طباعة عاكسة 3M وأطراف بسحّاب"]], "col": ["Black", "أسود"], "mat": ["90% polyester, 10% spandex", "90% بوليستر، 10% سباندكس"], "sz": ["XS-4XL", "XS-4XL"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "AKLW123-1", "full": "AKLW123-1", "s": "champion", "t": "pants", "g": "unisex", "img": "img/AKLW123-1.jpg", "qar": 165, "colors": 1, "d": {"en": "Relaxed track pants", "ar": "بنطال رياضي واسع", "feat": [["300 g soft air-layer fabric, matches the zip jacket", "قماش هوائي ناعم 300 غرام، يتناسق مع الجاكيت"], ["Slightly relaxed straight-leg cut", "قصة مستقيمة واسعة قليلًا"]], "col": ["Black", "أسود"], "mat": ["47% cotton, 47% polyester, 6% spandex", "47% قطن، 47% بوليستر، 6% سباندكس"], "sz": ["XS-4XL", "XS-4XL"], "fit": ["Relaxed fit", "مقاس واسع"]}}, {"code": "AKLW123-2", "full": "AKLW123-2", "s": "champion", "t": "pants", "g": "unisex", "img": "img/AKLW123-2.jpg", "qar": 165, "colors": 1, "d": {"en": "Relaxed track pants", "ar": "بنطال رياضي واسع", "feat": [["300 g soft air-layer fabric, matches the zip jacket", "قماش هوائي ناعم 300 غرام، يتناسق مع الجاكيت"], ["Slightly relaxed straight-leg cut", "قصة مستقيمة واسعة قليلًا"]], "col": ["Deep sea blue", "أزرق بحري داكن"], "mat": ["47% cotton, 47% polyester, 6% spandex", "47% قطن، 47% بوليستر، 6% سباندكس"], "sz": ["XS-4XL", "XS-4XL"], "fit": ["Relaxed fit", "مقاس واسع"]}}, {"code": "AKLW119-2", "full": "AKLW119-2", "s": "champion", "t": "pants", "g": "men", "img": "img/AKLW119-2.jpg", "qar": 220, "colors": 1, "d": {"en": "Podium track pants", "ar": "بنطال منصة التتويج", "feat": [["Soft air-layer fabric with recycled fibre; anti-static", "قماش هوائي ناعم بألياف معاد تدويرها، مضاد للكهرباء الساكنة"], ["Side tape with iridescent logo", "شريط جانبي مع شعار بألوان متغيرة"]], "col": ["Black", "أسود"], "mat": ["90% polyester, 10% spandex", "90% بوليستر، 10% سباندكس"], "sz": ["XS-4XL", "XS-4XL"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "AKLW583-1", "full": "AKLW583-1", "s": "champion", "t": "pants", "g": "unisex", "img": "img/AKLW583-1.jpg", "qar": 220, "colors": 1, "d": {"en": "Heavyweight washed sweatpants", "ar": "بنطال قطني ثقيل بغسلة كلاسيكية", "feat": [["Heavy terry cotton with a vintage washed look", "قطن تيري ثقيل بمظهر مغسول كلاسيكي"], ["Drawcord hems: wear straight or gathered", "أطراف برباط: تُلبس مستقيمة أو مجمّعة"]], "col": ["Black", "أسود"], "mat": ["91% cotton, 9% polyester", "91% قطن، 9% بوليستر"], "sz": ["XS-4XL", "XS-4XL"], "fit": ["Relaxed fit", "مقاس واسع"]}}, {"code": "AAYW009-2", "full": "AAYW009-2", "s": "elite", "t": "jersey", "g": "unisex", "img": "img/AAYW009-2.jpg", "qar": 165, "colors": 1, "d": {"en": "Competition shirt", "ar": "قميص مباريات", "feat": [["Breathable quick-dry jacquard with recycled fibre", "جاكار مسامي سريع الجفاف بألياف معاد تدويرها"], ["Two-tone flat-knit collar with diamond detail", "ياقة مسطحة بلونين مع تفاصيل معينات"]], "col": ["Deep sea blue", "أزرق بحري داكن"], "mat": ["93% polyester, 7% spandex", "93% بوليستر، 7% سباندكس"], "sz": ["XS-4XL", "XS-4XL"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "AAYW009-4", "full": "AAYW009-4", "s": "elite", "t": "jersey", "g": "unisex", "img": "img/AAYW009-4.jpg", "qar": 165, "colors": 1, "d": {"en": "Competition shirt", "ar": "قميص مباريات", "feat": [["Breathable quick-dry jacquard with recycled fibre", "جاكار مسامي سريع الجفاف بألياف معاد تدويرها"], ["Two-tone flat-knit collar with diamond detail", "ياقة مسطحة بلونين مع تفاصيل معينات"]], "col": ["Century purple", "بنفسجي"], "mat": ["93% polyester, 7% spandex", "93% بوليستر، 7% سباندكس"], "sz": ["XS-4XL", "XS-4XL"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "AAYW009-5", "full": "AAYW009-5", "s": "elite", "t": "jersey", "g": "unisex", "img": "img/AAYW009-5.jpg", "qar": 165, "colors": 1, "d": {"en": "Competition shirt", "ar": "قميص مباريات", "feat": [["Breathable quick-dry jacquard with recycled fibre", "جاكار مسامي سريع الجفاف بألياف معاد تدويرها"], ["Two-tone flat-knit collar with diamond detail", "ياقة مسطحة بلونين مع تفاصيل معينات"]], "col": ["Snow violet", "بنفسجي فاتح"], "mat": ["93% polyester, 7% spandex", "93% بوليستر، 7% سباندكس"], "sz": ["XS-4XL", "XS-4XL"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "AAYW011-2", "full": "AAYW011-2", "s": "elite", "t": "jersey", "g": "unisex", "img": "img/AAYW011-2.jpg", "qar": 165, "colors": 1, "d": {"en": "Competition shirt", "ar": "قميص مباريات", "feat": [["Eco polyester-spandex jacquard, quick-dry", "جاكار بوليستر وسباندكس صديق للبيئة، سريع الجفاف"], ["Diamond gradient front with contrast collar", "واجهة بمعينات متدرجة مع ياقة متباينة"]], "col": ["Slate blue", "أزرق أردوازي"], "mat": ["93% polyester, 7% spandex", "93% بوليستر، 7% سباندكس"], "sz": ["XS-4XL", "XS-4XL"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "AAYW011-3", "full": "AAYW011-3", "s": "elite", "t": "jersey", "g": "unisex", "img": "img/AAYW011-3.jpg", "qar": 165, "colors": 1, "d": {"en": "Competition shirt", "ar": "قميص مباريات", "feat": [["Eco polyester-spandex jacquard, quick-dry", "جاكار بوليستر وسباندكس صديق للبيئة، سريع الجفاف"], ["Diamond gradient front with contrast collar", "واجهة بمعينات متدرجة مع ياقة متباينة"]], "col": ["Bright blue", "أزرق ساطع"], "mat": ["93% polyester, 7% spandex", "93% بوليستر، 7% سباندكس"], "sz": ["XS-4XL", "XS-4XL"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "AAYW011-4", "full": "AAYW011-4", "s": "elite", "t": "jersey", "g": "unisex", "img": "img/AAYW011-4.jpg", "qar": 165, "colors": 1, "d": {"en": "Competition shirt", "ar": "قميص مباريات", "feat": [["Eco polyester-spandex jacquard, quick-dry", "جاكار بوليستر وسباندكس صديق للبيئة، سريع الجفاف"], ["Diamond gradient front with contrast collar", "واجهة بمعينات متدرجة مع ياقة متباينة"]], "col": ["Neon purple", "بنفسجي نيون"], "mat": ["93% polyester, 7% spandex", "93% بوليستر، 7% سباندكس"], "sz": ["XS-4XL", "XS-4XL"], "fit": ["Regular fit", "مقاس عادي"]}}, {"code": "APPU011-1", "full": "APPU011-1", "s": "footwear", "t": "shoe", "g": "unisex", "img": "img/APPU011-1.jpg", "qar": 715, "colors": 1, "d": {"en": "Battle Dragon pro table tennis shoes", "ar": "حذاء تنس الطاولة الاحترافي Battle Dragon", "feat": [["Dragon graphic upper in premium microfibre with sandwich mesh", "واجهة بتصميم التنين من ألياف دقيقة فاخرة وشبك ثلاثي الطبقات"], ["Full-length BOOM foam midsole for cushioning and rebound", "نعل أوسط BOOM بطول القدم لامتصاص الصدمات والارتداد"], ["Carbon plate support and non-marking rubber outsole", "دعامة من ألياف الكربون ونعل مطاطي لا يترك أثرًا"]], "col": ["Gold / White", "ذهبي / أبيض"], "sz": ["Unisex 4.5-12", "للجنسين 4.5-12"]}}, {"code": "APPU029-1", "full": "APPU029-1", "s": "footwear", "t": "shoe", "g": "unisex", "img": "img/APPU029-1.jpg", "qar": 605, "colors": 1, "d": {"en": "Kirin 3.0 pro table tennis shoes", "ar": "حذاء تنس الطاولة الاحترافي Kirin 3.0", "feat": [["Latest BOOM-fibre upper, more breathable than 2.0", "واجهة بأحدث ألياف BOOM، أكثر تهوية من الإصدار 2.0"], ["Full-length BOOM cushioning and carbon plate", "توسيد BOOM بطول القدم ودعامة كربون"], ["TUFF OS outsole with Cool Shell ventilation", "نعل TUFF OS مع تهوية Cool Shell"]], "col": ["White / Bright blue", "أبيض / أزرق ساطع"], "sz": ["Unisex 4.5-12", "للجنسين 4.5-12"]}}, {"code": "APPU029-3", "full": "APPU029-3", "s": "footwear", "t": "shoe", "g": "unisex", "img": "img/APPU029-3.jpg", "qar": 605, "colors": 1, "d": {"en": "Kirin 3.0 pro table tennis shoes", "ar": "حذاء تنس الطاولة الاحترافي Kirin 3.0", "feat": [["Latest BOOM-fibre upper, more breathable than 2.0", "واجهة بأحدث ألياف BOOM، أكثر تهوية من الإصدار 2.0"], ["Full-length BOOM cushioning and carbon plate", "توسيد BOOM بطول القدم ودعامة كربون"], ["TUFF OS outsole with Cool Shell ventilation", "نعل TUFF OS مع تهوية Cool Shell"]], "sz": ["Unisex 4.5-12", "للجنسين 4.5-12"]}}, {"code": "APPU029-4", "full": "APPU029-4", "s": "footwear", "t": "shoe", "g": "unisex", "img": "img/APPU029-4.jpg", "qar": 605, "colors": 1, "d": {"en": "Kirin 3.0 pro table tennis shoes", "ar": "حذاء تنس الطاولة الاحترافي Kirin 3.0", "feat": [["Latest BOOM-fibre upper, more breathable than 2.0", "واجهة بأحدث ألياف BOOM، أكثر تهوية من الإصدار 2.0"], ["Full-length BOOM cushioning and carbon plate", "توسيد BOOM بطول القدم ودعامة كربون"], ["TUFF OS outsole with Cool Shell ventilation", "نعل TUFF OS مع تهوية Cool Shell"]], "sz": ["Unisex 4.5-12", "للجنسين 4.5-12"]}}, {"code": "APPU007-1", "full": "APPU007-1", "s": "footwear", "t": "shoe", "g": "unisex", "img": "img/APPU007-1.jpg", "qar": 605, "colors": 1, "d": {"en": "Pro table tennis shoes", "ar": "حذاء تنس الطاولة الاحترافي", "feat": [["TPU yarn upper for maximum breathability", "واجهة من خيوط TPU لأقصى تهوية"], ["Full-length BOOM midsole and carbon plate", "نعل أوسط BOOM بطول القدم ودعامة كربون"], ["TUFF OS high-wear rubber outsole", "نعل خارجي مطاطي TUFF OS عالي التحمل"]], "col": ["White / Shadow violet", "أبيض / بنفسجي داكن"], "sz": ["Unisex 4.5-12", "للجنسين 4.5-12"]}}, {"code": "APPV007-1", "full": "APPV007-1", "s": "footwear", "t": "shoe", "g": "unisex", "img": "img/APPV007-1.jpg", "qar": 605, "colors": 1, "d": {"en": "Mage 2.0 Pro table tennis shoes", "ar": "حذاء تنس الطاولة Mage 2.0 Pro", "feat": [["BOA quick-fit dial for fast on and off", "نظام BOA بقرص دوار للبس والخلع السريع"], ["Y-shaped carbon plate with full-length BOOM foam", "دعامة كربون بشكل Y مع توسيد BOOM بطول القدم"], ["GCU LOC all-weather grip, 40% more durable; wide fit", "نعل GCU LOC لكل الظروف، أكثر تحملًا بنسبة 40%؛ مقاس عريض"]], "col": ["White / Black / Neon pink", "أبيض / أسود / وردي نيون"], "sz": ["Unisex 4.5-12", "للجنسين 4.5-12"]}}, {"code": "APPV007-2", "full": "APPV007-2", "s": "footwear", "t": "shoe", "g": "unisex", "img": "img/APPV007-2.jpg", "qar": 605, "colors": 1, "d": {"en": "Mage 2.0 Pro table tennis shoes", "ar": "حذاء تنس الطاولة Mage 2.0 Pro", "feat": [["BOA quick-fit dial for fast on and off", "نظام BOA بقرص دوار للبس والخلع السريع"], ["Y-shaped carbon plate with full-length BOOM foam", "دعامة كربون بشكل Y مع توسيد BOOM بطول القدم"], ["GCU LOC all-weather grip, 40% more durable; wide fit", "نعل GCU LOC لكل الظروف، أكثر تحملًا بنسبة 40%؛ مقاس عريض"]], "sz": ["Unisex 4.5-12", "للجنسين 4.5-12"]}}, {"code": "APPU017-1", "full": "APPU017-1", "s": "footwear", "t": "shoe", "g": "unisex", "img": "img/APPU017-1.jpg", "qar": 495, "colors": 1, "d": {"en": "BOA table tennis shoes", "ar": "حذاء تنس الطاولة BOA", "feat": [["BOA Fit System with microfibre and mesh upper", "نظام BOA مع واجهة من الألياف الدقيقة والشبك"], ["Li-Ning Cloud midsole and TUFF OS outsole", "نعل أوسط Li-Ning Cloud ونعل خارجي TUFF OS"]], "col": ["White / Neon orange", "أبيض / برتقالي نيون"], "sz": ["Unisex 4.5-12", "للجنسين 4.5-12"]}}, {"code": "APPW013-1", "full": "APPW013-1", "s": "footwear", "t": "shoe", "g": "unisex", "img": "img/APPW013-1.jpg", "qar": 330, "colors": 1, "d": {"en": "Kirin Light 2.0 table tennis shoes", "ar": "حذاء تنس الطاولة Kirin Light 2.0", "feat": [["Light BOOM-fibre upper with TUFF TIP toe protection", "واجهة خفيفة بألياف BOOM مع حماية مقدمة القدم TUFF TIP"], ["Li-Ning Cloud Plus midsole and non-marking grip outsole", "نعل أوسط Cloud Plus ونعل خارجي لاصق لا يترك أثرًا"]], "col": ["White / Mineral purple", "أبيض / بنفسجي معدني"], "sz": ["Unisex 4.5-12", "للجنسين 4.5-12"]}}, {"code": "APPW013-2", "full": "APPW013-2", "s": "footwear", "t": "shoe", "g": "unisex", "img": "img/APPW013-2.jpg", "qar": 330, "colors": 1, "d": {"en": "Kirin Light 2.0 table tennis shoes", "ar": "حذاء تنس الطاولة Kirin Light 2.0", "feat": [["Light BOOM-fibre upper with TUFF TIP toe protection", "واجهة خفيفة بألياف BOOM مع حماية مقدمة القدم TUFF TIP"], ["Li-Ning Cloud Plus midsole and non-marking grip outsole", "نعل أوسط Cloud Plus ونعل خارجي لاصق لا يترك أثرًا"]], "sz": ["Unisex 4.5-12", "للجنسين 4.5-12"]}}, {"code": "ABLW025-1", "full": "ABLW025-1-2", "s": "accessories", "t": "duffel", "g": null, "img": "img/ABLW025-1-2.jpg", "qar": 330, "colors": 2, "d": {"en": "Team duffel bag 35 L", "ar": "حقيبة رياضية للفريق 35 لتر", "feat": [], "col": ["Black / grey · White / red", "أسود / رمادي · أبيض / أحمر"], "dim": ["56.5 × 26.5 × 30cm (35L)", "56.5 × 26.5 × 30cm (35L)"]}}, {"code": "ABSW187-1", "full": "ABSW187-1-2", "s": "accessories", "t": "backpack", "g": null, "img": "img/ABSW187-1-2.jpg", "qar": 330, "colors": 2, "d": {"en": "Team backpack 24 L — national team edition", "ar": "حقيبة ظهر للفريق 24 لتر — إصدار المنتخب الوطني", "feat": [["Padded front compartment for rackets", "جيب أمامي مبطن للمضارب"], ["Separate shoe and laptop compartments", "جيوب منفصلة للحذاء والحاسوب المحمول"]], "col": ["Black · Black / white", "أسود · أسود / أبيض"], "dim": ["31 × 16.5 × 51cm (24L)", "31 × 16.5 × 51cm (24L)"]}}, {"code": "ABJU033-1", "full": "ABJU033-1-2-3-4-5-6-7-8", "s": "accessories", "t": "case", "g": null, "img": "img/ABJU033-1-2-3-4-5-6-7-8.jpg", "qar": 110, "colors": 8, "d": {"en": "Racket case (double)", "ar": "حقيبة مضرب (مزدوجة)", "feat": [], "col": ["Gold · White · Blue · Green · Purple", "ذهبي · أبيض · أزرق · أخضر · بنفسجي"], "dim": ["30 × 21 × 8cm (2 compartments)", "30 × 21 × 8cm (جيبان)"]}}, {"code": "APPV001-2", "full": "APPV001-2", "s": "footwear", "t": "shoe", "g": "unisex", "img": "img/APPV001-2.jpg", "qar": 495, "colors": 1, "d": {"en": "Mage 2.0 table tennis shoes", "ar": "حذاء تنس الطاولة Mage 2.0", "feat": [["One-piece BOOM-fibre upper with BOA Fit System", "واجهة قطعة واحدة بألياف BOOM مع نظام BOA"], ["Dual-density forefoot for side-to-side stability", "مقدمة بكثافتين للثبات في الحركة الجانبية"], ["GCU LOC all-weather grip outsole", "نعل GCU LOC لاصق لكل الظروف"]], "col": ["White / Neon pink / Neon green", "أبيض / وردي نيون / أخضر نيون"], "sz": ["Unisex 4.5-12", "للجنسين 4.5-12"]}}, {"code": "APPV001-3", "full": "APPV001-3", "s": "footwear", "t": "shoe", "g": "unisex", "img": "img/APPV001-3.jpg", "qar": 495, "colors": 1, "d": {"en": "Mage 2.0 table tennis shoes", "ar": "حذاء تنس الطاولة Mage 2.0", "feat": [["One-piece BOOM-fibre upper with BOA Fit System", "واجهة قطعة واحدة بألياف BOOM مع نظام BOA"], ["Dual-density forefoot for side-to-side stability", "مقدمة بكثافتين للثبات في الحركة الجانبية"], ["GCU LOC all-weather grip outsole", "نعل GCU LOC لاصق لكل الظروف"]], "sz": ["Unisex 4.5-12", "للجنسين 4.5-12"]}}, {"code": "APPV001-4", "full": "APPV001-4", "s": "footwear", "t": "shoe", "g": "unisex", "img": "img/APPV001-4.jpg", "qar": 495, "colors": 1, "d": {"en": "Mage 2.0 table tennis shoes", "ar": "حذاء تنس الطاولة Mage 2.0", "feat": [["One-piece BOOM-fibre upper with BOA Fit System", "واجهة قطعة واحدة بألياف BOOM مع نظام BOA"], ["Dual-density forefoot for side-to-side stability", "مقدمة بكثافتين للثبات في الحركة الجانبية"], ["GCU LOC all-weather grip outsole", "نعل GCU LOC لاصق لكل الظروف"]], "sz": ["Unisex 4.5-12", "للجنسين 4.5-12"]}}, {"code": "ABJW019-1", "full": "ABJW019-1-2", "s": "accessories", "t": "case", "g": null, "img": "img/ABJW019-1-2.jpg", "qar": 110, "colors": 2, "d": {"en": "Racket case (double)", "ar": "حقيبة مضرب (مزدوجة)", "feat": [["Dark gold PU with dragon-scale line design", "جلد صناعي ذهبي داكن بتصميم قشور التنين"]], "col": ["Black · White", "أسود · أبيض"], "dim": ["19 × 29 × 9cm (2 compartments)", "19 × 29 × 9cm (جيبان)"]}}, {"code": "ABJW017-1", "full": "ABJW017-1-2", "s": "accessories", "t": "case", "g": null, "img": "img/ABJW017-1-2.jpg", "qar": 135, "colors": 2, "d": {"en": "Racket case (holds two rackets)", "ar": "حقيبة مضرب (تتسع لمضربين)", "feat": [], "col": ["Black · White", "أسود · أبيض"], "dim": ["30 × 20 × 8cm (1 compartment, 2 rackets)", "30 × 20 × 8cm (جيب واحد، مضربان)"]}}, {"code": "ABJU031-1", "full": "ABJU031-1", "s": "accessories", "t": "case", "g": null, "img": "img/ABJU031-1.jpg", "qar": 135, "colors": 1, "d": {"en": "Racket case (double) — signature design", "ar": "حقيبة مضرب (مزدوجة) — تصميم خاص", "feat": [["Special shimmer PU that shows moving light effects", "جلد صناعي لامع يعكس تأثيرات ضوئية متحركة"], ["Matte gold print with crown motif", "طباعة ذهبية مطفأة بزخرفة التاج"]], "col": ["Black", "أسود"], "dim": ["30 × 20.5 × 8.5cm (2 compartments)", "30 × 20.5 × 8.5cm (جيبان)"]}}, {"code": "ABJW021-1", "full": "ABJW021-1-2-3", "s": "accessories", "t": "case", "g": null, "img": "img/ABJW021-1-2-3.jpg", "qar": 75, "colors": 3, "d": {"en": "Racket case (single)", "ar": "حقيبة مضرب (مفردة)", "feat": [], "col": ["Silver · Galaxy purple · White", "فضي · بنفسجي مجري · أبيض"], "dim": ["19 × 29 × 8cm (1 compartment)", "19 × 29 × 8cm (جيب واحد)"]}}, {"code": "APPV001-5", "full": "APPV001-5", "s": "footwear", "t": "shoe", "g": "unisex", "img": "img/APPV001-5.jpg", "qar": 495, "colors": 1, "d": {"en": "Mage 2.0 table tennis shoes", "ar": "حذاء تنس الطاولة Mage 2.0", "feat": [["One-piece BOOM-fibre upper with BOA Fit System", "واجهة قطعة واحدة بألياف BOOM مع نظام BOA"], ["Dual-density forefoot for side-to-side stability", "مقدمة بكثافتين للثبات في الحركة الجانبية"], ["GCU LOC all-weather grip outsole", "نعل GCU LOC لاصق لكل الظروف"]], "sz": ["Unisex 4.5-12", "للجنسين 4.5-12"]}}, {"code": "APPU021-1", "full": "APPU021-1", "s": "footwear", "t": "shoe", "g": "unisex", "img": "img/APPU021-1.jpg", "qar": 385, "colors": 1, "d": {"en": "BOA table tennis shoes", "ar": "حذاء تنس الطاولة BOA", "feat": [["BOA quick-fit dial", "نظام BOA بقرص دوار سريع"], ["Cushioned midsole and durable rubber outsole", "نعل أوسط مريح ونعل مطاطي متين"]], "col": ["White / Neon red", "أبيض / أحمر نيون"], "sz": ["Unisex 4.5-12", "للجنسين 4.5-12"]}}, {"code": "APPU021-2", "full": "APPU021-2", "s": "footwear", "t": "shoe", "g": "unisex", "img": "img/APPU021-2.jpg", "qar": 385, "colors": 1, "d": {"en": "BOA table tennis shoes", "ar": "حذاء تنس الطاولة BOA", "feat": [["BOA quick-fit dial", "نظام BOA بقرص دوار سريع"], ["Cushioned midsole and durable rubber outsole", "نعل أوسط مريح ونعل مطاطي متين"]], "sz": ["Unisex 4.5-12", "للجنسين 4.5-12"]}}, {"code": "APPU021-7", "full": "APPU021-7", "s": "footwear", "t": "shoe", "g": "unisex", "img": "img/APPU021-7.jpg", "qar": 385, "colors": 1, "d": {"en": "BOA table tennis shoes", "ar": "حذاء تنس الطاولة BOA", "feat": [["BOA quick-fit dial", "نظام BOA بقرص دوار سريع"], ["Cushioned midsole and durable rubber outsole", "نعل أوسط مريح ونعل مطاطي متين"]], "sz": ["Unisex 4.5-12", "للجنسين 4.5-12"]}}, {"code": "APPU021-8", "full": "APPU021-8", "s": "footwear", "t": "shoe", "g": "unisex", "img": "img/APPU021-8.jpg", "qar": 385, "colors": 1, "d": {"en": "BOA table tennis shoes", "ar": "حذاء تنس الطاولة BOA", "feat": [["BOA quick-fit dial", "نظام BOA بقرص دوار سريع"], ["Cushioned midsole and durable rubber outsole", "نعل أوسط مريح ونعل مطاطي متين"]], "sz": ["Unisex 4.5-12", "للجنسين 4.5-12"]}}, {"code": "APPU021-9", "full": "APPU021-9", "s": "footwear", "t": "shoe", "g": "unisex", "img": "img/APPU021-9.jpg", "qar": 385, "colors": 1, "d": {"en": "BOA table tennis shoes", "ar": "حذاء تنس الطاولة BOA", "feat": [["BOA quick-fit dial", "نظام BOA بقرص دوار سريع"], ["Cushioned midsole and durable rubber outsole", "نعل أوسط مريح ونعل مطاطي متين"]], "sz": ["Unisex 4.5-12", "للجنسين 4.5-12"]}}, {"code": "APPU015-4", "full": "APPU015-4", "s": "footwear", "t": "shoe", "g": "unisex", "img": "img/APPU015-4.jpg", "qar": 440, "colors": 1, "d": {"en": "Champion table tennis shoes — Eagle Eye series", "ar": "حذاء تنس الطاولة Champion — سلسلة Eagle Eye", "feat": [["Microfibre and 3D mesh for support and airflow", "ألياف دقيقة وشبك ثلاثي الأبعاد للدعم والتهوية"], ["Full-length Li-Ning Cloud midsole", "نعل أوسط Li-Ning Cloud بطول القدم"], ["TUFF OS outsole and TUFF TIP toe", "نعل TUFF OS ومقدمة TUFF TIP"]], "col": ["White", "أبيض"], "sz": ["Unisex 4.5-12", "للجنسين 4.5-12"]}}, {"code": "APPU015-5", "full": "APPU015-5", "s": "footwear", "t": "shoe", "g": "unisex", "img": "img/APPU015-5.jpg", "qar": 440, "colors": 1, "d": {"en": "Champion table tennis shoes — Eagle Eye series", "ar": "حذاء تنس الطاولة Champion — سلسلة Eagle Eye", "feat": [["Microfibre and 3D mesh for support and airflow", "ألياف دقيقة وشبك ثلاثي الأبعاد للدعم والتهوية"], ["Full-length Li-Ning Cloud midsole", "نعل أوسط Li-Ning Cloud بطول القدم"], ["TUFF OS outsole and TUFF TIP toe", "نعل TUFF OS ومقدمة TUFF TIP"]], "sz": ["Unisex 4.5-12", "للجنسين 4.5-12"]}}, {"code": "APPU015-6", "full": "APPU015-6", "s": "footwear", "t": "shoe", "g": "unisex", "img": "img/APPU015-6.jpg", "qar": 440, "colors": 1, "d": {"en": "Champion table tennis shoes — Eagle Eye series", "ar": "حذاء تنس الطاولة Champion — سلسلة Eagle Eye", "feat": [["Microfibre and 3D mesh for support and airflow", "ألياف دقيقة وشبك ثلاثي الأبعاد للدعم والتهوية"], ["Full-length Li-Ning Cloud midsole", "نعل أوسط Li-Ning Cloud بطول القدم"], ["TUFF OS outsole and TUFF TIP toe", "نعل TUFF OS ومقدمة TUFF TIP"]], "sz": ["Unisex 4.5-12", "للجنسين 4.5-12"]}}, {"code": "APPU027-2", "full": "APPU027-2", "s": "footwear", "t": "shoe", "g": "unisex", "img": "img/APPU027-2.jpg", "qar": 425, "colors": 1, "d": {"en": "Table tennis shoes", "ar": "حذاء تنس الطاولة", "feat": [["Microfibre upper with Cool Shell ventilation", "واجهة من الألياف الدقيقة مع تهوية Cool Shell"], ["BOUNSE+ forefoot and BOOM heel cushioning; wide fit", "مقدمة BOUNSE+ وكعب BOOM للتوسيد؛ مقاس عريض"]], "col": ["White / Neon jade / Neon pink", "أبيض / أخضر يشمي نيون / وردي نيون"], "sz": ["Unisex 4.5-12", "للجنسين 4.5-12"]}}, {"code": "APPU027-4", "full": "APPU027-4", "s": "footwear", "t": "shoe", "g": "unisex", "img": "img/APPU027-4.jpg", "qar": 425, "colors": 1, "d": {"en": "Table tennis shoes", "ar": "حذاء تنس الطاولة", "feat": [["Microfibre upper with Cool Shell ventilation", "واجهة من الألياف الدقيقة مع تهوية Cool Shell"], ["BOUNSE+ forefoot and BOOM heel cushioning; wide fit", "مقدمة BOUNSE+ وكعب BOOM للتوسيد؛ مقاس عريض"]], "sz": ["Unisex 4.5-12", "للجنسين 4.5-12"]}}, {"code": "APPV005-3", "full": "APPV005-3", "s": "footwear", "t": "shoe", "g": "unisex", "img": "img/APPV005-3.jpg", "qar": 440, "colors": 1, "d": {"en": "Eagle Eye 3.0 Pro table tennis shoes", "ar": "حذاء تنس الطاولة Eagle Eye 3.0 Pro", "feat": [["BOUNSE+ forefoot and BOOM heel cushioning", "مقدمة BOUNSE+ وكعب BOOM للتوسيد"], ["TUFF OS outsole with PROBAR LOC support", "نعل TUFF OS مع دعامة PROBAR LOC"]], "col": ["White / Bright blue", "أبيض / أزرق ساطع"], "sz": ["Unisex 4.5-12", "للجنسين 4.5-12"]}}, {"code": "APPV005-4", "full": "APPV005-4", "s": "footwear", "t": "shoe", "g": "unisex", "img": "img/APPV005-4.jpg", "qar": 440, "colors": 1, "d": {"en": "Eagle Eye 3.0 Pro table tennis shoes", "ar": "حذاء تنس الطاولة Eagle Eye 3.0 Pro", "feat": [["BOUNSE+ forefoot and BOOM heel cushioning", "مقدمة BOUNSE+ وكعب BOOM للتوسيد"], ["TUFF OS outsole with PROBAR LOC support", "نعل TUFF OS مع دعامة PROBAR LOC"]], "sz": ["Unisex 4.5-12", "للجنسين 4.5-12"]}}, {"code": "APPV005-5", "full": "APPV005-5", "s": "footwear", "t": "shoe", "g": "unisex", "img": "img/APPV005-5.jpg", "qar": 440, "colors": 1, "d": {"en": "Eagle Eye 3.0 Pro table tennis shoes", "ar": "حذاء تنس الطاولة Eagle Eye 3.0 Pro", "feat": [["BOUNSE+ forefoot and BOOM heel cushioning", "مقدمة BOUNSE+ وكعب BOOM للتوسيد"], ["TUFF OS outsole with PROBAR LOC support", "نعل TUFF OS مع دعامة PROBAR LOC"]], "sz": ["Unisex 4.5-12", "للجنسين 4.5-12"]}}, {"code": "APPV005-8", "full": "APPV005-8", "s": "footwear", "t": "shoe", "g": "unisex", "img": "img/APPV005-8.jpg", "qar": 440, "colors": 1, "d": {"en": "Eagle Eye 3.0 Pro table tennis shoes", "ar": "حذاء تنس الطاولة Eagle Eye 3.0 Pro", "feat": [["BOUNSE+ forefoot and BOOM heel cushioning", "مقدمة BOUNSE+ وكعب BOOM للتوسيد"], ["TUFF OS outsole with PROBAR LOC support", "نعل TUFF OS مع دعامة PROBAR LOC"]], "sz": ["Unisex 4.5-12", "للجنسين 4.5-12"]}}, {"code": "APPV005-9", "full": "APPV005-9", "s": "footwear", "t": "shoe", "g": "unisex", "img": "img/APPV005-9.jpg", "qar": 440, "colors": 1, "d": {"en": "Eagle Eye 3.0 Pro table tennis shoes", "ar": "حذاء تنس الطاولة Eagle Eye 3.0 Pro", "feat": [["BOUNSE+ forefoot and BOOM heel cushioning", "مقدمة BOUNSE+ وكعب BOOM للتوسيد"], ["TUFF OS outsole with PROBAR LOC support", "نعل TUFF OS مع دعامة PROBAR LOC"]], "sz": ["Unisex 4.5-12", "للجنسين 4.5-12"]}}, {"code": "APPV003-1", "full": "APPV003-1", "s": "footwear", "t": "shoe", "g": "unisex", "img": "img/APPV003-1.jpg", "qar": 330, "colors": 1, "d": {"en": "Eagle Eye 3.0 table tennis shoes", "ar": "حذاء تنس الطاولة Eagle Eye 3.0", "feat": [["Leather-style upper with large logo design", "واجهة بطابع الجلد مع شعار كبير"], ["PROBAR LOC anti-twist support; wide fit", "دعامة PROBAR LOC ضد الالتواء؛ مقاس عريض"]], "col": ["White / Cinnabar red / Shadow violet", "أبيض / أحمر قرمزي / بنفسجي داكن"], "sz": ["Unisex 4.5-12", "للجنسين 4.5-12"]}}, {"code": "APPV003-5", "full": "APPV003-5", "s": "footwear", "t": "shoe", "g": "unisex", "img": "img/APPV003-5.jpg", "qar": 330, "colors": 1, "d": {"en": "Eagle Eye 3.0 table tennis shoes", "ar": "حذاء تنس الطاولة Eagle Eye 3.0", "feat": [["Leather-style upper with large logo design", "واجهة بطابع الجلد مع شعار كبير"], ["PROBAR LOC anti-twist support; wide fit", "دعامة PROBAR LOC ضد الالتواء؛ مقاس عريض"]], "sz": ["Unisex 4.5-12", "للجنسين 4.5-12"]}}, {"code": "APPV003-6", "full": "APPV003-6", "s": "footwear", "t": "shoe", "g": "unisex", "img": "img/APPV003-6.jpg", "qar": 330, "colors": 1, "d": {"en": "Eagle Eye 3.0 table tennis shoes", "ar": "حذاء تنس الطاولة Eagle Eye 3.0", "feat": [["Leather-style upper with large logo design", "واجهة بطابع الجلد مع شعار كبير"], ["PROBAR LOC anti-twist support; wide fit", "دعامة PROBAR LOC ضد الالتواء؛ مقاس عريض"]], "sz": ["Unisex 4.5-12", "للجنسين 4.5-12"]}}, {"code": "APPV003-7", "full": "APPV003-7", "s": "footwear", "t": "shoe", "g": "unisex", "img": "img/APPV003-7.jpg", "qar": 330, "colors": 1, "d": {"en": "Eagle Eye 3.0 table tennis shoes", "ar": "حذاء تنس الطاولة Eagle Eye 3.0", "feat": [["Leather-style upper with large logo design", "واجهة بطابع الجلد مع شعار كبير"], ["PROBAR LOC anti-twist support; wide fit", "دعامة PROBAR LOC ضد الالتواء؛ مقاس عريض"]], "sz": ["Unisex 4.5-12", "للجنسين 4.5-12"]}}, {"code": "APPV003-8", "full": "APPV003-8", "s": "footwear", "t": "shoe", "g": "unisex", "img": "img/APPV003-8.jpg", "qar": 330, "colors": 1, "d": {"en": "Eagle Eye 3.0 table tennis shoes", "ar": "حذاء تنس الطاولة Eagle Eye 3.0", "feat": [["Leather-style upper with large logo design", "واجهة بطابع الجلد مع شعار كبير"], ["PROBAR LOC anti-twist support; wide fit", "دعامة PROBAR LOC ضد الالتواء؛ مقاس عريض"]], "sz": ["Unisex 4.5-12", "للجنسين 4.5-12"]}}, {"code": "APPV009-1", "full": "APPV009-1", "s": "footwear", "t": "shoe", "g": "unisex", "img": "img/APPV009-1.jpg", "qar": 330, "colors": 1, "d": {"en": "ICT 2.0 training shoes (wide fit)", "ar": "حذاء التدريب ICT 2.0 (مقاس عريض)", "feat": [["Indoor and outdoor table tennis shoe", "حذاء لتنس الطاولة في الداخل والخارج"], ["Breathable mesh upper with TUFF TIP toe; wide fit", "واجهة شبكية مسامية مع مقدمة TUFF TIP؛ مقاس عريض"]], "col": ["White", "أبيض"], "sz": ["Unisex 4.5-12", "للجنسين 4.5-12"]}}, {"code": "APPV009-2", "full": "APPV009-2", "s": "footwear", "t": "shoe", "g": "unisex", "img": "img/APPV009-2.jpg", "qar": 330, "colors": 1, "d": {"en": "ICT 2.0 training shoes (wide fit)", "ar": "حذاء التدريب ICT 2.0 (مقاس عريض)", "feat": [["Indoor and outdoor table tennis shoe", "حذاء لتنس الطاولة في الداخل والخارج"], ["Breathable mesh upper with TUFF TIP toe; wide fit", "واجهة شبكية مسامية مع مقدمة TUFF TIP؛ مقاس عريض"]], "sz": ["Unisex 4.5-12", "للجنسين 4.5-12"]}}, {"code": "APPV009-4", "full": "APPV009-4", "s": "footwear", "t": "shoe", "g": "unisex", "img": "img/APPV009-4.jpg", "qar": 330, "colors": 1, "d": {"en": "ICT 2.0 training shoes (wide fit)", "ar": "حذاء التدريب ICT 2.0 (مقاس عريض)", "feat": [["Indoor and outdoor table tennis shoe", "حذاء لتنس الطاولة في الداخل والخارج"], ["Breathable mesh upper with TUFF TIP toe; wide fit", "واجهة شبكية مسامية مع مقدمة TUFF TIP؛ مقاس عريض"]], "sz": ["Unisex 4.5-12", "للجنسين 4.5-12"]}}, {"code": "APPU010-1", "full": "APPU010-1", "s": "footwear", "t": "shoe", "g": "youth", "img": "img/APPU010-1.jpg", "qar": 275, "colors": 1, "d": {"en": "Kids' training shoes", "ar": "حذاء تدريب للأطفال", "feat": [], "col": ["Gold / White", "ذهبي / أبيض"], "sz": ["Kids 0.5-3.5", "أطفال 0.5-3.5"]}}, {"code": "APTU017-1", "full": "APTU017-1", "s": "footwear", "t": "shoe", "g": "youth", "img": "img/APTU017-1.jpg", "qar": 220, "colors": 1, "d": {"en": "Kids' Battle Dragon training shoes", "ar": "حذاء تدريب Battle Dragon للأطفال", "feat": [["Same look as the adult Battle Dragon", "نفس تصميم حذاء Battle Dragon للكبار"], ["BOA kids' quick-fit system and BOUNSE+ forefoot", "نظام BOA السريع للأطفال ومقدمة BOUNSE+"]], "col": ["White / Neon orange", "أبيض / برتقالي نيون"], "sz": ["Kids 0.5-3.5", "أطفال 0.5-3.5"]}}, {"code": "APTU017-3", "full": "APTU017-3", "s": "footwear", "t": "shoe", "g": "youth", "img": "img/APTU017-3.jpg", "qar": 220, "colors": 1, "d": {"en": "Kids' Battle Dragon training shoes", "ar": "حذاء تدريب Battle Dragon للأطفال", "feat": [["Same look as the adult Battle Dragon", "نفس تصميم حذاء Battle Dragon للكبار"], ["BOA kids' quick-fit system and BOUNSE+ forefoot", "نظام BOA السريع للأطفال ومقدمة BOUNSE+"]], "sz": ["Kids 0.5-3.5", "أطفال 0.5-3.5"]}}, {"code": "APTU017-5", "full": "APTU017-5", "s": "footwear", "t": "shoe", "g": "youth", "img": "img/APTU017-5.jpg", "qar": 220, "colors": 1, "d": {"en": "Kids' Battle Dragon training shoes", "ar": "حذاء تدريب Battle Dragon للأطفال", "feat": [["Same look as the adult Battle Dragon", "نفس تصميم حذاء Battle Dragon للكبار"], ["BOA kids' quick-fit system and BOUNSE+ forefoot", "نظام BOA السريع للأطفال ومقدمة BOUNSE+"]], "sz": ["Kids 0.5-3.5", "أطفال 0.5-3.5"]}}, {"code": "APPV019-2", "full": "APPV019-2", "s": "footwear", "t": "shoe", "g": "youth", "img": "img/APPV019-2.jpg", "qar": 165, "colors": 1, "d": {"en": "Kids' training shoes (velcro)", "ar": "حذاء تدريب للأطفال (لاصق)", "feat": [["Velcro strap so kids can put them on easily", "شريط لاصق ليلبسه الأطفال بسهولة"], ["Light Li-Ning Cloud midsole with Air Fluid ventilation", "نعل أوسط خفيف Li-Ning Cloud مع تهوية Air Fluid"]], "col": ["Kiwi yellow / Moon blue", "أصفر كيوي / أزرق فاتح"], "sz": ["Kids 10C-3.5", "أطفال 10C-3.5"]}}, {"code": "APPW011-1", "full": "APPW011-1", "s": "footwear", "t": "shoe", "g": "youth", "img": "img/APPW011-1.jpg", "qar": 220, "colors": 1, "d": {"en": "Kids' training shoes", "ar": "حذاء تدريب للأطفال", "feat": [["Microfibre and mesh for support and breathability", "ألياف دقيقة وشبك للدعم والتهوية"], ["Easy dial fastening for kids", "إغلاق سهل بقرص دوار للأطفال"]], "col": ["White / Flame red / Black", "أبيض / أحمر ناري / أسود"], "sz": ["Kids 0.5-5", "أطفال 0.5-5"]}}, {"code": "APPW011-4", "full": "APPW011-4", "s": "footwear", "t": "shoe", "g": "youth", "img": "img/APPW011-4.jpg", "qar": 220, "colors": 1, "d": {"en": "Kids' training shoes", "ar": "حذاء تدريب للأطفال", "feat": [["Microfibre and mesh for support and breathability", "ألياف دقيقة وشبك للدعم والتهوية"], ["Easy dial fastening for kids", "إغلاق سهل بقرص دوار للأطفال"]], "sz": ["Kids 0.5-5", "أطفال 0.5-5"]}}, {"code": "APPW011-5", "full": "APPW011-5", "s": "footwear", "t": "shoe", "g": "youth", "img": "img/APPW011-5.jpg", "qar": 220, "colors": 1, "d": {"en": "Kids' training shoes", "ar": "حذاء تدريب للأطفال", "feat": [["Microfibre and mesh for support and breathability", "ألياف دقيقة وشبك للدعم والتهوية"], ["Easy dial fastening for kids", "إغلاق سهل بقرص دوار للأطفال"]], "sz": ["Kids 0.5-5", "أطفال 0.5-5"]}}, {"code": "APCU003-1", "full": "APCU003-1", "s": "footwear", "t": "slides", "g": "unisex", "img": "img/APCU003-1.jpg", "qar": 80, "colors": 1, "d": {"en": "CHINA dragon slides", "ar": "شبشب CHINA بتصميم التنين", "feat": [["Olympic CHINA dragon graphic", "رسمة التنين الأولمبية CHINA"], ["Thick, comfortable EVA sole", "نعل EVA سميك ومريح"]], "col": ["White / Red", "أبيض / أحمر"], "sz": ["Unisex 5-12", "للجنسين 5-12"]}}, {"code": "ALSS005-1", "full": "ALSS005-1", "s": "footwear", "t": "slides", "g": "unisex", "img": "img/ALSS005-1.jpg", "qar": 110, "colors": 1, "d": {"en": "CHN team slides", "ar": "شبشب فريق CHN", "feat": [["Red and yellow team colours with 中国 lettering", "ألوان الفريق الأحمر والأصفر مع كلمة 中国"], ["Quick-drain rubber top; light non-slip sole", "سطح مطاطي لا يحتفظ بالماء؛ نعل خفيف مانع للانزلاق"]], "col": ["Red / Dandelion yellow", "أحمر / أصفر"], "sz": ["Unisex 5-12", "للجنسين 5-12"]}}, {"code": "ABLW027-1", "full": "ABLW027-1-2-3", "s": "accessories", "t": "duffel", "g": null, "img": "img/ABLW027-1-2-3.jpg", "qar": 165, "colors": 3, "d": {"en": "Duffel bag 26 L", "ar": "حقيبة رياضية 26 لتر", "feat": [], "col": ["Deep sea blue / Calm blue · Neon purple / White", "أزرق بحري داكن / أزرق هادئ · بنفسجي نيون / أبيض"], "dim": ["47 × 19 × 29cm (26L)", "47 × 19 × 29cm (26L)"]}}, {"code": "APPU027-5", "full": "APPU027-5", "s": "footwear", "t": "shoe", "g": "unisex", "img": "img/APPU027-5.jpg", "qar": 425, "colors": 1, "d": {"en": "Table tennis shoes", "ar": "حذاء تنس الطاولة", "feat": [["Microfibre upper with Cool Shell ventilation", "واجهة من الألياف الدقيقة مع تهوية Cool Shell"], ["BOUNSE+ forefoot and BOOM heel cushioning; wide fit", "مقدمة BOUNSE+ وكعب BOOM للتوسيد؛ مقاس عريض"]], "sz": ["Unisex 4.5-12", "للجنسين 4.5-12"]}}, {"code": "ABJW023-1", "full": "ABJW023-1-2-3", "s": "accessories", "t": "case", "g": null, "img": "img/ABJW023-1-2-3.jpg", "qar": 45, "colors": 3, "d": {"en": "Slim racket case (single)", "ar": "حقيبة مضرب نحيفة (مفردة)", "feat": [], "col": ["Silver · Deep sea blue · Cloud blue", "فضي · أزرق بحري داكن · أزرق سماوي"], "dim": ["19 × 29 × 3cm (1 compartment)", "19 × 29 × 3cm (جيب واحد)"]}}, {"code": "AWSW105-1", "full": "AWSW105-1-2-3", "s": "accessories", "t": "socks", "g": null, "img": "img/AWSW105-1-2-3.jpg", "qar": 25, "colors": 3, "d": {"en": "Half-terry ankle socks", "ar": "جوارب قصيرة نصف تيري", "feat": [], "col": ["White / Cinnabar red · White / Deep sea blue", "أبيض / أحمر قرمزي · أبيض / أزرق بحري داكن"], "mat": ["57% polyester, 32% cotton", "57% بوليستر، 32% قطن"], "sz": ["S (20-22)/M (22-24)/L (24-26)", "S (20-22)/M (22-24)/L (24-26)"]}}, {"code": "ABSW189-1", "full": "ABSW189-1-2-3", "s": "accessories", "t": "backpack", "g": null, "img": "img/ABSW189-1-2-3.jpg", "qar": 220, "colors": 3, "d": {"en": "Backpack 25 L", "ar": "حقيبة ظهر 25 لتر", "feat": [["Seven separate pockets, including a shoe compartment", "سبعة جيوب منفصلة منها جيب للحذاء"], ["Light, water-repellent material", "خامة خفيفة مقاومة للماء"]], "col": ["Black · Deep sea blue / Calm blue · Neon purple", "أسود · أزرق بحري داكن / أزرق هادئ · بنفسجي نيون"], "dim": ["32 × 20.5 × 46cm (25L)", "32 × 20.5 × 46cm (25L)"]}}, {"code": "ABSW191-1", "full": "ABSW191-1-2", "s": "accessories", "t": "backpack", "g": null, "img": "img/ABSW191-1-2.jpg", "qar": 135, "colors": 2, "d": {"en": "Backpack 22 L", "ar": "حقيبة ظهر 22 لتر", "feat": [], "col": ["Black · Cloud blue", "أسود · أزرق سماوي"], "dim": ["31.5 × 16 × 45.5cm (22L)", "31.5 × 16 × 45.5cm (22L)"]}}, {"code": "AWSW103-1", "full": "AWSW103-1-2-3", "s": "accessories", "t": "socks", "g": null, "img": "img/AWSW103-1-2-3.jpg", "qar": 20, "colors": 3, "d": {"en": "Half-terry ankle socks", "ar": "جوارب قصيرة نصف تيري", "feat": [], "col": ["White / Cinnabar red · White / Deep sea blue", "أبيض / أحمر قرمزي · أبيض / أزرق بحري داكن"], "mat": ["65% polyester, 28% cotton", "65% بوليستر، 28% قطن"], "sz": ["S (20-22)/M (22-24)/L (24-26)", "S (20-22)/M (22-24)/L (24-26)"]}}, {"code": "AWTW051-1", "full": "AWTW051-1-2", "s": "accessories", "t": "socks", "g": null, "img": "img/AWTW051-1-2.jpg", "qar": 45, "colors": 2, "d": {"en": "Training ankle socks — 3 pairs", "ar": "جوارب تدريب قصيرة — 3 أزواج", "feat": [["Quick-dry antibacterial yarn, resists odour", "خيوط سريعة الجفاف ومضادة للبكتيريا تقاوم الروائح"]], "col": ["Off-white / Antarctic grey / Black", "أبيض مائل للبيج / رمادي فاتح / أسود"], "mat": ["80% polyester, 32% cotton, 2% spandex", "80% بوليستر، 32% قطن، 2% سباندكس"], "sz": ["S (20-22)/M (22-24)/L (24-26)", "S (20-22)/M (22-24)/L (24-26)"]}}, {"code": "ABSW193-1", "full": "ABSW193-1-2", "s": "accessories", "t": "backpack", "g": null, "img": "img/ABSW193-1-2.jpg", "qar": 135, "colors": 2, "d": {"en": "Kids' backpack 14 L", "ar": "حقيبة ظهر للأطفال 14 لتر", "feat": [], "col": ["Chinchilla brown / Pebble grey / Amber orange", "بني / رمادي فاتح / برتقالي كهرماني"], "dim": ["28 × 13 × 38.5cm (14L)", "28 × 13 × 38.5cm (14L)"]}}, {"code": "AWSW107-3", "full": "AWSW107-3", "s": "accessories", "t": "socks", "g": null, "img": "img/AWSW107-3.jpg", "qar": 20, "colors": 1, "d": {"en": "Low-cut half-terry socks", "ar": "جوارب منخفضة نصف تيري", "feat": [["Cushioned ankle with supportive elastic band", "كاحل مبطن مع شريط مطاطي داعم"], ["Antibacterial yarn", "خيوط مضادة للبكتيريا"]], "col": ["White / Bright sky blue", "أبيض / أزرق سماوي ساطع"], "mat": ["72.1% cotton, 18.1% polyester", "72.1% قطن، 18.1% بوليستر"], "sz": ["S (20-22)/M (22-24)/L (24-26)", "S (20-22)/M (22-24)/L (24-26)"]}}, {"code": "AWTV009-2", "full": "AWTV009-2-3", "s": "accessories", "t": "socks", "g": null, "img": "img/AWTV009-2-3.jpg", "qar": 30, "colors": 2, "d": {"en": "Everyday socks — 3 pairs", "ar": "جوارب يومية — 3 أزواج", "feat": [], "col": ["Black / White / black / White / blue", "أسود / أبيض / أسود / أبيض / أزرق"], "mat": ["cotton 81.1%, nylon 16.8%, spandex 2.1%", "قطن 81.1%، نايلون 16.8%، سباندكس 2.1%"], "sz": ["S (20-22)/M (22-24)/L (24-26)", "S (20-22)/M (22-24)/L (24-26)"]}}, {"code": "AHWV007-1", "full": "AHWV007-1-2-3-4", "s": "accessories", "t": "wristband", "g": null, "img": "img/AHWV007-1-2-3-4.jpg", "qar": 15, "colors": 4, "d": {"en": "Wristband", "ar": "رباط معصم", "feat": [], "col": ["Black · Dream blue", "أسود · أزرق حالم"], "dim": ["8 × 7cm", "8 × 7cm"]}}, {"code": "APPV019-9", "full": "APPV019-9", "s": "footwear", "t": "shoe", "g": "youth", "img": "img/APPV019-9.jpg", "qar": 165, "colors": 1, "d": {"en": "Kids' training shoes (velcro)", "ar": "حذاء تدريب للأطفال (لاصق)", "feat": [["Velcro strap so kids can put them on easily", "شريط لاصق ليلبسه الأطفال بسهولة"], ["Light Li-Ning Cloud midsole with Air Fluid ventilation", "نعل أوسط خفيف Li-Ning Cloud مع تهوية Air Fluid"]], "sz": ["Kids 10C-3.5", "أطفال 10C-3.5"]}}, {"code": "AQAU043-1", "full": "AQAU043-1-2-3-4", "s": "accessories", "t": "headband", "g": null, "img": "img/AQAU043-1-2-3-4.jpg", "qar": 15, "colors": 4, "d": {"en": "Headband", "ar": "رباط رأس", "feat": [], "col": ["Black · Blue", "أسود · أزرق"], "dim": ["21 × 5.5cm", "21 × 5.5cm"]}}, {"code": "AMJW003-1", "full": "AMJW003-1-2", "s": "accessories", "t": "towel", "g": null, "img": "img/AMJW003-1-2.jpg", "qar": 55, "colors": 2, "d": {"en": "Sports towel", "ar": "منشفة رياضية", "feat": [], "col": ["Flame red · Snow violet", "أحمر ناري · بنفسجي فاتح"], "dim": ["90 × 45cm", "90 × 45cm"]}}, {"code": "ABLV063-1", "full": "ABLV063-1-2", "s": "accessories", "t": "duffel", "g": null, "img": "img/ABLV063-1-2.jpg", "qar": 75, "colors": 2, "d": {"en": "Compact duffel bag 11.5 L", "ar": "حقيبة رياضية صغيرة 11.5 لتر", "feat": [["Front compartment holds a racket separately", "جيب أمامي لحفظ المضرب بشكل منفصل"], ["Light 600D water-repellent material", "خامة 600D خفيفة مقاومة للماء"]], "col": ["Black · White / blue", "أسود · أبيض / أزرق"], "dim": ["35 × 19.5 × 19.5cm (11.5L)", "35 × 19.5 × 19.5cm (11.5L)"]}}, {"code": "ABJW025-1", "full": "ABJW025-1-2", "s": "accessories", "t": "case", "g": null, "img": "img/ABJW025-1-2.jpg", "qar": 80, "colors": 2, "d": {"en": "Kids' racket case", "ar": "حقيبة مضرب للأطفال", "feat": [], "col": ["Chinchilla brown / Pebble grey / Amber orange", "بني / رمادي فاتح / برتقالي كهرماني"], "dim": ["20 × 4.5 × 24cm (2 compartments, 1 racket)", "20 × 4.5 × 24cm (جيبان، مضرب واحد)"]}}, {"code": "AWTW049-1", "full": "AWTW049-1-2", "s": "accessories", "t": "socks", "g": null, "img": "img/AWTW049-1-2.jpg", "qar": 50, "colors": 2, "d": {"en": "Training ankle socks — 3 pairs", "ar": "جوارب تدريب قصيرة — 3 أزواج", "feat": [["Combed cotton with antibacterial Lycra yarn", "قطن ممشط مع خيوط ليكرا مضادة للبكتيريا"]], "col": ["Black / Calm grey / Bright sky blue", "أسود / رمادي / أزرق سماوي ساطع"], "mat": ["80% cotton, 17% polyester, 3% spandex", "80% قطن، 17% بوليستر، 3% سباندكس"], "sz": ["S (20-22)/M (22-24)/L (24-26)", "S (20-22)/M (22-24)/L (24-26)"]}}, {"code": "AWTW053-1", "full": "AWTW053-1-2", "s": "accessories", "t": "socks", "g": null, "img": "img/AWTW053-1-2.jpg", "qar": 25, "colors": 2, "d": {"en": "Everyday socks — 3 pairs", "ar": "جوارب يومية — 3 أزواج", "feat": [], "col": ["Black / White / Grey", "أسود / أبيض / رمادي"], "mat": ["cotton 80.3%, nylon 17.8%, spandex 1.9%", "قطن 80.3%، نايلون 17.8%، سباندكس 1.9%"], "sz": ["S (20-22)/M (22-24)/L (24-26)", "S (20-22)/M (22-24)/L (24-26)"]}}, {"code": "AHWW003-1", "full": "AHWW003-1-2-3-4", "s": "accessories", "t": "wristband", "g": null, "img": "img/AHWW003-1-2-3-4.jpg", "qar": 15, "colors": 4, "d": {"en": "Wristband", "ar": "رباط معصم", "feat": [], "col": ["Black · Cherry red", "أسود · أحمر كرزي"], "dim": ["8 × 9cm", "8 × 9cm"]}}, {"code": "AQAU041-1", "full": "AQAU041-1-2-3", "s": "accessories", "t": "headband", "g": null, "img": "img/AQAU041-1-2-3.jpg", "qar": 15, "colors": 3, "d": {"en": "Headband", "ar": "رباط رأس", "feat": [], "col": ["Cinnabar red · Blue · Black", "أحمر قرمزي · أزرق · أسود"], "dim": ["18 × 4cm", "18 × 4cm"]}}, {"code": "AMJW001-1", "full": "AMJW001-1", "s": "accessories", "t": "towel", "g": null, "img": "img/AMJW001-1.jpg", "qar": 40, "colors": 1, "d": {"en": "Sports towel", "ar": "منشفة رياضية", "feat": [], "col": ["Bull red", "أحمر"], "dim": ["100 × 50cm", "100 × 50cm"]}}, {"code": "AQAW047-1", "full": "AQAW047-1-2-3-4", "s": "accessories", "t": "headband", "g": null, "img": "img/AQAW047-1-2-3-4.jpg", "qar": 15, "colors": 4, "d": {"en": "Headband", "ar": "رباط رأس", "feat": [], "col": ["Black · Cherry red", "أسود · أحمر كرزي"], "dim": ["21 × 5.5cm", "21 × 5.5cm"]}}, {"code": "AQTV045-1", "full": "AQTV045-1-2", "s": "accessories", "t": "bottle", "g": null, "img": "img/AQTV045-1-2.jpg", "qar": 110, "colors": 2, "d": {"en": "Sports water bottle", "ar": "زجاجة مياه رياضية", "feat": [], "col": ["White · Black", "أبيض · أسود"]}}];
+
+const I18N = {
+en:{
+ payNote:"Demo store: no payment is taken and nothing is delivered.",
+ strip:"PROPOSAL DEMO — prepared for discussion with Li-Ning. Not an official Li-Ning store. Prices are placeholders. No real orders or payments.",
+ logoSub:"Demo · Qatar",
+ navShop:"Shop",navClubs:"Clubs & Academies",navAbout:"About",navEvents:"Tournaments",navContact:"Contact",
+ heroEyebrow:"Proposed Li-Ning range for Qatar",
+ heroTitle:"Play like a <em>champion</em>",
+ heroText:"The 2026 Spring/Summer Li-Ning table tennis range — competition jerseys, shoes and accessories — proposed for clubs, academies and players in Qatar.",
+ heroShop:"Shop the range",heroClubs:"Team & club orders",
+ statProducts:"products",statSeries:"collections",statYears:"years in table tennis",
+ seriesTitle:"Collections",seriesSub:"From national-team competition wear to junior kits.",
+ shopTitle:"Shop",shopSub:"Browse the 2026 Spring/Summer range. All prices are demo placeholders in QAR.",
+ searchPh:"Search by name or product code…",
+ allTypes:"All product types",allGender:"Men, women & youth",
+ sortFeat:"Sort: featured",sortLow:"Price: low to high",sortHigh:"Price: high to low",
+ all:"All",empty:"No products match your filters.",
+ shown:n=>`${n} product${n===1?"":"s"} shown`,
+ colors:n=>`${n} colour${n===1?"":"s"}`,
+ demoPrice:"demo",
+ size:"Size",qty:"Quantity",addCart:"Add to cart",selectSize:"Please choose a size",
+ oneSize:"One size",code:"Product code",
+ pNote:"Image and code from the 2026 Spring/Summer brochure. Price is a placeholder until distributor pricing is agreed.",
+ added:"Added to cart",
+ cartTitle:"Your cart",cartEmpty:"Your cart is empty.",subtotal:"Subtotal",delivery:"Delivery (Doha)",total:"Total",free:"Free",
+ checkout:"Checkout",remove:"Remove",
+ coTitle:"Checkout",coDetails:"Delivery details",fArea:"Area",fAddr:"Building / street / zone",
+ coPay:"Payment",next:"Continue",back:"Back",placeOrder:"Place demo order",
+ payCod:"Cash on delivery",payCodS:"Pay the driver in cash or by card on delivery",
+ payCard:"Card payment",payCardS:"Visa, Mastercard — via a secure bank payment page",
+ payBank:"Bank transfer",payBankS:"For clubs and academies with an invoice",
+ gwTitle:"Secure payment page (demo)",
+ gwText:"In the live site, the customer is sent to the bank's own secure payment page here. This demo does not collect card details and charges nothing.",
+ doneTitle:"Demo order received",
+ doneText:o=>`Order ${o} was created for demonstration only. No payment was taken and nothing will be delivered.`,
+ doneBtn:"Back to shop",
+ clubsTitle:"For clubs & academies",
+ clubsText:"Team kits, coach wear and bulk orders for clubs, academies and schools across Qatar.",
+ clubs1:"Matching team jerseys and shorts in men's, women's and youth sizes",
+ clubs2:"Volume pricing for academies and federations",
+ clubs3:"Tournament and event support, including prizes and branded gift bags",
+ clubs4:"Fitting sessions at your club before ordering",
+ quoteTitle:"Request a team quote",fName:"Name",fPhone:"Phone / WhatsApp",fClub:"Club, academy or school",
+ fPlayers:"Number of players",fNeed:"Interested in",fNotes:"Notes",
+ needs:["Competition kits","Training wear","Shoes","Bags & accessories","Everything"],
+ send:"Send (demo)",quoteOk:"Thanks — this is a demo, so nothing was sent. In the live site this request goes to the sales team.",
+ aboutTitle:"About Kamaran",aboutSub:"A Qatar-based team with decades in the sport.",
+ whoTitle:"Who we are",
+ whoText:"Kamaran Trading & Contracting is a Qatar-based trading and contracting business. Its principals have more than 30 years of involvement in table tennis, including participation in World Table Tennis Championships.",
+ whoText2:"We work closely with clubs, academies, coaches and the sports community to bring quality equipment to players at every level.",
+ marketsTitle:"Regional plan",
+ marketsText:"Qatar is proposed as the pilot market, with further markets to be discussed step by step.",
+ mQatar:"Qatar",mQatarR:"Headquarters · pilot",mOman:"Oman",mOmanR:"Warehouse",mKsa:"Saudi Arabia",mKsaR:"Partner",mEgypt:"Egypt",mEgyptR:"Partner",
+ eventsTitle:"Tournaments",eventsSub:"Events organised by Kamaran in Qatar.",
+ ev1:"Qatar Sports Club tournament",ev1t:"A tournament for players and coaches, with trophy and medal presentations and branded gift bags.",
+ ev2:"Table Tennis Center tournament",ev2t:"Held at the centre affiliated with the Qatar Table Tennis Federation, with junior and adult medal categories.",
+ contactTitle:"Contact",contactText:"Questions about sizes, team orders or stock? Get in touch.",
+ cLoc:"Doha, Qatar",cPhone:"Phone: +974 0000 0000 (demo)",cMail:"Email: info@example.com (demo)",cHours:"Sat–Thu, 9:00–21:00",
+ msgTitle:"Send a message",fMsg:"Message",msgOk:"Thanks — this is a demo, so nothing was sent.",
+ footCo:"Kamaran Trading & Contracting Est, Qatar",
+ footNote:"Proposal demo only. Not an official Li-Ning website and not approved by Li-Ning. Product images and codes are from the Li-Ning 2026 Spring/Summer table tennis brochure; prices are placeholders.",
+ series:{champion:"Champion Series",elite:"Elite Series",newstar:"New Star Series",kids:"Kids Series",footwear:"Footwear",accessories:"Accessories"},
+ seriesD:{champion:"Competition wear as worn by champions",elite:"Club and competition wear",newstar:"Training and match wear",kids:"Junior kits",footwear:"Table tennis shoes",accessories:"Bags, socks and more"},
+ types:{jersey:"Competition jersey",shorts:"Competition shorts",skort:"Skort",dress:"Match dress",tee:"Training T-shirt",hoodie:"Hoodie",jacket:"Track jacket",windbreaker:"Windbreaker",pants:"Track pants",polo:"Polo shirt",set:"Training set",slides:"Slides",shoe:"Table tennis shoes",duffel:"Duffel bag",backpack:"Backpack",case:"Racket case",socks:"Sports socks",wristband:"Wristband",headband:"Headband",towel:"Sports towel",bottle:"Water bottle"},
+ gender:{men:"Men",women:"Women",unisex:"Unisex",youth:"Youth"},
+ areas:["Doha","Al Rayyan","Al Wakrah","Lusail","Al Khor","Umm Salal","Other"],
+ navTrack:"Track order",
+ trackTitle:"Track your order",trackSub:"Enter the order number from your confirmation to see where it is.",
+ trackFormTitle:"Find my order",trackNo:"Order number",trackPh:"e.g. KM-482913",trackPhone:"Phone number (optional)",trackPhonePh:"Used to confirm it's your order",
+ trackBtn:"Track order",trackHint:"Demo: try <b>KM-482913</b> or <b>KM-517604</b>, or place a demo order and use its number.",
+ trackNone:"No order found with that number. Check it and try again.",trackPhoneBad:"That phone number doesn't match this order.",
+ trackEmpty:"Your order status will appear here.",
+ trackFor:"Order",placedOn:"Placed",items:"Items",payment:"Payment",deliverTo:"Deliver to",
+ st:["Order placed","Confirmed","Packed","Out for delivery","Delivered","Cancelled"],
+ stD:["We've received your order.","The team has confirmed stock and your details.","Your items are packed and ready to go.","The driver is on the way to you.","Delivered — enjoy your new gear!","This order was cancelled. Contact us if this is unexpected."],
+ payNames:{cod:"Cash on delivery",card:"Card",bank:"Bank transfer"},
+ trackThis:"Track this order",
+ zoomHint:"Hover to zoom · click to enlarge",zoomHintTouch:"Tap to enlarge",zoomOpen:"Enlarge image",
+ zoomTip:"Scroll or pinch to zoom · drag to move · double-click to zoom in/out · Esc to close",
+ adminLink:"Admin",admClose:"Back to site",logout:"Log out",
+ admLogin:"Admin login",admLoginSub:"Staff only. Enter the admin password.",admPass:"Password",admEnter:"Log in",admWrong:"Incorrect password.",
+ admOrders:"Orders",admProducts:"Products & prices",admReq:"Requests & messages",
+ kOrders:"Orders",kRevenue:"Order value",kOpen:"Open orders",kReq:"Requests",
+ thOrder:"Order",thDate:"Date",thCustomer:"Customer",thArea:"Area",thTotal:"Total",thPay:"Payment",thStatus:"Status",thItems:"Items",
+ thProduct:"Product",thCode:"Code",thSeries:"Collection",thPrice:"Price (QAR)",thType:"Type",thFrom:"From",thDetails:"Details",
+ noOrders:"No orders yet.",noReq:"No requests or messages yet.",
+ search:"Search…",saved:"Saved",resetPrices:"Reset all prices",resetData:"Clear demo orders & requests",
+ reqQuote:"Team quote",reqMsg:"Message",
+ admNote:"Demo admin: data is kept in this browser only, so orders placed on another phone or computer won't show here. A live site would use a proper login and a shared database.",
+ confirmReset:"Click again to clear all demo orders and requests in this browser",
+ colour:"Colour",material:"Material",fit:"Fit",sizeRange:"Sizes",dims:"Size",features:"Features",
+ addedTitle:"Added to your cart",viewCart:"View cart",keepShopping:"Continue shopping",cartTotal:"Cart total",itemsN:n=>`${n} item${n===1?"":"s"}`,
+ seeAll:n=>`See all ${n}`,backAll:"← All collections",
+ admSettings:"Store settings",storeName:"Store name",storeNameHint:"Shown in the header, footer and browser tab. The last word is shown in red.",saveBtn:"Save",resetName:"Use default name",
+ cur:"QAR"
+},
+ar:{
+ payNote:"متجر تجريبي: لا يتم خصم أي مبلغ ولا يتم توصيل أي شيء.",
+ strip:"نسخة تجريبية للعرض — أُعدّت للنقاش مع لي-نينغ. ليس متجر لي-نينغ الرسمي. الأسعار تقديرية. لا توجد طلبات أو مدفوعات حقيقية.",
+ logoSub:"نسخة تجريبية · قطر",
+ navShop:"المتجر",navClubs:"الأندية والأكاديميات",navAbout:"من نحن",navEvents:"البطولات",navContact:"تواصل معنا",
+ heroEyebrow:"تشكيلة لي-نينغ المقترحة لقطر",
+ heroTitle:"العب مثل <em>الأبطال</em>",
+ heroText:"تشكيلة لي-نينغ لتنس الطاولة لربيع وصيف 2026 — قمصان المباريات والأحذية والإكسسوارات — مقترحة للأندية والأكاديميات واللاعبين في قطر.",
+ heroShop:"تسوّق التشكيلة",heroClubs:"طلبات الفرق والأندية",
+ statProducts:"منتج",statSeries:"مجموعات",statYears:"عامًا في تنس الطاولة",
+ seriesTitle:"المجموعات",seriesSub:"من ملابس منافسات المنتخبات إلى أطقم الناشئين.",
+ shopTitle:"المتجر",shopSub:"تصفّح تشكيلة ربيع وصيف 2026. جميع الأسعار تقديرية بالريال القطري.",
+ searchPh:"ابحث بالاسم أو رمز المنتج…",
+ allTypes:"كل أنواع المنتجات",allGender:"رجالي ونسائي وناشئين",
+ sortFeat:"الترتيب: المميز",sortLow:"السعر: من الأقل",sortHigh:"السعر: من الأعلى",
+ all:"الكل",empty:"لا توجد منتجات مطابقة.",
+ shown:n=>`عدد المنتجات المعروضة: ${n}`,
+ colors:n=>`الألوان: ${n}`,
+ demoPrice:"تقديري",
+ size:"المقاس",qty:"الكمية",addCart:"أضف إلى السلة",selectSize:"يرجى اختيار المقاس",
+ oneSize:"مقاس واحد",code:"رمز المنتج",
+ pNote:"الصورة والرمز من كتالوج ربيع وصيف 2026. السعر تقديري حتى يتم الاتفاق على أسعار الموزع.",
+ added:"تمت الإضافة إلى السلة",
+ cartTitle:"سلة التسوق",cartEmpty:"سلتك فارغة.",subtotal:"المجموع الفرعي",delivery:"التوصيل (الدوحة)",total:"الإجمالي",free:"مجاني",
+ checkout:"إتمام الطلب",remove:"حذف",
+ coTitle:"إتمام الطلب",coDetails:"بيانات التوصيل",fArea:"المنطقة",fAddr:"المبنى / الشارع / المنطقة",
+ coPay:"الدفع",next:"متابعة",back:"رجوع",placeOrder:"تأكيد الطلب التجريبي",
+ payCod:"الدفع عند الاستلام",payCodS:"نقدًا أو بالبطاقة عند التوصيل",
+ payCard:"الدفع بالبطاقة",payCardS:"فيزا وماستركارد — عبر صفحة دفع آمنة للبنك",
+ payBank:"تحويل بنكي",payBankS:"للأندية والأكاديميات مع فاتورة",
+ gwTitle:"صفحة الدفع الآمنة (تجريبية)",
+ gwText:"في الموقع الفعلي ينتقل العميل هنا إلى صفحة الدفع الآمنة الخاصة بالبنك. هذه النسخة لا تجمع بيانات البطاقة ولا تخصم أي مبلغ.",
+ doneTitle:"تم استلام الطلب التجريبي",
+ doneText:o=>`تم إنشاء الطلب ${o} لأغراض العرض فقط. لم يتم خصم أي مبلغ ولن يتم توصيل أي شيء.`,
+ doneBtn:"العودة إلى المتجر",
+ clubsTitle:"للأندية والأكاديميات",
+ clubsText:"أطقم الفرق وملابس المدربين والطلبات بالجملة للأندية والأكاديميات والمدارس في قطر.",
+ clubs1:"قمصان وشورتات موحدة للفرق بمقاسات رجالية ونسائية وللناشئين",
+ clubs2:"أسعار خاصة للكميات للأكاديميات والاتحادات",
+ clubs3:"دعم البطولات والفعاليات بما في ذلك الجوائز وحقائب الهدايا",
+ clubs4:"جلسات قياس في ناديك قبل الطلب",
+ quoteTitle:"اطلب عرض سعر للفريق",fName:"الاسم",fPhone:"الهاتف / واتساب",fClub:"النادي أو الأكاديمية أو المدرسة",
+ fPlayers:"عدد اللاعبين",fNeed:"مهتم بـ",fNotes:"ملاحظات",
+ needs:["أطقم المباريات","ملابس التدريب","الأحذية","الحقائب والإكسسوارات","كل ما سبق"],
+ send:"إرسال (تجريبي)",quoteOk:"شكرًا — هذه نسخة تجريبية ولم يُرسل شيء. في الموقع الفعلي يصل الطلب إلى فريق المبيعات.",
+ aboutTitle:"عن كمران",aboutSub:"فريق مقره قطر بخبرة عقود في اللعبة.",
+ whoTitle:"من نحن",
+ whoText:"كمران للتجارة والمقاولات شركة تجارية ومقاولات مقرها قطر. يمتلك مسؤولوها أكثر من 30 عامًا من الخبرة في تنس الطاولة، بما في ذلك المشاركة في بطولات العالم لتنس الطاولة.",
+ whoText2:"نعمل عن قرب مع الأندية والأكاديميات والمدربين ومجتمع الرياضة لتوفير معدات عالية الجودة للاعبين من جميع المستويات.",
+ marketsTitle:"الخطة الإقليمية",
+ marketsText:"قطر هي السوق التجريبية المقترحة، على أن تُناقش الأسواق الأخرى خطوة بخطوة.",
+ mQatar:"قطر",mQatarR:"المقر · تجريبي",mOman:"عُمان",mOmanR:"المستودع",mKsa:"السعودية",mKsaR:"شريك",mEgypt:"مصر",mEgyptR:"شريك",
+ eventsTitle:"البطولات",eventsSub:"فعاليات نظمتها كمران في قطر.",
+ ev1:"بطولة نادي قطر الرياضي",ev1t:"بطولة للاعبين والمدربين مع تقديم الكؤوس والميداليات وحقائب الهدايا.",
+ ev2:"بطولة مركز تنس الطاولة",ev2t:"أقيمت في المركز التابع للاتحاد القطري لتنس الطاولة، بفئات للناشئين والكبار.",
+ contactTitle:"تواصل معنا",contactText:"لديك سؤال عن المقاسات أو طلبات الفرق أو التوفر؟ تواصل معنا.",
+ cLoc:"الدوحة، قطر",cPhone:"الهاتف: ‎+974 0000 0000 (تجريبي)",cMail:"البريد: info@example.com (تجريبي)",cHours:"السبت–الخميس، 9:00–21:00",
+ msgTitle:"أرسل رسالة",fMsg:"الرسالة",msgOk:"شكرًا — هذه نسخة تجريبية ولم يُرسل شيء.",
+ footCo:"مؤسسة كمران للتجارة والمقاولات، قطر",
+ footNote:"نسخة تجريبية للعرض فقط. ليس موقع لي-نينغ الرسمي ولم تعتمده لي-نينغ. صور المنتجات ورموزها من كتالوج لي-نينغ لتنس الطاولة لربيع وصيف 2026، والأسعار تقديرية.",
+ series:{champion:"سلسلة الأبطال",elite:"سلسلة النخبة",newstar:"سلسلة النجوم الصاعدة",kids:"سلسلة الأطفال",footwear:"الأحذية",accessories:"الإكسسوارات"},
+ seriesD:{champion:"ملابس منافسات يرتديها الأبطال",elite:"ملابس الأندية والمنافسات",newstar:"ملابس التدريب والمباريات",kids:"أطقم الناشئين",footwear:"أحذية تنس الطاولة",accessories:"حقائب وجوارب والمزيد"},
+ types:{jersey:"قميص مباريات",shorts:"شورت مباريات",skort:"تنورة رياضية",dress:"فستان مباريات",tee:"تيشيرت تدريب",hoodie:"هودي",jacket:"جاكيت رياضي",windbreaker:"جاكيت واقٍ من الرياح",pants:"بنطال رياضي",polo:"قميص بولو",set:"طقم تدريب",slides:"شبشب",shoe:"حذاء تنس طاولة",duffel:"حقيبة رياضية",backpack:"حقيبة ظهر",case:"حقيبة مضرب",socks:"جوارب رياضية",wristband:"رباط معصم",headband:"رباط رأس",towel:"منشفة رياضية",bottle:"زجاجة مياه"},
+ gender:{men:"رجالي",women:"نسائي",unisex:"للجنسين",youth:"للناشئين"},
+ areas:["الدوحة","الريان","الوكرة","لوسيل","الخور","أم صلال","أخرى"],
+ navTrack:"تتبع الطلب",
+ trackTitle:"تتبع طلبك",trackSub:"أدخل رقم الطلب من رسالة التأكيد لمعرفة حالته.",
+ trackFormTitle:"ابحث عن طلبي",trackNo:"رقم الطلب",trackPh:"مثال: KM-482913",trackPhone:"رقم الهاتف (اختياري)",trackPhonePh:"للتأكد من أن الطلب يخصك",
+ trackBtn:"تتبع الطلب",trackHint:"تجريبي: جرّب <b>KM-482913</b> أو <b>KM-517604</b>، أو قدّم طلبًا تجريبيًا واستخدم رقمه.",
+ trackNone:"لا يوجد طلب بهذا الرقم. تحقق منه وحاول مرة أخرى.",trackPhoneBad:"رقم الهاتف لا يطابق هذا الطلب.",
+ trackEmpty:"ستظهر حالة طلبك هنا.",
+ trackFor:"الطلب",placedOn:"تاريخ الطلب",items:"المنتجات",payment:"الدفع",deliverTo:"التوصيل إلى",
+ st:["تم استلام الطلب","تم التأكيد","تم التجهيز","في الطريق إليك","تم التوصيل","ملغى"],
+ stD:["استلمنا طلبك.","أكد الفريق توفر المنتجات وبياناتك.","تم تغليف منتجاتك وهي جاهزة للشحن.","السائق في الطريق إليك.","تم التوصيل — استمتع بمعداتك الجديدة!","تم إلغاء هذا الطلب. تواصل معنا إذا لم يكن ذلك متوقعًا."],
+ payNames:{cod:"الدفع عند الاستلام",card:"بطاقة",bank:"تحويل بنكي"},
+ trackThis:"تتبع هذا الطلب",
+ zoomHint:"مرّر للتكبير · انقر للعرض الكامل",zoomHintTouch:"اضغط للتكبير",zoomOpen:"تكبير الصورة",
+ zoomTip:"استخدم العجلة أو إصبعين للتكبير · اسحب للتحريك · انقر مرتين للتكبير/التصغير · Esc للإغلاق",
+ adminLink:"الإدارة",admClose:"العودة إلى الموقع",logout:"تسجيل الخروج",
+ admLogin:"دخول الإدارة",admLoginSub:"للموظفين فقط. أدخل كلمة مرور الإدارة.",admPass:"كلمة المرور",admEnter:"دخول",admWrong:"كلمة المرور غير صحيحة.",
+ admOrders:"الطلبات",admProducts:"المنتجات والأسعار",admReq:"الطلبات والرسائل",
+ kOrders:"الطلبات",kRevenue:"قيمة الطلبات",kOpen:"طلبات مفتوحة",kReq:"طلبات العروض",
+ thOrder:"الطلب",thDate:"التاريخ",thCustomer:"العميل",thArea:"المنطقة",thTotal:"الإجمالي",thPay:"الدفع",thStatus:"الحالة",thItems:"المنتجات",
+ thProduct:"المنتج",thCode:"الرمز",thSeries:"المجموعة",thPrice:"السعر (ر.ق)",thType:"النوع",thFrom:"من",thDetails:"التفاصيل",
+ noOrders:"لا توجد طلبات بعد.",noReq:"لا توجد طلبات أو رسائل بعد.",
+ search:"بحث…",saved:"تم الحفظ",resetPrices:"إعادة ضبط كل الأسعار",resetData:"مسح الطلبات والرسائل التجريبية",
+ reqQuote:"عرض سعر فريق",reqMsg:"رسالة",
+ admNote:"إدارة تجريبية: البيانات محفوظة في هذا المتصفح فقط، لذلك لن تظهر هنا الطلبات المقدمة من جهاز آخر. الموقع الفعلي يستخدم تسجيل دخول حقيقي وقاعدة بيانات مشتركة.",
+ confirmReset:"انقر مرة أخرى لمسح كل الطلبات والرسائل التجريبية في هذا المتصفح",
+ colour:"اللون",material:"الخامة",fit:"القصة",sizeRange:"المقاسات",dims:"الأبعاد",features:"المميزات",
+ addedTitle:"تمت الإضافة إلى سلتك",viewCart:"عرض السلة",keepShopping:"متابعة التسوق",cartTotal:"إجمالي السلة",itemsN:n=>`عدد القطع: ${n}`,
+ seeAll:n=>`عرض الكل (${n})`,backAll:"→ كل المجموعات",
+ admSettings:"إعدادات المتجر",storeName:"اسم المتجر",storeNameHint:"يظهر في أعلى الصفحة وأسفلها وفي عنوان المتصفح. تظهر الكلمة الأخيرة باللون الأحمر.",saveBtn:"حفظ",resetName:"استخدام الاسم الافتراضي",
+ cur:"ر.ق"
+}};
+
+const SERIES_ORDER=["champion","elite","newstar","kids","footwear","accessories"];
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let lang=store.get("km_lang","en");
+let cart=store.get("km_cart",[]);
+let fSeries="all";
+PRODUCTS.forEach(p=>p.base=p.qar);
+function applyPrices(){const o=store.get("km_prices",{});PRODUCTS.forEach(p=>p.qar=o[p.full]!=null?o[p.full]:p.base)}
+applyPrices();
+let orders=store.get("km_orders",null);
+let requests=store.get("km_requests",[]);
+if(!orders){
+  const now=Date.now(),H=3600e3;
+  orders=[
+    {id:"KM-482913",ts:now-30*H,name:"Ahmed Al-Kuwari",phone:"+974 5512 3344",area:1,addr:"Bldg 21, St 840, Zone 52",pay:"cod",
+     items:[{c:"AAYW005-1",z:"L",q:2},{c:"APPU011-1",z:"42",q:1}],status:3,hist:[now-30*H,now-26*H,now-6*H,now-1*H],demo:true},
+    {id:"KM-517604",ts:now-3*H,name:"Qatar Junior Academy",phone:"+974 3300 1122",area:0,addr:"Bldg 5, Al Sadd St, Zone 38",pay:"bank",
+     items:[{c:"AAYW092-1",z:"140",q:12},{c:"AAPW072-1",z:"140",q:12},{c:"ABJU033-1-2-3-4-5-6-7-8",z:"one",q:12}],status:1,hist:[now-3*H,now-1*H],demo:true}
+  ];
+  orders.forEach(o=>{o.items.forEach(i=>i.p=byCodeRaw(i.c).qar);Object.assign(o,orderTotals(o.items))});
+  store.set("km_orders",orders);
+}
+function orderTotals(items){const sub=items.reduce((s,i)=>s+(i.p!=null?i.p:byCodeRaw(i.c).qar)*i.q,0);const del=sub===0||sub>=300?0:20;return{sub,del,tot:sub+del}}
+function byCodeRaw(c){return PRODUCTS.find(p=>p.full===c)}
+function saveOrders(){store.set("km_orders",orders)}
+const $=s=>document.querySelector(s);
+const T=()=>I18N[lang];
+const money=v=>lang==="ar"?`${v.toLocaleString("ar-QA")} ${T().cur}`:`${T().cur} ${v.toLocaleString("en")}`;
+const byCode=c=>PRODUCTS.find(p=>p.full===c);
+const pName=p=>{if(p.d)return lang==="ar"?p.d.ar:p.d.en;const t=T();return t.types[p.t]||p.t};
+const L2=a=>a?(lang==="ar"?a[1]:a[0]):"";
+function sizesFor(p){
+  const z=p.d&&p.d.sz?p.d.sz[0]:"";
+  if(p.d&&p.d.dim)return null;
+  const half=(a,b)=>{const r=[];for(let x=a;x<=b+1e-9;x+=.5)r.push(String(x));return r};
+  let m;
+  if(/^XS-4XL/.test(z))return["XS","S","M","L","XL","2XL","3XL","4XL"];
+  if(/^5XS-5XL/.test(z))return["5XS","4XS","3XS","2XS","XS","S","M","L","XL","2XL","3XL","4XL","5XL"];
+  if(/^120/.test(z))return["120","130","140","150","160"];
+  if(/^S \(20/.test(z))return["S","M","L"];
+  if(/Unisex 5-12/.test(z))return["5","6","7","8","9","10","11","12"];
+  if((m=z.match(/Unisex ([\d.]+)-([\d.]+)/)))return half(+m[1],+m[2]);
+  if(/10C-3\.5/.test(z))return["10C","11C","12C","13C","1","1.5","2","2.5","3","3.5"];
+  if((m=z.match(/Kids ([\d.]+)-([\d.]+)/)))return half(+m[1],+m[2]);
+  if(["case","duffel","backpack","wristband","headband","towel","bottle"].includes(p.t))return null;
+  if(p.t==="socks")return["S","M","L"];
+  if(p.t==="shoe"||p.t==="slides")return p.g==="youth"?["30","31","32","33","34","35","36","37"]:["36","37","38","39","40","41","42","43","44","45","46"];
+  if(p.g==="youth")return["120","130","140","150","160"];
+  return["XS","S","M","L","XL","2XL","3XL"];
+}
+
+const DEFAULT_NAME="Table Tennis Kam";
+function storeName(){const n=store.get("km_name","");return (n&&String(n).trim())||DEFAULT_NAME}
+function applyName(){const n=storeName(),w=n.trim().split(/\s+/);const last=w.pop();
+  $("#logoName").innerHTML=(w.length?esc(w.join(" ").toUpperCase())+" ":"")+`<span>${esc(last.toUpperCase())}</span>`;
+  $("#footName").textContent=n+" Demo";document.title=n+" — Demo"}
+function applyLang(){
+  const t=T();
+  document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+  document.querySelectorAll("[data-t]").forEach(el=>{const v=t[el.dataset.t];if(typeof v==="string")el.innerHTML=v});
+  document.querySelectorAll("[data-tp]").forEach(el=>el.placeholder=t[el.dataset.tp]);
+  $("#langBtn").textContent=lang==="en"?"عربي":"English";
+  document.querySelectorAll("[data-tt]").forEach(el=>{el.title=t[el.dataset.tt];el.setAttribute("aria-label",t[el.dataset.tt])});
+  $("#admLang").textContent=lang==="en"?"عربي":"English";
+  const types=[...new Set(PRODUCTS.map(p=>p.t))];
+  $("#fType").innerHTML=`<option value="">${t.allTypes}</option>`+types.map(k=>`<option value="${k}">${t.types[k]}</option>`).join("");
+  $("#fGender").innerHTML=`<option value="">${t.allGender}</option>`+["men","women","unisex","youth"].map(k=>`<option value="${k}">${t.gender[k]}</option>`).join("");
+  $("#fSort").innerHTML=`<option value="">${t.sortFeat}</option><option value="lo">${t.sortLow}</option><option value="hi">${t.sortHigh}</option>`;
+  $("#cqNeed").innerHTML=t.needs.map(n=>`<option>${n}</option>`).join("");
+  $("#statProducts").textContent=PRODUCTS.length;
+  applyName();renderTiles();renderChips();renderGrid();renderCart();renderTrack();
+  if($("#adm").classList.contains("on"))renderAdmin();
+}
+function renderTiles(){
+  const picks=["AAYW005-1","APPU011-1","AAYW019-2","AAYW005-2","ABLW025-1-2","AAYW005-3"];
+  $("#collage").innerHTML=picks.map(c=>{const p=byCode(c)||PRODUCTS[0];return `<div><img src="${p.img}" alt=""></div>`}).join("");
+}
+function renderChips(){
+  const t=T();
+  $("#chips").innerHTML=["all",...SERIES_ORDER].map(s=>`<button class="chip ${s===fSeries?"on":""}" data-s="${s}" type="button">${s==="all"?t.all:t.series[s]}</button>`).join("");
+  document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{fSeries=b.dataset.s;renderChips();renderGrid()});
+}
+function cardHTML(p,t){return `<div class="card" data-c="${p.full}">
+    <div class="im"><span class="tag ${p.s==="champion"?"r":""}">${t.series[p.s]}</span><img src="${p.img}" alt="" loading="lazy"></div>
+    <div class="bd"><div class="nm">${pName(p)}</div><div class="mt">${p.code}${p.d&&p.d.col?" · "+L2(p.d.col):""}</div>
+    <div class="pr"><span class="price">${money(p.qar)}<small>${t.demoPrice}</small></span><button class="add" type="button" aria-label="${t.addCart}">+</button></div></div></div>`}
+function renderGrid(){
+  const t=T(),q=$("#q").value.trim().toLowerCase(),ty=$("#fType").value,g=$("#fGender").value,so=$("#fSort").value;
+  const rowsMode=fSeries==="all"&&!q&&!ty&&!g&&!so;
+  $("#rows").style.display=rowsMode?"block":"none";
+  $("#grid").style.display=rowsMode?"none":"grid";
+  $("#count").style.display=rowsMode?"none":"block";
+  $("#backbar").classList.toggle("on",!rowsMode);
+  $("#backBtn").textContent=t.backAll;
+  if(rowsMode){
+    $("#rows").innerHTML=SERIES_ORDER.map(s=>{const list=PRODUCTS.filter(p=>p.s===s);
+      return `<div class="crow"><div class="rh"><div><b>${t.series[s]}</b><small>${t.seriesD[s]}</small></div><button class="seeall" type="button" data-s="${s}">${t.seeAll(list.length)}</button></div>
+      <div class="scroller">${list.slice(0,10).map(p=>cardHTML(p,t)).join("")}</div></div>`}).join("");
+    $("#empty").style.display="none";
+    document.querySelectorAll("#rows .seeall").forEach(b=>b.onclick=()=>{fSeries=b.dataset.s;renderChips();renderGrid();$("#shop").scrollIntoView()});
+  }else{
+    let list=PRODUCTS.filter(p=>(fSeries==="all"||p.s===fSeries)&&(!ty||p.t===ty)&&(!g||p.g===g)&&(!q||p.full.toLowerCase().includes(q)||(p.d&&(p.d.en.toLowerCase().includes(q)||p.d.ar.includes(q)))));
+    if(so==="lo")list=[...list].sort((a,b)=>a.qar-b.qar);if(so==="hi")list=[...list].sort((a,b)=>b.qar-a.qar);
+    $("#grid").innerHTML=list.map(p=>cardHTML(p,t)).join("");
+    $("#count").textContent=t.shown(list.length);
+    $("#empty").style.display=list.length?"none":"block";
+  }
+  document.querySelectorAll("#rows .card,#grid .card").forEach(c=>c.onclick=()=>openProduct(c.dataset.c));
+}
+function specsHTML(p,t){const d=p.d||{};const rows=[[t.colour,d.col],[t.material,d.mat],[t.fit,d.fit],[t.sizeRange,d.sz],[t.dims,d.dim]].filter(r=>r[1]);
+  return rows.length?`<dl class="specs">${rows.map(r=>`<dt>${r[0]}</dt><dd>${L2(r[1])}</dd>`).join("")}</dl>`:""}
+function openProduct(code){
+  const t=T(),p=byCode(code),sz=sizesFor(p);let sel=sz?null:"one",qty=1;
+  const touch=matchMedia("(hover:none)").matches;
+  $("#pBody").innerHTML=`<div class="pd"><div class="pi"><div class="zw" id="zw"><img src="${p.img}" alt="${esc(pName(p))}" id="zImg"><div class="lens" id="lens"></div>
+    <button class="zbtn" type="button" id="zBtn" title="${t.zoomOpen}" aria-label="${t.zoomOpen}">🔍</button>
+    <span class="zhint">🔍 ${touch?t.zoomHintTouch:t.zoomHint}</span></div></div><div class="pt">
+    <span class="tag ${p.s==="champion"?"r":""}" style="position:static;display:inline-block">${t.series[p.s]}</span>
+    <h3>${pName(p)}</h3><div class="mt" style="color:var(--muted)">${t.code}: ${p.full}</div>
+    <div class="price" style="font-size:24px;margin:14px 0 4px">${money(p.qar)}<small>${t.demoPrice}</small></div>
+    <label class="f">${t.size}</label>
+    <div class="sizes" id="pSizes">${sz?sz.map(s=>`<button class="sz" type="button" data-z="${s}">${s}</button>`).join(""):`<span class="sz on">${t.oneSize}</span>`}</div>
+    <div class="pbar"><div id="pErr" class="perr"></div>
+      <div class="pbrow"><div class="qty" style="margin:0"><button type="button" id="qm">−</button><span id="qv">1</span><button type="button" id="qp">+</button></div>
+      <button class="btn red" type="button" id="pAdd" style="flex:1;justify-content:center">${t.addCart}</button></div></div>
+    ${specsHTML(p,t)}
+    ${p.d&&p.d.feat&&p.d.feat.length?`<label class="f">${t.features}</label><ul class="feats">${p.d.feat.map(f=>`<li>${L2(f)}</li>`).join("")}</ul>`:""}
+    <p class="note" style="margin-top:14px">${t.pNote}</p></div></div>`;
+  document.querySelectorAll("#pSizes .sz[data-z]").forEach(b=>b.onclick=()=>{sel=b.dataset.z;document.querySelectorAll("#pSizes .sz").forEach(x=>x.classList.toggle("on",x===b));$("#pErr").textContent=""});
+  $("#qm").onclick=()=>{qty=Math.max(1,qty-1);$("#qv").textContent=qty};
+  $("#qp").onclick=()=>{qty=Math.min(99,qty+1);$("#qv").textContent=qty};
+  $("#pAdd").onclick=()=>{if(!sel){$("#pErr").textContent=t.selectSize;return}closeAll();addToCart(p.full,sel,qty)};
+  initLens(p);
+  open("#pModal");
+}
+function addToCart(code,size,qty){
+  const ex=cart.find(i=>i.c===code&&i.z===size);
+  if(ex)ex.q+=qty;else cart.push({c:code,z:size,q:qty});
+  store.set("km_cart",cart);renderCart();showAdded(code,size,qty);
+  const b=$("#cartCount");b.classList.remove("bump");void b.offsetWidth;b.classList.add("bump");
+}
+function showAdded(code,size,qty){
+  const t=T(),p=byCode(code),x=totals(),n=cart.reduce((s,i)=>s+i.q,0);
+  $("#added").innerHTML=`<div class="ah"><span>✓</span>${t.addedTitle}</div>
+   <div class="ai"><div class="th"><img src="${p.img}" alt=""></div><div><div style="font-weight:600">${pName(p)}</div>
+   <div class="note">${p.code} · ${size==="one"?t.oneSize:t.size+" "+size} · ×${qty}</div>
+   <div style="margin-top:4px;font-size:13.5px">${t.cartTotal}: <b>${money(x.sub)}</b> · ${t.itemsN(n)}</div></div></div>
+   <div class="row2"><button class="btn dark block" type="button" id="adKeep">${t.keepShopping}</button>
+   <button class="btn block" style="background:#fff;border:1px solid var(--line)" type="button" id="adCart">${t.viewCart}</button></div>`;
+  const el=$("#added");el.classList.add("on");
+  const hide=()=>el.classList.remove("on");
+  clearTimeout(el._t);el._t=setTimeout(hide,5000);
+  el.onpointerdown=()=>clearTimeout(el._t);
+  $("#adKeep").onclick=hide;
+  $("#adCart").onclick=()=>{hide();open("#drawer")};
+}
+function totals(){const sub=cart.reduce((s,i)=>s+byCode(i.c).qar*i.q,0);const del=sub===0||sub>=300?0:20;return{sub,del,tot:sub+del}}
+function renderCart(){
+  const t=T();
+  $("#cartCount").textContent=cart.reduce((s,i)=>s+i.q,0);
+  if(!cart.length)$("#cartBody").innerHTML=`<div class="empty">${t.cartEmpty}</div>`;
+  else $("#cartBody").innerHTML=cart.map((i,ix)=>{const p=byCode(i.c);return `<div class="ci"><div class="th"><img src="${p.img}" alt=""></div>
+    <div><div style="font-weight:600;font-size:14px">${pName(p)}</div><div class="mt" style="color:var(--muted);font-size:12px">${p.code} · ${i.z==="one"?t.oneSize:t.size+" "+i.z}</div>
+    <div class="qty"><button type="button" data-ix="${ix}" data-d="-1">−</button><span>${i.q}</span><button type="button" data-ix="${ix}" data-d="1">+</button></div></div>
+    <div style="text-align:end"><div style="font-weight:700">${money(p.qar*i.q)}</div><button type="button" data-rm="${ix}" style="border:0;background:none;color:var(--muted);font-size:12px;cursor:pointer;margin-top:6px;text-decoration:underline">${t.remove}</button></div></div>`}).join("");
+  document.querySelectorAll("#cartBody [data-d]").forEach(b=>b.onclick=()=>{const it=cart[+b.dataset.ix];it.q+=+b.dataset.d;if(it.q<1)cart.splice(+b.dataset.ix,1);store.set("km_cart",cart);renderCart()});
+  document.querySelectorAll("#cartBody [data-rm]").forEach(b=>b.onclick=()=>{cart.splice(+b.dataset.rm,1);store.set("km_cart",cart);renderCart()});
+  const x=totals();$("#cSub").textContent=money(x.sub);$("#cDel").textContent=x.del?money(x.del):t.free;$("#cTot").textContent=money(x.tot);
+  $("#checkoutBtn").disabled=!cart.length;
+}
+
+/* checkout: 1 details → 2 payment → 3 (card: demo gateway) → done */
+let co={step:1,pay:"cod",name:"",phone:"",area:0,addr:""};
+function renderCheckout(){
+  const t=T(),x=totals();
+  const steps=`<div class="steps">${[1,2,3].map(n=>`<span class="${co.step>=n?"on":""}"></span>`).join("")}</div>`;
+  let h="";
+  if(co.step===1){
+    h=`<h3 style="margin:0 0 4px">${t.coTitle}</h3><div class="note">${t.coDetails}</div>${steps}
+    <form id="coF"><div class="row2"><div><label class="f">${t.fName}</label><input class="in" required id="coN" value="${esc(co.name)}"></div>
+    <div><label class="f">${t.fPhone}</label><input class="in" required id="coP" inputmode="tel" value="${esc(co.phone)}"></div></div>
+    <label class="f">${t.fArea}</label><select class="in" id="coA">${t.areas.map((a,i)=>`<option value="${i}" ${i==co.area?"selected":""}>${a}</option>`).join("")}</select>
+    <label class="f">${t.fAddr}</label><input class="in" required id="coD" value="${esc(co.addr)}">
+    <div class="tot big" style="margin-top:18px"><span>${t.total}</span><span>${money(x.tot)}</span></div>
+    <button class="btn red block" style="margin-top:12px">${t.next}</button></form>`;
+  }else if(co.step===2){
+    const opts=[["cod",t.payCod,t.payCodS,"💵"],["card",t.payCard,t.payCardS,"💳"],["bank",t.payBank,t.payBankS,"🏦"]];
+    h=`<h3 style="margin:0 0 4px">${t.coPay}</h3><div class="note">${t.payNote}</div>${steps}
+    <div class="pay">${opts.map(o=>`<div class="po ${co.pay===o[0]?"on":""}" data-p="${o[0]}"><span style="font-size:22px">${o[3]}</span><div><b>${o[1]}</b><small>${o[2]}</small></div></div>`).join("")}</div>
+    <div class="tot big" style="margin-top:18px"><span>${t.total}</span><span>${money(x.tot)}</span></div>
+    <div class="row2" style="margin-top:12px"><button class="btn block" style="background:#f1f2f6" type="button" id="coB">${t.back}</button>
+    <button class="btn red block" type="button" id="coG">${co.pay==="card"?t.next:t.placeOrder}</button></div>`;
+  }else if(co.step===3){
+    h=`<h3 style="margin:0 0 4px">${t.gwTitle}</h3>${steps}
+    <div class="gw"><div class="lock">🔒</div><p style="margin:8px 0 0;line-height:1.6">${t.gwText}</p>
+    <div class="price" style="font-size:22px;margin-top:12px">${money(x.tot)}</div></div>
+    <div class="row2" style="margin-top:14px"><button class="btn block" style="background:#f1f2f6" type="button" id="coB">${t.back}</button>
+    <button class="btn red block" type="button" id="coG">${t.placeOrder}</button></div>`;
+  }else{
+    h=`<div class="done"><div class="ck">✓</div><h3 style="margin:0 0 8px">${t.doneTitle}</h3><p class="note" style="font-size:14px">${t.doneText(co.order)}</p>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px"><button class="btn red" type="button" id="coTrack">${t.trackThis}</button>
+    <button class="btn dark" type="button" id="coDone">${t.doneBtn}</button></div></div>`;
+  }
+  $("#coBody").innerHTML=h;
+  const f=$("#coF");if(f)f.onsubmit=e=>{e.preventDefault();co.name=$("#coN").value;co.phone=$("#coP").value;co.area=$("#coA").value;co.addr=$("#coD").value;co.step=2;renderCheckout()};
+  document.querySelectorAll(".po").forEach(el=>el.onclick=()=>{co.pay=el.dataset.p;renderCheckout()});
+  const b=$("#coB");if(b)b.onclick=()=>{co.step--;renderCheckout()};
+  const g=$("#coG");if(g)g.onclick=()=>{if(co.step===2&&co.pay==="card"){co.step=3}else{co.order=newOrderId();const now=Date.now();
+      const o={id:co.order,ts:now,name:co.name,phone:co.phone,area:+co.area,addr:co.addr,pay:co.pay,items:cart.map(i=>({c:i.c,z:i.z,q:i.q,p:byCode(i.c).qar})),status:0,hist:[now]};
+      Object.assign(o,orderTotals(o.items));orders.unshift(o);saveOrders();
+      co.step=4;cart=[];store.set("km_cart",cart);renderCart()}renderCheckout()};
+  const d=$("#coDone");if(d)d.onclick=()=>{closeAll();$("#shop").scrollIntoView()};
+  const tr=$("#coTrack");if(tr)tr.onclick=()=>{closeAll();$("#tNo").value=co.order;$("#tPh").value="";doTrack();$("#track").scrollIntoView()};
+}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+
+function open(sel){$("#scrim").classList.add("on");$(sel).classList.add("on")}
+function closeAll(){["#scrim","#drawer","#pModal","#coModal","#added"].forEach(s=>$(s).classList.remove("on"))}
+function toast(m){const el=$("#toast");el.textContent=m;el.classList.add("on");clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("on"),1800)}
+
+$("#cartBtn").onclick=()=>open("#drawer");
+$("#scrim").onclick=closeAll;
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=closeAll);
+document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)closeAll()}));
+document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;if($("#lb").classList.contains("on"))return closeLb();if($("#adm").classList.contains("on"))return closeAdmin();closeAll()});
+$("#checkoutBtn").onclick=()=>{if(!cart.length)return;closeAll();co.step=1;renderCheckout();open("#coModal")};
+$("#langBtn").onclick=()=>{lang=lang==="en"?"ar":"en";store.set("km_lang",lang);applyLang();if($("#coModal").classList.contains("on"))renderCheckout()};
+["#q","#fType","#fGender","#fSort"].forEach(s=>$(s).addEventListener("input",renderGrid));
+$("#clubForm").onsubmit=e=>{e.preventDefault();
+  requests.unshift({k:"quote",ts:Date.now(),name:$("#cqName").value,phone:$("#cqPhone").value,club:$("#cqClub").value,players:$("#cqPlayers").value,need:$("#cqNeed").value,notes:$("#cqNotes").value});
+  store.set("km_requests",requests);$("#clubOk").style.display="block";e.target.reset()};
+$("#contactForm").onsubmit=e=>{e.preventDefault();const f=e.target.querySelectorAll(".in");
+  requests.unshift({k:"msg",ts:Date.now(),name:f[0].value,phone:f[1].value,notes:f[2].value});
+  store.set("km_requests",requests);$("#contactOk").style.display="block";e.target.reset()};
+
+/* ---------- helpers ---------- */
+function newOrderId(){let id;do{id="KM-"+Math.floor(100000+Math.random()*900000)}while(orders.some(o=>o.id===id));return id}
+const fmtDate=ts=>new Date(ts).toLocaleString(lang==="ar"?"ar-QA":"en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+const digits=s=>String(s||"").replace(/\D/g,"");
+
+/* ---------- track order ---------- */
+let tracked=null;
+function doTrack(){
+  const t=T(),id=$("#tNo").value.trim().toUpperCase().replace(/\s+/g,""),ph=digits($("#tPh").value);
+  const norm=id.startsWith("KM-")?id:(id.startsWith("KM")?"KM-"+id.slice(2):"KM-"+id);
+  const o=orders.find(x=>x.id===norm);
+  $("#tErr").textContent="";
+  if(!o){tracked=null;$("#tErr").textContent=t.trackNone;renderTrack();return}
+  if(ph&&!digits(o.phone).endsWith(ph.slice(-8))){tracked=null;$("#tErr").textContent=t.trackPhoneBad;renderTrack();return}
+  tracked=o.id;renderTrack();
+}
+function renderTrack(){
+  const t=T(),out=$("#tOut"),o=tracked&&orders.find(x=>x.id===tracked);
+  if(!o){out.innerHTML=`<div class="empty" style="padding:50px 10px">📦<br><br>${t.trackEmpty}</div>`;return}
+  const cancelled=o.status===5,steps=cancelled?[0,5]:[0,1,2,3,4];
+  const n=o.items.reduce((a,i)=>a+i.q,0);
+  out.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+      <h3 style="margin:0">${t.trackFor} ${o.id}</h3><span class="pill s${o.status}">${t.st[o.status]}</span></div>
+    <div class="osum"><div><span>${t.placedOn}:</span> ${fmtDate(o.ts)}</div><div><span>${t.items}:</span> ${n}</div>
+      <div><span>${t.payment}:</span> ${t.payNames[o.pay]||o.pay}</div><div><span>${t.total}:</span> <b>${money(o.tot)}</b></div>
+      <div><span>${t.deliverTo}:</span> ${esc(t.areas[o.area]||"")}</div></div>
+    <ul class="tl">${steps.map((k,ix)=>{const reached=cancelled?true:k<=o.status;const now=k===o.status;const when=o.hist[cancelled?ix:k];
+      return `<li class="${reached&&!now?"tlok":""} ${now?"now":""}"><div class="dot">${reached&&!now?"✓":ix+1}</div>
+      <div><b>${t.st[k]}</b><small>${reached&&when?fmtDate(when)+" · ":""}${t.stD[k]}</small></div></li>`}).join("")}</ul>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:4px">${o.items.map(i=>{const p=byCode(i.c);return p?`<img class="mini" src="${p.img}" alt="" title="${esc(pName(p))} ×${i.q}">`:""}).join("")}</div>`;
+}
+$("#trackForm").onsubmit=e=>{e.preventDefault();doTrack()};
+
+/* ---------- zoom: hover lens ---------- */
+const LENS_ZOOM=3;
+function initLens(p){
+  const zw=$("#zw"),img=$("#zImg"),lens=$("#lens");
+  const openIt=()=>openLb(p.img,pName(p)+" · "+p.full);
+  $("#zBtn").onclick=e=>{e.stopPropagation();openIt()};
+  zw.onclick=openIt;
+  if(matchMedia("(hover:none)").matches)return;
+  const move=e=>{
+    const r=img.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+    if(x<0||y<0||x>r.width||y>r.height){lens.style.display="none";return}
+    const zr=zw.getBoundingClientRect(),lw=lens.offsetWidth/2||85;
+    lens.style.display="block";
+    lens.style.left=(e.clientX-zr.left-lw)+"px";lens.style.top=(e.clientY-zr.top-lw)+"px";
+    lens.style.backgroundImage=`url("${img.currentSrc||img.src}")`;
+    lens.style.backgroundSize=`${r.width*LENS_ZOOM}px ${r.height*LENS_ZOOM}px`;
+    lens.style.backgroundPosition=`${-(x*LENS_ZOOM-lw)}px ${-(y*LENS_ZOOM-lw)}px`;
+  };
+  zw.onmousemove=move;zw.onmouseleave=()=>lens.style.display="none";
+}
+
+/* ---------- zoom: full-screen viewer (wheel, pinch, drag, buttons) ---------- */
+const lb={s:1,x:0,y:0,min:1,max:6};
+function lbApply(){lb.s=Math.min(lb.max,Math.max(lb.min,lb.s));if(lb.s===1){lb.x=0;lb.y=0}
+  $("#lbImg").style.transform=`translate(${lb.x}px,${lb.y}px) scale(${lb.s})`;$("#lbPct").textContent=Math.round(lb.s*100)+"%"}
+function openLb(src,title){$("#lbImg").src=src;$("#lbTitle").textContent=title;lb.s=1;lb.x=0;lb.y=0;lbApply();$("#lb").classList.add("on")}
+function closeLb(){$("#lb").classList.remove("on")}
+function zoomAt(f,cx,cy){
+  const st=$("#lbStage").getBoundingClientRect(),ox=(cx??st.left+st.width/2)-(st.left+st.width/2),oy=(cy??st.top+st.height/2)-(st.top+st.height/2);
+  const ns=Math.min(lb.max,Math.max(lb.min,lb.s*f)),k=ns/lb.s;
+  lb.x=ox-(ox-lb.x)*k;lb.y=oy-(oy-lb.y)*k;lb.s=ns;lbApply();
+}
+$("#lbIn").onclick=()=>zoomAt(1.5);$("#lbOut").onclick=()=>zoomAt(1/1.5);
+$("#lbReset").onclick=()=>{lb.s=1;lbApply()};$("#lbClose").onclick=closeLb;
+(()=>{const st=$("#lbStage");const pts=new Map();let last=null,pinch=null;
+  st.addEventListener("wheel",e=>{e.preventDefault();zoomAt(e.deltaY<0?1.2:1/1.2,e.clientX,e.clientY)},{passive:false});
+  st.addEventListener("dblclick",e=>{if(lb.s>1){lb.s=1;lbApply()}else zoomAt(2.5,e.clientX,e.clientY)});
+  st.addEventListener("pointerdown",e=>{st.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(pts.size===1)last={x:e.clientX,y:e.clientY};
+    if(pts.size===2){const [a,b]=[...pts.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y)}}
+    st.classList.add("drag")});
+  st.addEventListener("pointermove",e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(pts.size===2&&pinch){const [a,b]=[...pts.values()],d=Math.hypot(a.x-b.x,a.y-b.y);zoomAt(d/pinch.d,(a.x+b.x)/2,(a.y+b.y)/2);pinch.d=d;return}
+    if(pts.size===1&&last&&lb.s>1){lb.x+=e.clientX-last.x;lb.y+=e.clientY-last.y;last={x:e.clientX,y:e.clientY};lbApply()}});
+  const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=null;if(pts.size===1){const v=[...pts.values()][0];last={x:v.x,y:v.y}}else last=null;if(!pts.size)st.classList.remove("drag")};
+  st.addEventListener("pointerup",up);st.addEventListener("pointercancel",up);
+  st.addEventListener("click",e=>{if(e.target===st&&lb.s===1)closeLb()});
+})();
+
+/* ---------- admin ---------- */
+const ADMIN_HASH="151d5750f11fb44186514b18611569bcfda77e8078a2cf05ed3c2795bc7e499e"; // SHA-256 of the admin password
+let admAuthed=(()=>{try{return sessionStorage.getItem("km_admin")==="1"}catch(e){return false}})();
+let admTab="orders",admQ="";
+async function sha256(txt){
+  if(window.crypto&&crypto.subtle){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(txt));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+  return null;
+}
+function openAdmin(){closeAll();$("#adm").classList.add("on");document.body.style.overflow="hidden";renderAdmin()}
+function closeAdmin(){$("#adm").classList.remove("on");document.body.style.overflow="";if(location.hash==="#admin")history.replaceState(null,"",location.pathname+location.search)}
+function renderAdmin(){
+  const t=T(),b=$("#admBody");$("#admOut").style.display=admAuthed?"":"none";
+  if(!admAuthed){
+    b.innerHTML=`<form class="login" id="admF"><div style="font-size:30px">🔐</div><h3>${t.admLogin}</h3><p class="note">${t.admLoginSub}</p>
+      <label class="f">${t.admPass}</label><input class="in" type="password" id="admP" autocomplete="current-password" required>
+      <div class="terr" id="admE"></div><button class="btn dark block" style="margin-top:14px">${t.admEnter}</button></form>`;
+    setTimeout(()=>$("#admP")&&$("#admP").focus(),50);
+    $("#admF").onsubmit=async e=>{e.preventDefault();const v=$("#admP").value;const h=await sha256(v);
+      if(h===ADMIN_HASH||(h===null&&v==="kamaran.2026")){admAuthed=true;try{sessionStorage.setItem("km_admin","1")}catch(x){}renderAdmin()}
+      else{$("#admE").textContent=t.admWrong;$("#admP").select()}};
+    return;
+  }
+  orders=store.get("km_orders",orders);requests=store.get("km_requests",requests);
+  const live=orders.filter(o=>o.status!==5),open=orders.filter(o=>o.status<4).length;
+  const tabs=[["orders",t.admOrders],["products",t.admProducts],["req",t.admReq],["settings",t.admSettings]];
+  let h=`<div class="kpis"><div class="kpi"><small>${t.kOrders}</small><b>${orders.length}</b></div>
+    <div class="kpi"><small>${t.kRevenue}</small><b>${money(live.reduce((a,o)=>a+o.tot,0))}</b></div>
+    <div class="kpi"><small>${t.kOpen}</small><b>${open}</b></div>
+    <div class="kpi"><small>${t.kReq}</small><b>${requests.length}</b></div></div>
+    <div class="tabs">${tabs.map(([k,l])=>`<button type="button" data-tab="${k}" class="${admTab===k?"on":""}">${l}</button>`).join("")}
+    <input class="in" id="admSearch" placeholder="${t.search}" value="${esc(admQ)}" style="max-width:240px;margin-inline-start:auto;padding:8px 12px"></div>`;
+  const q=admQ.toLowerCase();
+  if(admTab==="orders"){
+    const list=orders.filter(o=>!q||(o.id+" "+o.name+" "+o.phone).toLowerCase().includes(q));
+    h+=list.length?`<div class="tblw"><table class="tbl"><thead><tr><th>${t.thOrder}</th><th>${t.thDate}</th><th>${t.thCustomer}</th><th>${t.thArea}</th><th>${t.thItems}</th><th>${t.thTotal}</th><th>${t.thPay}</th><th>${t.thStatus}</th></tr></thead><tbody>
+      ${list.map(o=>`<tr><td><b>${o.id}</b><br><button class="lnk" type="button" data-view="${o.id}">${t.navTrack}</button></td><td>${fmtDate(o.ts)}</td>
+        <td>${esc(o.name)}<br><small style="color:var(--muted)">${esc(o.phone)}</small></td><td>${esc(t.areas[o.area]||"")}<br><small style="color:var(--muted)">${esc(o.addr)}</small></td>
+        <td>${o.items.map(i=>{const p=byCode(i.c);return p?`<img class="mini" src="${p.img}" alt="" title="${esc(pName(p))} · ${i.z==="one"?t.oneSize:i.z} ×${i.q}">`:""}).join(" ")}<br><small style="color:var(--muted)">${o.items.reduce((a,i)=>a+i.q,0)}</small></td>
+        <td><b>${money(o.tot)}</b></td><td>${t.payNames[o.pay]||o.pay}</td>
+        <td><select data-st="${o.id}">${t.st.map((l,k)=>`<option value="${k}" ${k===o.status?"selected":""}>${l}</option>`).join("")}</select></td></tr>`).join("")}
+      </tbody></table></div>`:`<div class="empty">${t.noOrders}</div>`;
+  }else if(admTab==="products"){
+    const list=PRODUCTS.filter(p=>!q||(p.full+" "+pName(p)+" "+t.series[p.s]).toLowerCase().includes(q));
+    h+=`<div class="tblw"><table class="tbl"><thead><tr><th></th><th>${t.thProduct}</th><th>${t.thCode}</th><th>${t.thSeries}</th><th>${t.thPrice}</th></tr></thead><tbody>
+      ${list.map(p=>`<tr><td><img class="mini" src="${p.img}" alt=""></td><td>${pName(p)}</td><td>${p.full}</td><td>${t.series[p.s]}</td>
+        <td><input type="number" min="0" step="5" value="${p.qar}" data-pr="${p.full}"> ${p.qar!==p.base?`<small style="color:var(--muted)">(${p.base})</small>`:""}</td></tr>`).join("")}
+      </tbody></table></div><button class="btn" type="button" id="admResetP" style="background:#fff;border:1px solid var(--line);margin-top:12px">${t.resetPrices}</button>`;
+  }else if(admTab==="settings"){
+    h+=`<form class="panel" id="nameF" style="max-width:520px"><h3>${t.admSettings}</h3>
+      <label class="f">${t.storeName}</label><input class="in" id="nameIn" maxlength="40" value="${esc(store.get("km_name","")||DEFAULT_NAME)}">
+      <p class="note">${t.storeNameHint}</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px"><button class="btn dark">${t.saveBtn}</button>
+      <button class="btn" type="button" id="nameReset" style="background:#fff;border:1px solid var(--line)">${t.resetName}</button></div></form>`;
+  }else{
+    const list=requests.filter(r=>!q||(r.name+" "+r.phone+" "+(r.club||"")+" "+(r.notes||"")).toLowerCase().includes(q));
+    h+=list.length?`<div class="tblw"><table class="tbl"><thead><tr><th>${t.thType}</th><th>${t.thDate}</th><th>${t.thFrom}</th><th>${t.thDetails}</th></tr></thead><tbody>
+      ${list.map(r=>`<tr><td><span class="pill ${r.k==="quote"?"s2":"s0"}">${r.k==="quote"?t.reqQuote:t.reqMsg}</span></td><td>${fmtDate(r.ts)}</td>
+        <td>${esc(r.name)}<br><small style="color:var(--muted)">${esc(r.phone)}</small></td>
+        <td>${r.k==="quote"?`<b>${esc(r.club)}</b> · ${esc(r.players||"–")} · ${esc(r.need)}<br>`:""}${esc(r.notes||"")}</td></tr>`).join("")}
+      </tbody></table></div>`:`<div class="empty">${t.noReq}</div>`;
+  }
+  h+=`<p class="admnote">${t.admNote}</p><button class="lnk" type="button" id="admResetD">${t.resetData}</button>`;
+  b.innerHTML=h;
+  const nf=$("#nameF");if(nf){nf.onsubmit=e=>{e.preventDefault();store.set("km_name",$("#nameIn").value.trim());applyName();toast(T().saved)};
+    $("#nameReset").onclick=()=>{store.set("km_name","");applyName();renderAdmin();toast(T().saved)}}
+  b.querySelectorAll("[data-tab]").forEach(x=>x.onclick=()=>{admTab=x.dataset.tab;renderAdmin()});
+  const si=$("#admSearch");si.oninput=()=>{admQ=si.value;const pos=si.selectionStart;renderAdmin();const n=$("#admSearch");n.focus();n.setSelectionRange(pos,pos)};
+  b.querySelectorAll("[data-st]").forEach(x=>x.onchange=()=>{const o=orders.find(z=>z.id===x.dataset.st),k=+x.value;o.status=k;
+    if(k===5)o.hist=[o.hist[0],Date.now()];else{o.hist=o.hist.slice(0,k+1);for(let i=0;i<=k;i++)if(!o.hist[i])o.hist[i]=Date.now()}
+    saveOrders();if(tracked===o.id)renderTrack();toast(T().saved);renderAdmin()});
+  b.querySelectorAll("[data-view]").forEach(x=>x.onclick=()=>{closeAdmin();$("#tNo").value=x.dataset.view;$("#tPh").value="";doTrack();$("#track").scrollIntoView()});
+  b.querySelectorAll("[data-pr]").forEach(x=>x.onchange=()=>{const o=store.get("km_prices",{}),p=byCode(x.dataset.pr),v=Math.max(0,Math.round(+x.value||0));
+    if(v===p.base)delete o[p.full];else o[p.full]=v;store.set("km_prices",o);applyPrices();renderGrid();renderCart();toast(T().saved);renderAdmin()});
+  const rp=$("#admResetP");if(rp)rp.onclick=()=>{store.set("km_prices",{});applyPrices();renderGrid();renderCart();renderAdmin()};
+  $("#admResetD").onclick=e=>{const x=e.currentTarget;if(!x.dataset.arm){x.dataset.arm=1;x.textContent=T().confirmReset;x.style.color="var(--red)";return}orders=[];requests=[];saveOrders();store.set("km_requests",requests);tracked=null;renderTrack();renderAdmin()};
+}
+$("#adminLink").onclick=()=>{history.replaceState(null,"","#admin");openAdmin()};
+$("#admClose").onclick=closeAdmin;
+$("#admOut").onclick=()=>{admAuthed=false;try{sessionStorage.removeItem("km_admin")}catch(e){}renderAdmin()};
+$("#admLang").onclick=()=>$("#langBtn").click();
+window.addEventListener("hashchange",()=>{if(location.hash==="#admin")openAdmin()});
+$("#keepBtn").onclick=closeAll;
+$("#backBtn").onclick=()=>{fSeries="all";$("#q").value="";$("#fType").value="";$("#fGender").value="";$("#fSort").value="";renderChips();renderGrid()};
+applyLang();
+if(location.hash==="#admin")openAdmin();
+</script>
+</body>
+</html>
