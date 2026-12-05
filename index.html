@@ -324,6 +324,8 @@ section.wrap .sh p{color:rgba(255,255,255,.68)}
 .dark{background:rgba(0,0,0,.45)}
 header.top{background:#0b0b0b;border-bottom:3px solid var(--red)}
 footer{background:#000}
+.price.tbd{font-size:13px!important;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:.06em}
+.tbd{color:var(--red)}
 footer .alink{background:none;border:0;color:rgba(255,255,255,.55);cursor:pointer;font-size:12.5px;text-decoration:underline;padding:0;margin-top:8px}
 </style>
 </head>
@@ -550,7 +552,7 @@ en:{
  heroShop:"Shop the range",heroClubs:"Team & club orders",
  statProducts:"products",statSeries:"collections",statYears:"years in table tennis",
  seriesTitle:"Collections",seriesSub:"From national-team competition wear to junior kits.",
- shopTitle:"Shop",shopSub:"Browse the 2026 Spring/Summer range. All prices are demo placeholders in QAR.",
+ shopTitle:"Shop",shopSub:"Browse the 2026 Spring/Summer range. Sample demo — prices to be confirmed.",
  searchPh:"Search by name or product code…",
  allTypes:"All product types",allGender:"Men, women & youth",
  sortFeat:"Sort: featured",sortLow:"Price: low to high",sortHigh:"Price: high to low",
@@ -560,7 +562,7 @@ en:{
  demoPrice:"demo",
  size:"Size",qty:"Quantity",addCart:"Add to cart",selectSize:"Please choose a size",
  oneSize:"One size",code:"Product code",
- pNote:"Image and code from the 2026 Spring/Summer brochure. Price is a placeholder until distributor pricing is agreed.",
+ pNote:"Image and code from the 2026 Spring/Summer brochure. Sample demo — price to be confirmed once distributor pricing is agreed.",
  added:"Added to cart",
  cartTitle:"Your cart",cartEmpty:"Your cart is empty.",subtotal:"Subtotal",delivery:"Delivery (Doha)",total:"Total",free:"Free",
  checkout:"Checkout",remove:"Remove",
@@ -598,7 +600,7 @@ en:{
  cLoc:"Doha, Qatar",cPhone:"Phone: +974 0000 0000 (demo)",cMail:"Email: info@example.com (demo)",cHours:"Sat–Thu, 9:00–21:00",
  msgTitle:"Send a message",fMsg:"Message",msgOk:"Thanks — this is a demo, so nothing was sent.",
  footCo:"Kamaran Trading & Contracting Est, Qatar",
- footNote:"Proposal demo only. Not an official Li-Ning website and not approved by Li-Ning. Product images and codes are from the Li-Ning 2026 Spring/Summer table tennis brochure; prices are placeholders.",
+ footNote:"Proposal demo only. Not an official Li-Ning website and not approved by Li-Ning. Product images and codes are from the Li-Ning 2026 Spring/Summer table tennis brochure; prices to be confirmed.",
  series:{champion:"Champion Series",elite:"Elite Series",newstar:"New Star Series",kids:"Kids Series",footwear:"Footwear",accessories:"Accessories"},
  seriesD:{champion:"Competition wear as worn by champions",elite:"Club and competition wear",newstar:"Training and match wear",kids:"Junior kits",footwear:"Table tennis shoes",accessories:"Bags, socks and more"},
  types:{jersey:"Competition jersey",shorts:"Competition shorts",skort:"Skort",dress:"Match dress",tee:"Training T-shirt",hoodie:"Hoodie",jacket:"Track jacket",windbreaker:"Windbreaker",pants:"Track pants",polo:"Polo shirt",set:"Training set",slides:"Slides",shoe:"Table tennis shoes",duffel:"Duffel bag",backpack:"Backpack",case:"Racket case",socks:"Sports socks",wristband:"Wristband",headband:"Headband",towel:"Sports towel",bottle:"Water bottle"},
@@ -632,6 +634,7 @@ en:{
  addedTitle:"Added to your cart",viewCart:"View cart",keepShopping:"Continue shopping",cartTotal:"Cart total",itemsN:n=>`${n} item${n===1?"":"s"}`,
  seeAll:n=>`See all ${n}`,backAll:"← All collections",
  admSettings:"Store settings",storeName:"Store name",storeNameHint:"Shown in the header, footer and browser tab. The last word is shown in red.",saveBtn:"Save",resetName:"Use default name",
+ priceTBD:"Price TBD",totalTBD:"To be confirmed",
  cur:"QAR"
 },
 ar:{
@@ -645,7 +648,7 @@ ar:{
  heroShop:"تسوّق التشكيلة",heroClubs:"طلبات الفرق والأندية",
  statProducts:"منتج",statSeries:"مجموعات",statYears:"عامًا في تنس الطاولة",
  seriesTitle:"المجموعات",seriesSub:"من ملابس منافسات المنتخبات إلى أطقم الناشئين.",
- shopTitle:"المتجر",shopSub:"تصفّح تشكيلة ربيع وصيف 2026. جميع الأسعار تقديرية بالريال القطري.",
+ shopTitle:"المتجر",shopSub:"تصفّح تشكيلة ربيع وصيف 2026. نسخة تجريبية — الأسعار تُحدد لاحقًا.",
  searchPh:"ابحث بالاسم أو رمز المنتج…",
  allTypes:"كل أنواع المنتجات",allGender:"رجالي ونسائي وناشئين",
  sortFeat:"الترتيب: المميز",sortLow:"السعر: من الأقل",sortHigh:"السعر: من الأعلى",
@@ -655,7 +658,7 @@ ar:{
  demoPrice:"تقديري",
  size:"المقاس",qty:"الكمية",addCart:"أضف إلى السلة",selectSize:"يرجى اختيار المقاس",
  oneSize:"مقاس واحد",code:"رمز المنتج",
- pNote:"الصورة والرمز من كتالوج ربيع وصيف 2026. السعر تقديري حتى يتم الاتفاق على أسعار الموزع.",
+ pNote:"الصورة والرمز من كتالوج ربيع وصيف 2026. نسخة تجريبية — يُحدد السعر بعد الاتفاق على أسعار الموزع.",
  added:"تمت الإضافة إلى السلة",
  cartTitle:"سلة التسوق",cartEmpty:"سلتك فارغة.",subtotal:"المجموع الفرعي",delivery:"التوصيل (الدوحة)",total:"الإجمالي",free:"مجاني",
  checkout:"إتمام الطلب",remove:"حذف",
@@ -693,7 +696,7 @@ ar:{
  cLoc:"الدوحة، قطر",cPhone:"الهاتف: ‎+974 0000 0000 (تجريبي)",cMail:"البريد: info@example.com (تجريبي)",cHours:"السبت–الخميس، 9:00–21:00",
  msgTitle:"أرسل رسالة",fMsg:"الرسالة",msgOk:"شكرًا — هذه نسخة تجريبية ولم يُرسل شيء.",
  footCo:"مؤسسة كمران للتجارة والمقاولات، قطر",
- footNote:"نسخة تجريبية للعرض فقط. ليس موقع لي-نينغ الرسمي ولم تعتمده لي-نينغ. صور المنتجات ورموزها من كتالوج لي-نينغ لتنس الطاولة لربيع وصيف 2026، والأسعار تقديرية.",
+ footNote:"نسخة تجريبية للعرض فقط. ليس موقع لي-نينغ الرسمي ولم تعتمده لي-نينغ. صور المنتجات ورموزها من كتالوج لي-نينغ لتنس الطاولة لربيع وصيف 2026، والأسعار تُحدد لاحقًا.",
  series:{champion:"سلسلة الأبطال",elite:"سلسلة النخبة",newstar:"سلسلة النجوم الصاعدة",kids:"سلسلة الأطفال",footwear:"الأحذية",accessories:"الإكسسوارات"},
  seriesD:{champion:"ملابس منافسات يرتديها الأبطال",elite:"ملابس الأندية والمنافسات",newstar:"ملابس التدريب والمباريات",kids:"أطقم الناشئين",footwear:"أحذية تنس الطاولة",accessories:"حقائب وجوارب والمزيد"},
  types:{jersey:"قميص مباريات",shorts:"شورت مباريات",skort:"تنورة رياضية",dress:"فستان مباريات",tee:"تيشيرت تدريب",hoodie:"هودي",jacket:"جاكيت رياضي",windbreaker:"جاكيت واقٍ من الرياح",pants:"بنطال رياضي",polo:"قميص بولو",set:"طقم تدريب",slides:"شبشب",shoe:"حذاء تنس طاولة",duffel:"حقيبة رياضية",backpack:"حقيبة ظهر",case:"حقيبة مضرب",socks:"جوارب رياضية",wristband:"رباط معصم",headband:"رباط رأس",towel:"منشفة رياضية",bottle:"زجاجة مياه"},
@@ -727,6 +730,7 @@ ar:{
  addedTitle:"تمت الإضافة إلى سلتك",viewCart:"عرض السلة",keepShopping:"متابعة التسوق",cartTotal:"إجمالي السلة",itemsN:n=>`عدد القطع: ${n}`,
  seeAll:n=>`عرض الكل (${n})`,backAll:"→ كل المجموعات",
  admSettings:"إعدادات المتجر",storeName:"اسم المتجر",storeNameHint:"يظهر في أعلى الصفحة وأسفلها وفي عنوان المتصفح. تظهر الكلمة الأخيرة باللون الأحمر.",saveBtn:"حفظ",resetName:"استخدام الاسم الافتراضي",
+ priceTBD:"السعر يُحدد لاحقًا",totalTBD:"يُؤكد لاحقًا",
  cur:"ر.ق"
 }};
 
@@ -796,7 +800,7 @@ function applyLang(){
   const types=[...new Set(PRODUCTS.map(p=>p.t))];
   $("#fType").innerHTML=`<option value="">${t.allTypes}</option>`+types.map(k=>`<option value="${k}">${t.types[k]}</option>`).join("");
   $("#fGender").innerHTML=`<option value="">${t.allGender}</option>`+["men","women","unisex","youth"].map(k=>`<option value="${k}">${t.gender[k]}</option>`).join("");
-  $("#fSort").innerHTML=`<option value="">${t.sortFeat}</option><option value="lo">${t.sortLow}</option><option value="hi">${t.sortHigh}</option>`;
+  $("#fSort").innerHTML=`<option value="">${t.sortFeat}</option>`;$("#fSort").style.display="none";
   $("#cqNeed").innerHTML=t.needs.map(n=>`<option>${n}</option>`).join("");
   $("#statProducts").textContent=PRODUCTS.length;
   applyName();renderTiles();renderChips();renderGrid();renderCart();renderTrack();
@@ -814,7 +818,7 @@ function renderChips(){
 function cardHTML(p,t){return `<div class="card" data-c="${p.full}">
     <div class="im"><span class="tag ${p.s==="champion"?"r":""}">${t.series[p.s]}</span><img src="${p.img}" alt="" loading="lazy"></div>
     <div class="bd"><div class="nm">${pName(p)}</div><div class="mt">${p.code}${p.d&&p.d.col?" · "+L2(p.d.col):""}</div>
-    <div class="pr"><span class="price">${money(p.qar)}<small>${t.demoPrice}</small></span><button class="add" type="button" aria-label="${t.addCart}">+</button></div></div></div>`}
+    <div class="pr"><span class="price tbd">${t.priceTBD}</span><button class="add" type="button" aria-label="${t.addCart}">+</button></div></div></div>`}
 function renderGrid(){
   const t=T(),q=$("#q").value.trim().toLowerCase(),ty=$("#fType").value,g=$("#fGender").value,so=$("#fSort").value;
   const rowsMode=fSeries==="all"&&!q&&!ty&&!g&&!so;
@@ -848,7 +852,7 @@ function openProduct(code){
     <span class="zhint">🔍 ${touch?t.zoomHintTouch:t.zoomHint}</span></div></div><div class="pt">
     <span class="tag ${p.s==="champion"?"r":""}" style="position:static;display:inline-block">${t.series[p.s]}</span>
     <h3>${pName(p)}</h3><div class="mt" style="color:var(--muted)">${t.code}: ${p.full}</div>
-    <div class="price" style="font-size:24px;margin:14px 0 4px">${money(p.qar)}<small>${t.demoPrice}</small></div>
+    <div class="price tbd" style="font-size:24px;margin:14px 0 4px">${t.priceTBD}</div>
     <label class="f">${t.size}</label>
     <div class="sizes" id="pSizes">${sz?sz.map(s=>`<button class="sz" type="button" data-z="${s}">${s}</button>`).join(""):`<span class="sz on">${t.oneSize}</span>`}</div>
     <div class="pbar"><div id="pErr" class="perr"></div>
@@ -875,7 +879,7 @@ function showAdded(code,size,qty){
   $("#added").innerHTML=`<div class="ah"><span>✓</span>${t.addedTitle}</div>
    <div class="ai"><div class="th"><img src="${p.img}" alt=""></div><div><div style="font-weight:600">${pName(p)}</div>
    <div class="note">${p.code} · ${size==="one"?t.oneSize:t.size+" "+size} · ×${qty}</div>
-   <div style="margin-top:4px;font-size:13.5px">${t.cartTotal}: <b>${money(x.sub)}</b> · ${t.itemsN(n)}</div></div></div>
+   <div style="margin-top:4px;font-size:13.5px">${t.itemsN(n)} · ${t.priceTBD}</div></div></div>
    <div class="row2"><button class="btn dark block" type="button" id="adKeep">${t.keepShopping}</button>
    <button class="btn block" style="background:#fff;border:1px solid var(--line)" type="button" id="adCart">${t.viewCart}</button></div>`;
   const el=$("#added");el.classList.add("on");
@@ -893,10 +897,10 @@ function renderCart(){
   else $("#cartBody").innerHTML=cart.map((i,ix)=>{const p=byCode(i.c);return `<div class="ci"><div class="th"><img src="${p.img}" alt=""></div>
     <div><div style="font-weight:600;font-size:14px">${pName(p)}</div><div class="mt" style="color:var(--muted);font-size:12px">${p.code} · ${i.z==="one"?t.oneSize:t.size+" "+i.z}</div>
     <div class="qty"><button type="button" data-ix="${ix}" data-d="-1">−</button><span>${i.q}</span><button type="button" data-ix="${ix}" data-d="1">+</button></div></div>
-    <div style="text-align:end"><div style="font-weight:700">${money(p.qar*i.q)}</div><button type="button" data-rm="${ix}" style="border:0;background:none;color:var(--muted);font-size:12px;cursor:pointer;margin-top:6px;text-decoration:underline">${t.remove}</button></div></div>`}).join("");
+    <div style="text-align:end"><div class="tbd" style="font-weight:700">${t.priceTBD}</div><button type="button" data-rm="${ix}" style="border:0;background:none;color:var(--muted);font-size:12px;cursor:pointer;margin-top:6px;text-decoration:underline">${t.remove}</button></div></div>`}).join("");
   document.querySelectorAll("#cartBody [data-d]").forEach(b=>b.onclick=()=>{const it=cart[+b.dataset.ix];it.q+=+b.dataset.d;if(it.q<1)cart.splice(+b.dataset.ix,1);store.set("km_cart",cart);renderCart()});
   document.querySelectorAll("#cartBody [data-rm]").forEach(b=>b.onclick=()=>{cart.splice(+b.dataset.rm,1);store.set("km_cart",cart);renderCart()});
-  const x=totals();$("#cSub").textContent=money(x.sub);$("#cDel").textContent=x.del?money(x.del):t.free;$("#cTot").textContent=money(x.tot);
+  $("#cSub").textContent=t.totalTBD;$("#cDel").textContent=t.totalTBD;$("#cTot").textContent=t.totalTBD;
   $("#checkoutBtn").disabled=!cart.length;
 }
 
@@ -912,19 +916,19 @@ function renderCheckout(){
     <div><label class="f">${t.fPhone}</label><input class="in" required id="coP" inputmode="tel" value="${esc(co.phone)}"></div></div>
     <label class="f">${t.fArea}</label><select class="in" id="coA">${t.areas.map((a,i)=>`<option value="${i}" ${i==co.area?"selected":""}>${a}</option>`).join("")}</select>
     <label class="f">${t.fAddr}</label><input class="in" required id="coD" value="${esc(co.addr)}">
-    <div class="tot big" style="margin-top:18px"><span>${t.total}</span><span>${money(x.tot)}</span></div>
+    <div class="tot big" style="margin-top:18px"><span>${t.total}</span><span>${t.totalTBD}</span></div>
     <button class="btn red block" style="margin-top:12px">${t.next}</button></form>`;
   }else if(co.step===2){
     const opts=[["cod",t.payCod,t.payCodS,"💵"],["card",t.payCard,t.payCardS,"💳"],["bank",t.payBank,t.payBankS,"🏦"]];
     h=`<h3 style="margin:0 0 4px">${t.coPay}</h3><div class="note">${t.payNote}</div>${steps}
     <div class="pay">${opts.map(o=>`<div class="po ${co.pay===o[0]?"on":""}" data-p="${o[0]}"><span style="font-size:22px">${o[3]}</span><div><b>${o[1]}</b><small>${o[2]}</small></div></div>`).join("")}</div>
-    <div class="tot big" style="margin-top:18px"><span>${t.total}</span><span>${money(x.tot)}</span></div>
+    <div class="tot big" style="margin-top:18px"><span>${t.total}</span><span>${t.totalTBD}</span></div>
     <div class="row2" style="margin-top:12px"><button class="btn block" style="background:#f1f2f6" type="button" id="coB">${t.back}</button>
     <button class="btn red block" type="button" id="coG">${co.pay==="card"?t.next:t.placeOrder}</button></div>`;
   }else if(co.step===3){
     h=`<h3 style="margin:0 0 4px">${t.gwTitle}</h3>${steps}
     <div class="gw"><div class="lock">🔒</div><p style="margin:8px 0 0;line-height:1.6">${t.gwText}</p>
-    <div class="price" style="font-size:22px;margin-top:12px">${money(x.tot)}</div></div>
+    <div class="price" style="font-size:22px;margin-top:12px">${t.totalTBD}</div></div>
     <div class="row2" style="margin-top:14px"><button class="btn block" style="background:#f1f2f6" type="button" id="coB">${t.back}</button>
     <button class="btn red block" type="button" id="coG">${t.placeOrder}</button></div>`;
   }else{
@@ -988,7 +992,7 @@ function renderTrack(){
   out.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
       <h3 style="margin:0">${t.trackFor} ${o.id}</h3><span class="pill s${o.status}">${t.st[o.status]}</span></div>
     <div class="osum"><div><span>${t.placedOn}:</span> ${fmtDate(o.ts)}</div><div><span>${t.items}:</span> ${n}</div>
-      <div><span>${t.payment}:</span> ${t.payNames[o.pay]||o.pay}</div><div><span>${t.total}:</span> <b>${money(o.tot)}</b></div>
+      <div><span>${t.payment}:</span> ${t.payNames[o.pay]||o.pay}</div><div><span>${t.total}:</span> <b>${t.totalTBD}</b></div>
       <div><span>${t.deliverTo}:</span> ${esc(t.areas[o.area]||"")}</div></div>
     <ul class="tl">${steps.map((k,ix)=>{const reached=cancelled?true:k<=o.status;const now=k===o.status;const when=o.hist[cancelled?ix:k];
       return `<li class="${reached&&!now?"tlok":""} ${now?"now":""}"><div class="dot">${reached&&!now?"✓":ix+1}</div>
