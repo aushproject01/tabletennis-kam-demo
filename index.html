@@ -326,6 +326,7 @@ header.top{background:#0b0b0b;border-bottom:3px solid var(--red)}
 footer{background:#000}
 .price.tbd{font-size:13px!important;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:.06em}
 .tbd{color:var(--red)}
+.propdoc{margin-top:16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}.propdoc small{color:rgba(255,255,255,.65);font-size:13px}
 footer .alink{background:none;border:0;color:rgba(255,255,255,.55);cursor:pointer;font-size:12.5px;text-decoration:underline;padding:0;margin-top:8px}
 </style>
 </head>
@@ -448,6 +449,8 @@ footer .alink{background:none;border:0;color:rgba(255,255,255,.55);cursor:pointe
         <div><b data-t="mKsa"></b><small data-t="mKsaR"></small></div>
         <div><b data-t="mEgypt"></b><small data-t="mEgyptR"></small></div>
       </div>
+      <div class="propdoc"><a class="btn red" href="docs/Kamaran-LiNing-Proposal.pdf" target="_blank" rel="noopener">🔒 <span data-t="propBtn"></span></a>
+      <small data-t="propNote"></small></div>
     </div>
   </div>
 </section>
@@ -634,6 +637,7 @@ en:{
  addedTitle:"Added to your cart",viewCart:"View cart",keepShopping:"Continue shopping",cartTotal:"Cart total",itemsN:n=>`${n} item${n===1?"":"s"}`,
  seeAll:n=>`See all ${n}`,backAll:"← All collections",
  admSettings:"Store settings",storeName:"Store name",storeNameHint:"Shown in the header, footer and browser tab. The last word is shown in red.",saveBtn:"Save",resetName:"Use default name",
+ propBtn:"Partnership proposal (PDF)",propNote:"Password protected — available on request.",
  priceTBD:"Price TBD",totalTBD:"To be confirmed",
  cur:"QAR"
 },
@@ -730,6 +734,7 @@ ar:{
  addedTitle:"تمت الإضافة إلى سلتك",viewCart:"عرض السلة",keepShopping:"متابعة التسوق",cartTotal:"إجمالي السلة",itemsN:n=>`عدد القطع: ${n}`,
  seeAll:n=>`عرض الكل (${n})`,backAll:"→ كل المجموعات",
  admSettings:"إعدادات المتجر",storeName:"اسم المتجر",storeNameHint:"يظهر في أعلى الصفحة وأسفلها وفي عنوان المتصفح. تظهر الكلمة الأخيرة باللون الأحمر.",saveBtn:"حفظ",resetName:"استخدام الاسم الافتراضي",
+ propBtn:"مقترح الشراكة (PDF)",propNote:"محمي بكلمة مرور — متاح عند الطلب.",
  priceTBD:"السعر يُحدد لاحقًا",totalTBD:"يُؤكد لاحقًا",
  cur:"ر.ق"
 }};
